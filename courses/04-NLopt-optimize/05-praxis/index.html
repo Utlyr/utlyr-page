@@ -1,0 +1,3247 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="我的课程学习笔记与知识整理">
+      
+      
+        <meta name="author" content="Utlyr">
+      
+      
+      
+        <link rel="prev" href="../04-ccsaq/">
+      
+      
+        <link rel="next" href="../../05-optimize/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第五章 · PRAXIS 算法优化 - Utlyr 的学习笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第五章--praxis-算法与-dcu-并行化" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Utlyr 的学习笔记" class="md-header__button md-logo" aria-label="Utlyr 的学习笔记" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Utlyr 的学习笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第五章 · PRAXIS 算法优化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  课程笔记
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  标签
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  使用指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  关于
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Utlyr 的学习笔记" class="md-nav__button md-logo" aria-label="Utlyr 的学习笔记" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Utlyr 的学习笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程笔记
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课程笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-computer-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机体系结构
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机体系结构
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-computer-architecture/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 量化设计与分析基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-tcp-ip/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP/IP 详解
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TCP/IP 详解
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 链路层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NLOPT 优化
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NLOPT 优化
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-crs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · CRS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-mma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三章 · MMA 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ccsaq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四章 · CCSAQ 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五章 · PRAXIS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五章 · PRAXIS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-算法定位" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 算法定位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-主轴法算法结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 主轴法：算法结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 主轴法：算法结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#521-二次模型与搜索方向" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.1 二次模型与搜索方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#522-一次外层迭代的构成" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.2 一次外层迭代的构成
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#523-线搜索子程序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.3 线搜索子程序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#524-二次外推" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.4 二次外推
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-串行实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 串行实现
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 串行实现">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#531-复杂度分解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.1 复杂度分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-dcu-并行化的两个切入点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 DCU 并行化的两个切入点
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 DCU 并行化的两个切入点">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#541-为什么不能并行目标函数评估" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.1 为什么不能并行目标函数评估
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#542-切入点一设备目标函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.2 切入点一：设备目标函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#543-切入点二minfit_-的-svd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.3 切入点二：minfit_ 的 SVD
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-svd-后端设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 SVD 后端设计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 SVD 后端设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.1 接口
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-为什么默认不用-hipsolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.2 为什么默认不用 hipSOLVER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#553-单边-jacobi-svd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.3 单边 Jacobi SVD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#554-hipsolver-路径" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.4 hipSOLVER 路径
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#555-失败行为" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.5 失败行为
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-主机侧工程优化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 主机侧工程优化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 主机侧工程优化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#561-边界变换融合进线搜索" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.1 边界变换融合进线搜索
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#562-有理-tanh-与-avx2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.2 有理 tanh 与 AVX2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#563-sort_-改用-tim_sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.3 sort_ 改用 tim_sort
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#564-为什么这里不用-openmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.4 为什么这里不用 OpenMP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-混合精度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 混合精度
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 混合精度">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#571-只窄化两处" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.1 只窄化两处
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#572-为什么不能窄化搜索状态" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.2 为什么不能窄化搜索状态
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#573-实现机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.3 实现机制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#574-svd-的两种精度进入方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.4 SVD 的两种精度进入方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#575-容差与精度地板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.5 容差与精度地板
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-参数阈值与调优" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 参数、阈值与调优
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.8 参数、阈值与调优">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#581-环境变量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.1 环境变量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#582-nlopt-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.2 NLopt 参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#583-实验时应报告的量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.3 实验时应报告的量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-代码位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10 代码位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-optimize/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最优化计算方法
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    最优化计算方法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-optimize/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-example-course/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    示例课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    示例课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-example-course/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-example-course/02-markdown-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 常用语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标签
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-算法定位" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 算法定位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-主轴法算法结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 主轴法：算法结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 主轴法：算法结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#521-二次模型与搜索方向" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.1 二次模型与搜索方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#522-一次外层迭代的构成" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.2 一次外层迭代的构成
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#523-线搜索子程序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.3 线搜索子程序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#524-二次外推" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.4 二次外推
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-串行实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 串行实现
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 串行实现">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#531-复杂度分解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.1 复杂度分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-dcu-并行化的两个切入点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 DCU 并行化的两个切入点
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 DCU 并行化的两个切入点">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#541-为什么不能并行目标函数评估" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.1 为什么不能并行目标函数评估
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#542-切入点一设备目标函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.2 切入点一：设备目标函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#543-切入点二minfit_-的-svd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.3 切入点二：minfit_ 的 SVD
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-svd-后端设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 SVD 后端设计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 SVD 后端设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.1 接口
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-为什么默认不用-hipsolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.2 为什么默认不用 hipSOLVER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#553-单边-jacobi-svd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.3 单边 Jacobi SVD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#554-hipsolver-路径" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.4 hipSOLVER 路径
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#555-失败行为" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.5 失败行为
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-主机侧工程优化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 主机侧工程优化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 主机侧工程优化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#561-边界变换融合进线搜索" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.1 边界变换融合进线搜索
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#562-有理-tanh-与-avx2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.2 有理 tanh 与 AVX2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#563-sort_-改用-tim_sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.3 sort_ 改用 tim_sort
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#564-为什么这里不用-openmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.4 为什么这里不用 OpenMP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-混合精度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 混合精度
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 混合精度">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#571-只窄化两处" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.1 只窄化两处
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#572-为什么不能窄化搜索状态" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.2 为什么不能窄化搜索状态
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#573-实现机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.3 实现机制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#574-svd-的两种精度进入方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.4 SVD 的两种精度进入方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#575-容差与精度地板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.5 容差与精度地板
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-参数阈值与调优" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 参数、阈值与调优
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.8 参数、阈值与调优">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#581-环境变量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.1 环境变量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#582-nlopt-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.2 NLopt 参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#583-实验时应报告的量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.3 实验时应报告的量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-代码位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10 代码位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:dcu" class="md-tag">DCU</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:hip" class="md-tag">HIP</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:nlopt" class="md-tag">NLopt</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:praxis" class="md-tag">PRAXIS</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:并行计算" class="md-tag">并行计算</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:混合精度" class="md-tag">混合精度</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="第五章--praxis-算法与-dcu-并行化">第五章 · PRAXIS 算法与 DCU 并行化<a class="headerlink" href="#第五章--praxis-算法与-dcu-并行化" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">本章概览</p>
+<p>PRAXIS 是<strong>无导数</strong>的主轴法：线搜索严格串行，既没有可批量评估的试验点，也没有对偶问题。它能搬到 DCU 上的只有一处：每轮外层迭代末尾的 <span class="arithmatex">\(O(n^3)\)</span> 奇异值分解。本章先讲 Brent 主轴法的结构（<code>src/algs/praxis/praxis.c</code>），再讲 <code>src/algs/HIPpraxis/</code> 如何把 <code>minfit_()</code> 换成设备 SVD、如何把边界变换融合进线搜索、以及混合精度为什么只允许窄化“方向矩阵”而不允许窄化“搜索状态”。</p>
+</div>
+<h2 id="51-算法定位">5.1 算法定位<a class="headerlink" href="#51-算法定位" title="Permanent link">&para;</a></h2>
+<p>PRAXIS 是 Brent 在《Algorithms for Finding Zeros and Extrema of Functions Without Calculating Derivatives》第七章给出的<strong>主轴法</strong>（principal axis method）。它不需要梯度，用一组正交搜索方向逼近目标函数在极小点附近的 Hessian 主轴，本质上是一种“带二阶模型估计的模式搜索”。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">串行算法</td>
+<td style="text-align: left;"><code>NLOPT_LN_PRAXIS</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 版本</td>
+<td style="text-align: left;"><code>NLOPT_LN_HIP_PRAXIS</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">类型</td>
+<td style="text-align: left;">局部、<strong>无导数</strong>（derivative-free）</td>
+</tr>
+<tr>
+<td style="text-align: left;">约束能力</td>
+<td style="text-align: left;">只支持边界约束；不支持非线性约束</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标函数</td>
+<td style="text-align: left;">只需要 <span class="arithmatex">\(f(x)\)</span>，不需要梯度</td>
+</tr>
+<tr>
+<td style="text-align: left;">初始参数</td>
+<td style="text-align: left;"><code>t0_tol</code>（默认 0，即用 <code>xtol_abs</code> 推出 <span class="arithmatex">\(t_0\)</span>）、<code>machep = DBL_EPSILON</code>、<code>h0</code>（初始步长，取 <code>dx</code> 各分量绝对值的<strong>最小值</strong>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">理论文献</td>
+<td style="text-align: left;">R. P. Brent, <em>Algorithms for Finding Zeros and Extrema of Functions Without Calculating Derivatives</em>, Prentice-Hall (1973), Chapter 7</td>
+</tr>
+<tr>
+<td style="text-align: left;">代码位置</td>
+<td style="text-align: left;"><code>src/algs/praxis/praxis.c</code>、<code>src/algs/HIPpraxis/HIPpraxis.cpp</code>、<code>src/algs/HIPpraxis/HIPpraxis-linalg.cpp</code></td>
+</tr>
+</tbody>
+</table>
+<p>PRAXIS 每次外层迭代的主要开销是三块：线搜索的 <span class="arithmatex">\(O(n^2)\)</span> 次函数评估、方向更新的 <span class="arithmatex">\(O(n^3)\)</span> 算术、以及末尾的 <span class="arithmatex">\(O(n^3)\)</span> SVD。前两块都受数据依赖约束，真正能并行的只有最后的稠密分解。</p>
+<div class="admonition note">
+<p class="admonition-title">无导数不等于便宜</p>
+<p>PRAXIS 不需要梯度，代价是<strong>函数评估次数随维数平方增长</strong>：一次外层迭代要沿 <span class="arithmatex">\(O(n^2)\)</span> 条方向做线搜索，每条方向至少 2–4 次评估。所以它适合 <span class="arithmatex">\(n\)</span> 中等（几十到几百）、目标函数光滑且单次评估不贵的问题。也正因为评估次数多，每次评估的<strong>常数开销</strong>（边界变换、向量 axpy）在这个实现里被专门优化过，见 5.6。</p>
+</div>
+<h2 id="52-主轴法算法结构">5.2 主轴法：算法结构<a class="headerlink" href="#52-主轴法算法结构" title="Permanent link">&para;</a></h2>
+<h3 id="521-二次模型与搜索方向">5.2.1 二次模型与搜索方向<a class="headerlink" href="#521-二次模型与搜索方向" title="Permanent link">&para;</a></h3>
+<p>PRAXIS 在当前最优点 <span class="arithmatex">\(x\)</span> 附近维护一个二次模型</p>
+<div class="arithmatex">\[
+Q(x') = f(x) + \frac{1}{2}(x'-x)^{\mathsf T} A\,(x'-x),
+\]</div>
+<p>其中</p>
+<div class="arithmatex">\[
+A = V^{-\mathsf T} D V^{-1},
+\]</div>
+<p><span class="arithmatex">\(V = [v_1,\dots,v_n]\)</span> 是<strong>搜索方向矩阵</strong>（列向量为一组方向），<span class="arithmatex">\(D = \operatorname{diag}(d_1,\dots,d_n)\)</span> 是沿这些方向的<strong>二阶差商</strong>。如果 <span class="arithmatex">\(f\)</span> 在极小点附近有二阶连续导数，随着 <span class="arithmatex">\(x\)</span> 逼近极小点，<span class="arithmatex">\(A\)</span> 会趋于 <span class="arithmatex">\(f\)</span> 的 Hessian。</p>
+<p>算法有两层含义：</p>
+<ol>
+<li><strong>沿方向做一维极小</strong>：固定其他方向，沿 <span class="arithmatex">\(v_j\)</span> 用抛物线插值找一维极小，得到新的 <span class="arithmatex">\(x\)</span> 和更新的 <span class="arithmatex">\(d_j\)</span>；</li>
+<li><strong>旋转坐标系</strong>：每轮末尾对 <span class="arithmatex">\(V\)</span> 做奇异值分解，把方向重新正交化并按曲率排序，使下一轮的主方向与 Hessian 的主轴对齐。</li>
+</ol>
+<p>第 2 步就是“principal axis”这个名字的来源，也是<strong>唯一适合放到 DCU 上的一步</strong>。</p>
+<h3 id="522-一次外层迭代的构成">5.2.2 一次外层迭代的构成<a class="headerlink" href="#522-一次外层迭代的构成" title="Permanent link">&para;</a></h3>
+<p>把 <code>praxis_()</code> 的主循环压缩成伪代码：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>算法 1  PRAXIS_MainLoop
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a> 1  fx ← f(x);  fbest ← fx;  xbest ← x
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a> 2  V ← I;  d ← 0;  ldt ← h;  q0 ← x;  q1 ← x
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a> 3  while true do
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a> 4      // 第一方向
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a> 5      sf ← d_1;  d_1 ← 0
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a> 6      沿 v_1 做线搜索（nits = 2）→ 更新 x, fx, d_1
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a> 7      if 该步方向为负 then v_1 ← -v_1
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a> 8      if 位移与上轮不接近 then d_2..d_n ← 0
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a> 9
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>10      // 内层：k = 2..n
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>11      for k ← 2 to n do
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>12          y ← x;  sf ← fx
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>13          if kt &gt; 0 then illc ← true
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>14          repeat
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>15              df ← 0
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>16              if illc then
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>17                  // 随机步，避免陷入“分辨率山谷”
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>18                  for i ← 1 to n do
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>19                      s_i ← (0.1·ldt + t2_old·10^kt)·U(-0.5,0.5)
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>20                      x ← x + s_i·v_i
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>21                  fx ← f(x)
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>22              end if
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>23              for k2 ← k to n do
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>24                  沿 v_{k2} 做线搜索 → 记录改善量 s
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>25                  if s &gt; df then df ← s;  kl ← k2
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>26              end for
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>27              if illc = false 且 df &lt; 100·machep·|fx| then
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>28                  illc ← true; 继续 repeat
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>29              end if
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>30          until 满足上述退出条件
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>31
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>32          // 沿“共轭”方向 1..k-1 再做一遍
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>33          for k2 ← 1 to k-1 do 沿 v_{k2} 做线搜索 end for
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>34          f1 ← fx;  fx ← sf
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>35          d ← x − y                 // 净位移；y 是第 12 行保存的起点
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>36          x ← y;  y ← d;  lds ← ||d||
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>37          if lds &gt; small then
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>38              丢弃方向 v_{kl}（后面的方向前移）
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>39              v_k ← y / lds                  // 新的共轭方向
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>40              沿 v_k 做线搜索（nits = 4, fk = true）
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>41              if 该步为负 then v_k ← -v_k
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>42          end if
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>43
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>44          ldt ← max(0.01·ldt, lds)
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>45          t2_old ← sqrt(machep)·||x|| + t_old
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>46          if ldt &gt; 0.5·t2_old 且 f/x 都没有达到容差 then kt ← -1
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>47          kt ← kt + 1
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>48          if kt &gt; ktm(=1) then return FTOL/XTOL_REACHED
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>49      end for
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>50
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>51      // 二次外推：在 q0, q1, x 三点张成的抛物面里再找一次极小
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>52      quad_(x)
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>53
+</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>54      // 把二阶差商转成模型矩阵的对角元
+</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>55      for j ← 1 to n do d_j ← 1 / sqrt(d_j); dn ← max(dn, d_j) end for
+</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>56      for j ← 1 to n do v_j ← (d_j / dn)·v_j end for
+</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>57
+</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>58      // 若 scbd &gt; 1，这里还要按列范数缩放一次（本实现 scbd = 1，跳过）
+</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>59
+</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>60      V ← Vᵀ
+</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>61      (σ, V) ← SVD(V)                 // ← DCU 在这里
+</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>62      for j ← 1 to n do
+</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a>63          dni ← dn·σ_j
+</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a>64          d_j ← (dni &gt; large) ? vsmall : (dni &lt; small) ? vlarge : 1/dni²
+</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a>65      end for
+</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a>66      sort d 降序，同时重排 V 的列
+</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>67      dmin ← max(d_n, small)
+</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>68      illc ← (sqrt(machep)·d_1 &gt; dmin)
+</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a>69  end while
+</span></code></pre></div>
+<p>几个值得注意的设计点：</p>
+<ul>
+<li><strong><code>d_j</code> 不是 Hessian 的特征值，而是它的倒数平方</strong>：第 64 行 <code>1/(dn·σ_j)²</code> 直接把奇异值换算成模型矩阵的对角元，避免了对 <span class="arithmatex">\(A\)</span> 显式求逆，也避免了“先平方条件数”的数值损失。</li>
+<li><strong><code>illc</code> 是“病态”标志</strong>：当最大与最小曲率之比超过 <span class="arithmatex">\(1/\sqrt{\epsilon}\)</span> 时置真，下一轮内层会插入随机步。这是 PRAXIS 用来逃离“分辨率山谷”（resolution valley）的机制。</li>
+<li><strong><code>kt</code> 是停滞计数器</strong>：连续两轮既没有缩小步长、也没有满足 <code>ftol</code>/<code>xtol</code> 就终止。<code>ktm = 1</code> 是 Brent 注释里“通常够用”的取值。</li>
+<li><strong>随机步用主机 RNG</strong>：<code>nlopt_urand()</code> 是 Mersenne Twister，<code>nlopt_srand(seed)</code> 就能让整个运行——包括随机步序列——完全可复现。</li>
+<li><strong><code>scbd = 1</code>、<code>ldfac = 0.01</code></strong> 是 Brent 给的启发式常数。NLopt 的实现沿用了默认值，没有做轴缩放（第 58 行的分支实际不执行）。</li>
+</ul>
+<h3 id="523-线搜索子程序">5.2.3 线搜索子程序<a class="headerlink" href="#523-线搜索子程序" title="Permanent link">&para;</a></h3>
+<p>一维极小由 <code>min_()</code> 完成，它自己不做评估，所有评估都通过 <code>flin_()</code>：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>算法 2  min_(j, nits, d2, x1, f1, fk)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a> 1  f0 ← fx;  fm ← fx;  dz ← (d2 &lt; machep)
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a> 2  t2 ← m4·sqrt(|fx / (dz ? dmin : d2) + ||x||·ldt|) + m2·ldt
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a> 3  t2 ← max(t2, small);  t2 ← min(t2, 0.01·h)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a> 4  if fk 且 f1 ≤ fm then xm ← x1; fm ← f1 end if
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a> 5  if ¬fk 或 |x1| &lt; t2 then
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a> 6      x1 ← sign(x1)·t2;  f1 ← flin(x1)
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a> 7  end if
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a> 8  if dz then
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a> 9      // 再取一个点估计二阶差商
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>10      x2 ← (f0 ≥ f1) ? 2x1 : -x1
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>11      f2 ← flin(x2)
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>12      d2 ← (x2(f1-f0) - x1(f2-f0)) / (x1·x2·(x1-x2))
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>13  end if
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>14  d1 ← (f1-f0)/x1 - x1·d2
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>15  x2 ← (d2 &gt; small) ? -d1/(2·d2) : (d1 ≥ 0 ? -h : h)
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>16  x2 ← clamp(x2, -h, h)
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>17  f2 ← flin(x2)
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>18  while k &lt; nits 且 f2 &gt; f0 do
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>19      k ← k+1
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>20      if f0 &lt; f1 且 x1·x2 &gt; 0 then
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>21          回到第 8 行重估 d2、d1、x2
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>22      else
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>23          x2 ← x2 / 2
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>24      end if
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>25      f2 ← flin(x2)
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>26  end while
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>27  if f2 &gt; fm then x2 ← xm else fm ← f2 end if
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>28  更新 d2；x1 ← x2；fx ← fm
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>29  if sf1 &lt; fx then 回退到 (sx1, sf1) end if
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>30  if j ≠ 0 then x ← x + x1·v_j end if
+</span></code></pre></div>
+<p><code>flin_()</code> 是唯一真正调用目标函数的地方：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>算法 3  flin_(j, l)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a> 1  if j = 0 then
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a> 2      // 抛物面搜索：在 q0, x, q1 三点张成的曲线上取点
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a> 3      qa ← l(l-qd1) / (qd0(qd0+qd1))
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a> 4      qb ← (l+qd0)(qd1-l) / (qd0·qd1)
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a> 5      qc ← l(l+qd0) / (qd1(qd0+qd1))
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a> 6      t ← qa·q0 + qb·x + qc·q1
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a> 7  else
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a> 8      t ← x + l·v_j                     // 线性搜索
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a> 9  end if
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>10  t ← 边界变换(t)                        // 用户坐标
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>11  nf ← nf + 1;  nevals ← nevals + 1
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>12  v ← f(t)
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>13  if v &lt; fbest then fbest ← v; xbest ← t end if
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>14  检查 forced / maxeval / maxtime / minf_max
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>15  return v
+</span></code></pre></div>
+<p>第 8 行和 <code>min_</code> 的第 30 行合起来，就是 PRAXIS 的主要算术开销：<strong>每条方向一次 <span class="arithmatex">\(O(n)\)</span> 的 axpy，每次外层迭代 <span class="arithmatex">\(O(n^2)\)</span> 条方向</strong>，合计 <span class="arithmatex">\(O(n^3)\)</span>；再加上每轮一次 <span class="arithmatex">\(O(n^3)\)</span> 的 SVD。</p>
+<h3 id="524-二次外推">5.2.4 二次外推<a class="headerlink" href="#524-二次外推" title="Permanent link">&para;</a></h3>
+<p><code>quad_()</code> 在三个点 <span class="arithmatex">\(q_0\)</span>、<span class="arithmatex">\(q_1\)</span>、当前 <span class="arithmatex">\(x\)</span> 之间做一次抛物线插值，等价于“假设我们处在弯曲山谷里，沿抛物面再走一步”。它只在 <code>nl &gt;= n·3·n</code>（即累计一维搜索次数足够多）时才真正求解，否则退化为 <span class="arithmatex">\(x \leftarrow q_1\)</span>。</p>
+<p>这一步也是后面 <code>d_j</code> 的输入：<code>quad_</code> 更新 <code>qd1 = ||x_old - x_new||</code>，主循环再用它和 <code>qd0</code> 一起推出 <code>qa/qb/qc</code>。</p>
+<h2 id="53-串行实现">5.3 串行实现<a class="headerlink" href="#53-串行实现" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">文件 / 函数</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>praxis_()</code></td>
+<td style="text-align: left;">主循环，外层 + 内层 + 二次外推 + 方向更新</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>min_()</code></td>
+<td style="text-align: left;">一维极小，维护二阶差商估计</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flin_()</code></td>
+<td style="text-align: left;">在一维参数上构造试验点、调用目标函数、检查停止条件</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>minfit_()</code></td>
+<td style="text-align: left;">Golub–Reinsch 双对角 SVD，<span class="arithmatex">\(m=n\)</span>、<span class="arithmatex">\(p=0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sort_()</code></td>
+<td style="text-align: left;">选择排序，按 <span class="arithmatex">\(d\)</span> 降序重排 <span class="arithmatex">\(V\)</span> 的列</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>quad_()</code></td>
+<td style="text-align: left;">抛物面外推</td>
+</tr>
+</tbody>
+</table>
+<p>实现上有几个“历史包袱”，读代码时容易困惑：</p>
+<ul>
+<li><strong>这是 f2c 转换出来的 Fortran 代码</strong>：数组从 1 开始（<code>--x</code> 之类的“参数调整”），<code>goto L40/L70/L110/L160/L200</code> 对应 Fortran 的语句标号，注释里的 <code>L10:</code> <code>L45:</code> 就是原始行号。</li>
+<li><strong>工作区是手工切分的</strong>：<code>malloc(sizeof(double) * (n*n + n*9))</code>，然后 <code>q_1.v = work; q_1.q0 = q_1.v + n*n; ...</code> 依次切出 <code>v</code>、<code>q0</code>、<code>q1</code>、<code>t_flin</code>、<code>xbest</code>、<code>d</code>、<code>y</code>、<code>z</code>、<code>e_minfit</code>、<code>prev_xbest</code>。</li>
+<li><strong><code>sort_</code> 是 <span class="arithmatex">\(O(n^2)\)</span> 的选择排序</strong>，每轮外层迭代都要重排 <span class="arithmatex">\(n\)</span> 列、每列 <span class="arithmatex">\(n\)</span> 个元素。</li>
+<li><strong><code>minfit_</code> 是双对角化 + QR 迭代</strong>，复杂度 <span class="arithmatex">\(O(n^3)\)</span>，但常数比“显式形成 <span class="arithmatex">\(V^{\mathsf T}V\)</span> 再求特征值”小得多，也不会平方条件数——这正是 Brent 注释里强调的“without squaring the condition number”。</li>
+</ul>
+<h3 id="531-复杂度分解">5.3.1 复杂度分解<a class="headerlink" href="#531-复杂度分解" title="Permanent link">&para;</a></h3>
+<p>设外层迭代 <span class="arithmatex">\(K\)</span> 轮、内层每轮 <span class="arithmatex">\(O(n^2)\)</span> 条方向：</p>
+<div class="arithmatex">\[
+T \approx \underbrace{K\,n^2\,(t_f + c_{\text{axpy}}n)}_{\text{线搜索}}
++ \underbrace{K\,(c_{\text{svd}}n^3 + c_{\text{sort}}n^2)}_{\text{方向更新}} .
+\]</div>
+<p>其中 <span class="arithmatex">\(t_f\)</span> 是单次目标函数评估，<span class="arithmatex">\(c_{\text{axpy}}n\)</span> 是构造试验点的成本。当 <span class="arithmatex">\(t_f\)</span> 很小而 <span class="arithmatex">\(n\)</span> 较大时，第二项（SVD + 排序）会占主导，这就是 DCU 版本的立足点。</p>
+<h2 id="54-dcu-并行化的两个切入点">5.4 DCU 并行化的两个切入点<a class="headerlink" href="#54-dcu-并行化的两个切入点" title="Permanent link">&para;</a></h2>
+<h3 id="541-为什么不能并行目标函数评估">5.4.1 为什么不能并行目标函数评估<a class="headerlink" href="#541-为什么不能并行目标函数评估" title="Permanent link">&para;</a></h3>
+<p>PRAXIS 的线搜索是严格串行的：</p>
+<ul>
+<li>第 <span class="arithmatex">\(k+1\)</span> 个试探点由第 <span class="arithmatex">\(k\)</span> 个试探点的函数值决定（<code>d2</code>、<code>d1</code>、<code>x2</code> 都依赖 <code>f0/f1/f2</code>）；</li>
+<li>内层的随机步虽然一次性扰动所有坐标，但只产生<strong>一个</strong>评估；</li>
+<li>二次外推也只产生一个评估。</li>
+</ul>
+<p>也就是说，PRAXIS 的评估之间存在数据依赖，无法批量投机；评估本身无法并行，只能并行<strong>评估之外的线性代数</strong>。</p>
+<h3 id="542-切入点一设备目标函数">5.4.2 切入点一：设备目标函数<a class="headerlink" href="#542-切入点一设备目标函数" title="Permanent link">&para;</a></h3>
+<p><code>HIPpraxis</code> 允许用户只提供<strong>设备端目标函数</strong>（<code>nlopt_set_min_objective_device()</code>），此时 <code>EvalCtx::use_device</code> 为真，每次评估走：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">__global__</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">hip_praxis_eval_kernel</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nlopt_func</span><span class="w"> </span><span class="n">f</span><span class="p">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">                                              </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f_data</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">                                              </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">{</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="o">*</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">f_data</span><span class="p">);</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>注意这里是 <strong><code>dim3(1), dim3(1)</code>——单线程单 block</strong>。它不是为了并行，而是为了“目标函数只在设备上可用”这种场景（例如目标函数依赖设备常驻数据）。真正的并行度仍然是 1。</p>
+<p>代价是每次评估都要一次 H2D 拷贝、一次 kernel 启动、一次同步、一次 D2H 拷贝。所以只有当目标函数本身在设备上很重（或根本无法搬到主机）时才划算；如果目标函数是普通的主机函数，<code>EvalCtx</code> 会优先用主机版本（<code>obj-&gt;f</code> 优先于 <code>obj-&gt;f_device</code>）。</p>
+<p><code>maximize_device</code> 是为“只有设备目标 + 求最大值”准备的：设备内核算完原值后，主机取负，<code>nlopt_optimize()</code> 最后再翻回来。主机目标走的是 <code>f_max</code> 包装器，不需要这个标志。</p>
+<h3 id="543-切入点二minfit_-的-svd">5.4.3 切入点二：<code>minfit_</code> 的 SVD<a class="headerlink" href="#543-切入点二minfit_-的-svd" title="Permanent link">&para;</a></h3>
+<p>主循环里唯一适合设备的是第 60–61 行：转置后的方向矩阵 <span class="arithmatex">\(V\)</span> 的奇异值分解。它满足三个条件：</p>
+<ol>
+<li><strong>计算密集</strong>：<span class="arithmatex">\(O(n^3)\)</span> 算术，且访存模式规整；</li>
+<li><strong>每轮只做一次</strong>：不像线搜索那样每次评估都要一个 kernel，启动开销可以摊薄；</li>
+<li><strong>无数据依赖</strong>：<span class="arithmatex">\(V\)</span> 完全确定后才分解。</li>
+</ol>
+<p>是否上设备的判据是<strong>规模</strong>，不是工作量乘积：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">HIPPRAXIS_SVD_MIN_N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">...</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nw</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">svd_min_n</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">svd_factor</span><span class="p">(</span><span class="o">*</span><span class="n">svd</span><span class="p">,</span><span class="w"> </span><span class="n">nw</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">else</span><span class="w">                    </span><span class="p">{</span><span class="w"> </span><span class="n">minfit_host</span><span class="p">(</span><span class="n">nw</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li>阈值默认 128，可用 <code>NLOPT_HIPPRAXIS_SVD_MIN_N</code> 覆盖；</li>
+<li>判据用的是<strong>去掉固定维之后的工作维度 <code>nw</code></strong>，不是用户传入的 <code>n</code>；</li>
+<li>小于阈值时直接调用串行实现导出的 <code>praxis_minfit_host()</code>，<strong>完全不初始化设备</strong>（<code>HipPraxisSvd</code> 是懒创建的，只有第一次 <code>nw &gt;= 128</code> 时才 <code>new</code>）；</li>
+<li><code>svd_attempted</code> 保证设备对象只创建一次，之后复用。</li>
+</ul>
+<p>设备 SVD 之所以比“主机 SVD + 大量小 kernel”更划算，还因为 PRAXIS 的 <span class="arithmatex">\(n\)</span> 通常只有几十到几千：在这个区间里，<code>hipSOLVER</code> 的 <code>gesvd</code> 会启动<strong>数千个小 kernel</strong>，而每次进程启动还要付几百毫秒的模块加载。这也是默认后端是自研 Jacobi 而不是 <code>hipSOLVER</code> 的原因，见下一节。</p>
+<h2 id="55-svd-后端设计">5.5 SVD 后端设计<a class="headerlink" href="#55-svd-后端设计" title="Permanent link">&para;</a></h2>
+<h3 id="551-接口">5.5.1 接口<a class="headerlink" href="#551-接口" title="Permanent link">&para;</a></h3>
+<p><code>HipPraxisSvd</code> 的契约与 <code>minfit_()</code> 对齐：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>compute(n, A, S, V)</code></td>
+<td style="text-align: left;"><code>A</code> 为 <span class="arithmatex">\(n\times n\)</span> 列主序；返回时 <code>S</code> 是 <span class="arithmatex">\(n\)</span> 个奇异值，<code>V</code> 的列是右奇异向量</td>
+</tr>
+<tr>
+<td style="text-align: left;">别名</td>
+<td style="text-align: left;"><code>A</code> 与 <code>V</code> 可以是同一块内存（<code>svd_factor</code> 就是这么用的）</td>
+</tr>
+<tr>
+<td style="text-align: left;">重载</td>
+<td style="text-align: left;">另有 <code>const float*</code> 版本，供工作状态本身就是 float 的调用者使用，边界处不做转换</td>
+</tr>
+<tr>
+<td style="text-align: left;">可用性</td>
+<td style="text-align: left;"><code>available()</code> 为假时 <code>compute()</code> 直接返回 false</td>
+</tr>
+</tbody>
+</table>
+<p>后端由环境变量 <code>NLOPT_HIPPRAXIS_SVD_BACKEND</code> 选择：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">取值</th>
+<th style="text-align: left;">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>jacobi</code>（默认）</td>
+<td style="text-align: left;">自研单边 Hestenes Jacobi，只用 HIP runtime</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hip</code> / <code>hipsolver</code></td>
+<td style="text-align: left;"><code>hipSOLVER</code> 的 <code>gesvd</code>，用于 A/B 对比和超大维度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>off</code> / <code>none</code></td>
+<td style="text-align: left;">关闭设备 SVD，<code>compute()</code> 返回 false</td>
+</tr>
+</tbody>
+</table>
+<p>注意后端选择和维度判断是<strong>两级</strong>的：即使选了 <code>jacobi</code>，当 <span class="arithmatex">\(n\)</span> 超过共享内存上限时也会落到 <code>hipSOLVER</code>。</p>
+<h3 id="552-为什么默认不用-hipsolver">5.5.2 为什么默认不用 hipSOLVER<a class="headerlink" href="#552-为什么默认不用-hipsolver" title="Permanent link">&para;</a></h3>
+<p>代码注释给了两条理由，都是实测得到的：</p>
+<ol>
+<li><strong>每进程模块加载</strong>：<code>hipSOLVER</code> 初始化要几百毫秒，而 PRAXIS 的一轮迭代可能只有几十毫秒；</li>
+<li><strong>小 kernel 太多</strong>：<code>gesvd</code> 内部是大量 BLAS-&frac12; 级别的调用，在 PRAXIS 常用的 <span class="arithmatex">\(n\)</span> 区间里，启动开销远大于计算本身。</li>
+</ol>
+<p>自研 Jacobi 的策略是“<strong>每个旋转子步一个 kernel，一对工作列放共享内存</strong>”，把整个分解留在 HIP runtime 里，只付一次上下文和每 sweep 约 <span class="arithmatex">\(n\)</span> 次 kernel 启动。</p>
+<h3 id="553-单边-jacobi-svd">5.5.3 单边 Jacobi SVD<a class="headerlink" href="#553-单边-jacobi-svd" title="Permanent link">&para;</a></h3>
+<p>单边（one-sided）Jacobi 的思想：不显式构造 <span class="arithmatex">\(U\)</span>，而是对 <span class="arithmatex">\(A\)</span> 反复做<strong>右乘</strong>的 Givens 旋转，把各列变成两两正交：</p>
+<div class="arithmatex">\[
+A\,V = U\,\Sigma,\qquad V = G_1G_2\cdots G_k .
+\]</div>
+<p>旋转完成后：</p>
+<ul>
+<li><span class="arithmatex">\(V\)</span> 的列就是右奇异向量（直接就是 PRAXIS 要的搜索方向）；</li>
+<li>旋转后 <span class="arithmatex">\(A\)</span> 的<strong>列范数</strong>就是奇异值 <span class="arithmatex">\(\sigma_j\)</span>。</li>
+</ul>
+<p>不需要 <span class="arithmatex">\(U\)</span>，也不需要 <span class="arithmatex">\(V^{\mathsf T}\)</span> 的转置回写，正好匹配 PRAXIS 的接口。</p>
+<p><strong>配对调度</strong>。每一对列 <span class="arithmatex">\((p,q)\)</span> 必须互不重叠，否则同一列会被两个 block 同时改写。实现用的是 round-robin（circle）调度：把 <span class="arithmatex">\(n\)</span> 向上取偶得到 <span class="arithmatex">\(m\)</span>，令 <code>half = m/2</code>；第 <code>step</code> 个子步中，block 0 处理 <span class="arithmatex">\((m-1,\ \text{step})\)</span>，block <span class="arithmatex">\(b\)</span> 处理</p>
+<div class="arithmatex">\[
+\begin{aligned}
+p &amp;= (\text{step}+b) \bmod (m-1),\\
+q &amp;= \bigl(\text{step}+m-1-(b \bmod (m-1))\bigr) \bmod (m-1).
+\end{aligned}
+\]</div>
+<p>这样 <span class="arithmatex">\(m-1\)</span> 个子步恰好把<strong>每一对无序列访问一次</strong>，且每个子步内的所有配对互不相交——可以一次启动 <code>half</code> 个 block 并行完成。<span class="arithmatex">\(n\)</span> 为奇数时多出来的“虚拟选手”下标 <span class="arithmatex">\(\ge n\)</span> 被直接跳过。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>算法 4  hip_praxis_jacobi_sweep_kernel(step)
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>网格: half = m/2 个 block，每个 block 256 线程
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>输入: a (n×n, 列主序), v (累积的右奇异向量), tol, rotations
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a> 1  if blockIdx.x = 0 then (p, q) ← (m-1, step)
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    else 按 round-robin 公式算 (p, q)
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a> 2  if p ≥ n 或 q ≥ n 或 p = q then return
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a> 3  交换使 p &lt; q
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a> 4  把 a[:,p]、a[:,q] 拷进共享内存 ap、aq
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a> 5  alpha ← Σ ap²;  beta ← Σ aq²;  gamma ← Σ ap·aq   // 块内归约
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a> 6  if gamma² ≤ tol²·alpha·beta then return          // 这一对已正交
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a> 7  zeta ← (beta - alpha) / (2·gamma)
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    t ← sign(zeta) / (|zeta| + sqrt(1 + zeta²))
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    c ← 1/sqrt(1 + t²);  s ← c·t
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a> 8  if threadIdx.x = 0 then atomicAdd(rotations, 1)
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a> 9  a[:,p] ← c·ap - s·aq;   a[:,q] ← s·ap + c·aq
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    v[:,p] ← c·vp - s·vq;   v[:,q] ← s·vp + c·vq
+</span></code></pre></div>
+<p>第 7 行是 Hestenes 旋转的稳定形式：当 <span class="arithmatex">\(|\zeta|\)</span> 很大时，<span class="arithmatex">\(|\zeta|+\sqrt{1+\zeta^2}\)</span> 不会出现“两个相近大数相减”的抵消，比直接写 <span class="arithmatex">\(\tan\theta\)</span> 稳定。由于所有线程算的是同一个标量表达式，旋转结果是<strong>确定性</strong>的。</p>
+<p><strong>收敛判据</strong>。每次 sweep 前把 <code>rotations</code> 清零；整个 sweep 结束后读回：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">converged</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">rotations</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span></code></pre></div>
+<p>也就是说，只有<strong>一整轮没有任何一对需要旋转</strong>才算收敛。这比“残差小于阈值”更保守，但实现简单、判断可靠。</p>
+<p><strong>奇异值 kernel</strong>。旋转结束后，奇异值就是列范数，每个 block 负责一列：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>算法 5  hip_praxis_jacobi_norm_kernel
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>网格: n 个 block，每个 block 256 线程
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a> 1  col ← blockIdx.x
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a> 2  sum ← Σ_i a[i, col]²         // 线程按 i 步进，块内归约
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a> 3  if threadIdx.x = 0 then s[col] ← sqrt(sum)
+</span></code></pre></div>
+<p><strong>共享内存上限</strong>。一对工作列要占 <span class="arithmatex">\(2n\)</span> 个元素，加上 <span class="arithmatex">\(3\times256\)</span> 的归约暂存：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">工作精度</th>
+<th style="text-align: left;">单个元素</th>
+<th style="text-align: left;">上限 <span class="arithmatex">\(n\)</span></th>
+<th style="text-align: left;">理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">double</td>
+<td style="text-align: left;">8 B</td>
+<td style="text-align: left;">2048</td>
+<td style="text-align: left;"><span class="arithmatex">\(2\times2048\times8 = 32\)</span> KB</td>
+</tr>
+<tr>
+<td style="text-align: left;">float</td>
+<td style="text-align: left;">4 B</td>
+<td style="text-align: left;">4096</td>
+<td style="text-align: left;">同样的 32 KB 装两倍</td>
+</tr>
+</tbody>
+</table>
+<p>超过上限就自动走 <code>hipSOLVER</code>。这也解释了为什么混合精度下 Jacobi 能覆盖的维度翻倍：<strong>不是算法变了，是共享内存装得下更多列</strong>。</p>
+<h3 id="554-hipsolver-路径">5.5.4 hipSOLVER 路径<a class="headerlink" href="#554-hipsolver-路径" title="Permanent link">&para;</a></h3>
+<p><code>hipsolver_run()</code> 调用 <code>hipsolverDgesvd</code> / <code>hipsolverSgesvd</code>，<code>jobu = jobvt = 'S'</code>（thin SVD）。有三个实现细节：</p>
+<ol>
+<li><strong><code>U</code> 必须给真实存储</strong>：部分 DTK 版本不接受 <code>jobu = 'N'</code> 配 <code>U = nullptr</code>，所以总是分配 <code>u</code> 和 <code>vt</code>；</li>
+<li><strong>布局要转置</strong>：<code>hipSOLVER</code> 返回的是 <span class="arithmatex">\(V^{\mathsf T}\)</span>（列主序，<code>h_vt[row + col*n]</code>），而 PRAXIS 要的是列向量形式，所以要一次 <span class="arithmatex">\(O(n^2)\)</span> 的转置回写；</li>
+<li><strong>在默认流上跑</strong>：<code>hipSOLVER</code> 用默认流，所以上传后先 <code>hipStreamSynchronize</code>，再调用。</li>
+</ol>
+<p><code>rwork</code> 统一按 <code>5n</code> 分配，<code>info</code> 非 0 直接判失败。</p>
+<h3 id="555-失败行为">5.5.5 失败行为<a class="headerlink" href="#555-失败行为" title="Permanent link">&para;</a></h3>
+<p>这里没有回退路径，失败是硬失败，需要特别注意：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">情形</th>
+<th style="text-align: left;">行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(nw &lt; 128\)</span></td>
+<td style="text-align: left;">走主机 <code>minfit_</code>，不碰设备</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>backend=off</code> 且 <span class="arithmatex">\(nw \ge 128\)</span></td>
+<td style="text-align: left;"><code>available()</code> 为假 → 直接返回 <code>NLOPT_FAILURE</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">设备不可用（无 DCU）且 <span class="arithmatex">\(nw \ge 128\)</span></td>
+<td style="text-align: left;">同上，<code>NLOPT_FAILURE</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Jacobi 达到 sweep 上限仍未收敛</td>
+<td style="text-align: left;"><strong>仍返回成功</strong>，只是最后几轮旋转数不为 0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hipSOLVER</code> 返回非 0 <code>info</code></td>
+<td style="text-align: left;"><code>NLOPT_FAILURE</code></td>
+</tr>
+</tbody>
+</table>
+<p>后两条值得展开：Jacobi 不把“达到 30 次 sweep”当失败，这符合迭代法的常规做法（结果仍是当前最好的正交化）；但 <code>hipSOLVER</code> 的 <code>info != 0</code> 是硬错误。如果希望设备不可用时也能跑，需要显式设置 <code>NLOPT_HIPPRAXIS_SVD_MIN_N</code> 到一个大于问题维度的值，或者用 <code>NLOPT_LN_PRAXIS</code> 串行算法。</p>
+<h2 id="56-主机侧工程优化">5.6 主机侧工程优化<a class="headerlink" href="#56-主机侧工程优化" title="Permanent link">&para;</a></h2>
+<p>PRAXIS 每次外层迭代要做 <span class="arithmatex">\(O(n^2)\)</span> 次评估，每次评估都要把工作向量变换到用户坐标再做一次 axpy。这个常数在 <span class="arithmatex">\(n\)</span> 较大时相当可观，所以 HIP 版本在主机侧做了三处专门优化。它们与并行无关，但直接影响“DCU 到底快了多少”的实测结论。</p>
+<h3 id="561-边界变换融合进线搜索">5.6.1 边界变换融合进线搜索<a class="headerlink" href="#561-边界变换融合进线搜索" title="Permanent link">&para;</a></h3>
+<p>串行实现的边界处理在算法<strong>外面</strong>：<code>optimize.c</code> 先 <code>x_bound_inv()</code> 把起点变换到无界空间，跑完再 <code>x_bound()</code> 变换回来。HIP 版本把变换搬进 <code>EvalCtx</code>，并且<strong>按坐标分类一次</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><code>mode</code></th>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">变换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">两侧都无界</td>
+<td style="text-align: left;">恒等</td>
+</tr>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">两侧都有界</td>
+<td style="text-align: left;"><span class="arithmatex">\(\text{mid} + \tanh(v)\cdot\text{width}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">只有下界</td>
+<td style="text-align: left;"><span class="arithmatex">\(l + v^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">只有上界</td>
+<td style="text-align: left;"><span class="arithmatex">\(u - v^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><span class="arithmatex">\(l = u\)</span>（固定维）</td>
+<td style="text-align: left;">从工作空间移除，直接取 <span class="arithmatex">\(l\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>分类只在构造时做一次，之后每次评估不再判断 <code>isinf</code>。由此得到三条快路径：</p>
+<ul>
+<li><strong><code>pass_through</code></strong>：所有坐标都自由，工作向量就是评估点，连拷贝都省了；</li>
+<li><strong><code>flat_map</code></strong>：所有坐标都是双侧有界且顺序连续，可以用一条平坦循环（甚至 AVX2）处理；</li>
+<li><strong><code>both_map</code></strong>：都有双侧界但中间夹着固定维，打包算 <span class="arithmatex">\(\tanh\)</span> 再散写回去。</li>
+</ul>
+<p>最关键的是 <strong><code>store_flat()</code> 把变换融合进 <code>flin_()</code> 的 axpy</strong>：<code>t_i = x_i + l·v_ij</code> 算完立刻变换，不再单独遍历一遍向量。注释里明确写了这是为了“一次评估一次遍历，而不是两次”。</p>
+<h3 id="562-有理-tanh-与-avx2">5.6.2 有理 tanh 与 AVX2<a class="headerlink" href="#562-有理-tanh-与-avx2" title="Permanent link">&para;</a></h3>
+<p>边界变换里的 <code>tanh</code> 被换成了有理逼近</p>
+<div class="arithmatex">\[
+\tanh x \approx \frac{x\,(135135 + x^2(17325 + x^2(378 + x^2)))}
+{135135 + x^2(62370 + x^2(3150 + 28x^2))},
+\]</div>
+<p>在 <span class="arithmatex">\(|x| &gt; 4.97\)</span> 时直接取 <span class="arithmatex">\(\pm1\)</span>。选择这个形式不是因为它更准，而是因为它<strong>没有分支</strong>：可以用 <code>select</code> 代替条件跳转，整条循环可以向量化。AVX2 版本 <code>map_flat_avx2()</code> 一次处理 4 个坐标，注释里的实测是每坐标 1.35 ns（标量）对 0.59 ns（AVX2），<span class="arithmatex">\(n = 512\)</span> 时测的。</p>
+<p>代码还强调“算术与标量版本完全相同（同样的运算顺序、IEEE 除法），所以结果逐位一致”——分母仍是精确的 IEEE 除法，只是吞吐提高了。<code>have_avx2()</code> 用 <code>__builtin_cpu_supports</code> 在运行时判定，非 x86 平台整个 SIMD 分支不编译。</p>
+<h3 id="563-sort_-改用-tim_sort">5.6.3 <code>sort_</code> 改用 tim_sort<a class="headerlink" href="#563-sort_-改用-tim_sort" title="Permanent link">&para;</a></h3>
+<p>串行实现的 <code>sort_</code> 是选择排序：<span class="arithmatex">\(O(n^2)\)</span> 次比较，再对每列做 <span class="arithmatex">\(O(n)\)</span> 的交换，总计 <span class="arithmatex">\(O(n^2)\)</span> 比较 + <span class="arithmatex">\(O(n^2)\)</span> 列拷贝。HIP 版本改成：</p>
+<ol>
+<li>构造 <code>SortKey{key, idx}</code> 数组；</li>
+<li>用 <code>hip-util.h</code> 里的 <code>tim_sort()</code> 排序（<span class="arithmatex">\(O(n\log n)\)</span>）；</li>
+<li>先检查排列是否是恒等（已排好序就<strong>一次拷贝都不做</strong>）；</li>
+<li>否则把列 gather 到 scratch 再整体拷回。</li>
+</ol>
+<p>比较函数在键相等时按原始下标排序，保证与参考实现的“稳定”行为一致——同样的输入得到同样的方向顺序，混合精度下也不会引入随机性。</p>
+<h3 id="564-为什么这里不用-openmp">5.6.4 为什么这里不用 OpenMP<a class="headerlink" href="#564-为什么这里不用-openmp" title="Permanent link">&para;</a></h3>
+<p><code>store_flat()</code> 和 <code>expand()</code> 的注释都写着“no OpenMP here on purpose”：</p>
+<blockquote>
+<p>这个循环每次目标函数评估都要跑一次，而且是访存受限的；一个并行区的开销比循环本身大一个数量级（<span class="arithmatex">\(n=512\)</span> 时实测每次评估 10 µs）。DCU 才是并行资源，主机的变换保持单线程。</p>
+</blockquote>
+<p>这是一条很实际的判断：在这种 <span class="arithmatex">\(O(n)\)</span>、每评估一次的小循环上开线程，收益是负的。</p>
+<h2 id="57-混合精度">5.7 混合精度<a class="headerlink" href="#57-混合精度" title="Permanent link">&para;</a></h2>
+<h3 id="571-只窄化两处">5.7.1 只窄化两处<a class="headerlink" href="#571-只窄化两处" title="Permanent link">&para;</a></h3>
+<p>PRAXIS 的混合精度（<code>nlopt_set_mixed_precision()</code>）只窄化线性代数，<strong>不碰搜索状态</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据 / 计算</th>
+<th style="text-align: left;">精度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">方向矩阵 <span class="arithmatex">\(V\)</span> 的存储与 <span class="arithmatex">\(O(n^2)\)</span> 搬移（转置、缩放、<code>sort_</code> 的列 gather）</td>
+<td style="text-align: left;"><strong>float</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flin_()</code> 中读取 <span class="arithmatex">\(V\)</span> 的 axpy</td>
+<td style="text-align: left;"><strong>float</strong>（读入后立即转 double 参与累加）</td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU SVD 的分解本身（<span class="arithmatex">\(A\)</span>、旋转、<span class="arithmatex">\(S\)</span>、<span class="arithmatex">\(V\)</span>）</td>
+<td style="text-align: left;"><strong>float</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">工作向量 <span class="arithmatex">\(x\)</span>、试验点 <span class="arithmatex">\(t\)</span></td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">二次模型状态 <span class="arithmatex">\(q_0\)</span>、<span class="arithmatex">\(q_1\)</span>、<code>qa/qb/qc/qd0/qd1</code></td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">步长尺度 <code>ldt</code>、<code>h</code>、<code>t2_old</code>、<code>t_old</code></td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">奇异值 <span class="arithmatex">\(d_j\)</span> 与排序</td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标函数值与所有停止判断</td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>machep</code>（线搜索阈值）</td>
+<td style="text-align: left;">double（始终是调用者的 <code>DBL_EPSILON</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>一句话：<strong>只有“方向”被窄化，所有“决策”都留在 double</strong>。</p>
+<h3 id="572-为什么不能窄化搜索状态">5.7.2 为什么不能窄化搜索状态<a class="headerlink" href="#572-为什么不能窄化搜索状态" title="Permanent link">&para;</a></h3>
+<p>代码顶部的注释给出了实测结论，这一条比公式更重要：</p>
+<blockquote>
+<p>把<strong>状态</strong>（甚至只是边界变换）窄化，会让线搜索无法分辨进展：PRAXIS 在 <span class="arithmatex">\(10^{-7}\sim10^{-9}\)</span> 的尺度上比较函数值、检验二次模型，而这正好处在它自己试验点的 float 噪声水平——代价是评估次数增加 40%–170%。</p>
+</blockquote>
+<p>原因很直接：<code>min_()</code> 用 <span class="arithmatex">\(f_0,f_1,f_2\)</span> 三个函数值做二次插值，差值本身可能是 <span class="arithmatex">\(10^{-9}\)</span> 量级；如果 <span class="arithmatex">\(x\)</span> 或 <span class="arithmatex">\(t\)</span> 只有 7 位有效数字，<span class="arithmatex">\(f(x+10^{-9})\)</span> 与 <span class="arithmatex">\(f(x)\)</span> 就无法区分，二阶差商估计会退化，线搜索只能不断减半步长。而 <span class="arithmatex">\(V\)</span> 只参与 axpy，<strong>不参与任何“是否收敛”的判断</strong>，所以它的精度损失只体现在方向的准确性上，代价小得多。</p>
+<h3 id="573-实现机制">5.7.3 实现机制<a class="headerlink" href="#573-实现机制" title="Permanent link">&para;</a></h3>
+<p>整个主循环被写成一个模板：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nlopt_result</span><span class="w"> </span><span class="n">run_</span><span class="p">(...);</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">...</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mixed_precision</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">run_</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(...);</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">return</span><span class="w"> </span><span class="n">run_</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(...);</span>
+</span></code></pre></div>
+<p><code>T</code> 只影响三样东西：</p>
+<ul>
+<li><code>QState&lt;T&gt;::v</code>（方向矩阵）与 <code>sort_cols</code> 的存储类型；</li>
+<li><code>std::numeric_limits&lt;T&gt;::epsilon()</code> 推出的 <code>small</code>、<code>vsmall</code>、<code>large</code>、<code>vlarge</code>；</li>
+<li><code>svd_factor()</code> / <code>minfit_host()</code> 的重载选择。</li>
+</ul>
+<p>其余全部是 <code>double</code>：<code>std::vector&lt;double&gt; xw</code>、<code>q.t_flin</code>、<code>d</code>、<code>y</code>、<code>z</code>、<code>xbest</code>、<code>prev_xbest</code>。<code>flin_()</code> 里 <code>static_cast&lt;double&gt;(q.V(i,j))</code> 把 float 方向读成 double 再累加，所以 axpy 的累加仍是 double。</p>
+<p>一个容易忽略的细节是<strong>溢出保护跟着工作精度走，而步长启发式不跟</strong>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">machep</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">machep_caller</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 始终 DBL_EPSILON</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">scale_eps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">epsilon</span><span class="p">();</span><span class="w">  </span><span class="c1">// float 时是 1.19e-7</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">small</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">scale_eps</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">scale_eps</span><span class="p">;</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">vsmall</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">small</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">small</span><span class="p">;</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">large</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">small</span><span class="p">;</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">vlarge</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vsmall</span><span class="p">;</span>
+</span></code></pre></div>
+<p>原因写在注释里：<code>machep</code> 决定“线搜索还愿意尝试多小的步长”，而目标函数永远用 double 评估，所以放宽它只会损失精度、不会省时间；而 <code>1/x²</code> 这类保护值如果仍按 double 算（<code>1e-32</code> 量级），在 float 的 <code>V</code> 上会溢出，必须跟着工作精度缩放。</p>
+<p><code>min_()</code> 内部的 <code>small = machep * machep</code> 依然用调用者的 <code>DBL_EPSILON</code>，这是有意的：线搜索的容差属于“决策”，不属于“方向”。</p>
+<h3 id="574-svd-的两种精度进入方式">5.7.4 SVD 的两种精度进入方式<a class="headerlink" href="#574-svd-的两种精度进入方式" title="Permanent link">&para;</a></h3>
+<p>混合精度下，SVD 有两条路，取决于调用者的工作状态：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">调用路径</th>
+<th style="text-align: left;">模板实例</th>
+<th style="text-align: left;">边界转换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>run_&lt;float&gt;</code> 且走设备</td>
+<td style="text-align: left;"><code>jacobi_run&lt;float, float&gt;</code></td>
+<td style="text-align: left;">无（<span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(S\)</span>、<span class="arithmatex">\(V\)</span> 都是 float）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>run_&lt;double&gt;</code> 但 <code>mixed_precision != 0</code></td>
+<td style="text-align: left;"><code>jacobi_run&lt;float, double&gt;</code></td>
+<td style="text-align: left;">上传时 double → float，下载时 float → double</td>
+</tr>
+<tr>
+<td style="text-align: left;">主机 <code>minfit_host</code>（<span class="arithmatex">\(nw &lt; 128\)</span>）</td>
+<td style="text-align: left;">重载 <code>minfit_host(n, vector&lt;float&gt;&amp;, vector&lt;double&gt;&amp;)</code></td>
+<td style="text-align: left;">加宽成 double 调参考实现，再窄化回来</td>
+</tr>
+</tbody>
+</table>
+<p>第一条路径之所以存在，是因为 <code>run_&lt;float&gt;</code> 的 <code>q.v</code> 本身就是 <code>std::vector&lt;float&gt;</code>，<code>svd.compute(n, float*, float*, float*)</code> 直接吃 float，边界处<strong>一次转换都没有</strong>。这也是头文件里“so a mixed-precision caller can keep its whole working state in float and nothing is converted at this boundary”的意思。</p>
+<h3 id="575-容差与精度地板">5.7.5 容差与精度地板<a class="headerlink" href="#575-容差与精度地板" title="Permanent link">&para;</a></h3>
+<p>Jacobi 的停止判据是相对正交性：</p>
+<div class="arithmatex">\[
+\gamma^2 \le \text{tol}^2\,\alpha\beta .
+\]</div>
+<p><code>tol</code> 默认 <code>1e-15</code>，但不能直接用：双精度下这个值还勉强可达，float 下永远达不到。所以有 <code>tol_for&lt;T&gt;()</code>：</p>
+<div class="arithmatex">\[
+\text{tol}_{\text{eff}} = \max\left(\text{tol},\ \max\left(8\sqrt{n}\,\epsilon_T,\ 4\epsilon_T\right)\right).
+\]</div>
+<p>两个地板的含义不同：</p>
+<ul>
+<li><span class="arithmatex">\(4\epsilon_T\)</span>：工作精度本身的极限（double 约 <span class="arithmatex">\(8.9\times10^{-16}\)</span>，float 约 <span class="arithmatex">\(4.8\times10^{-7}\)</span>）；</li>
+<li><span class="arithmatex">\(8\sqrt{n}\,\epsilon_T\)</span>：块内归约 <span class="arithmatex">\(n\)</span> 个乘积后，两个列向量的点积本身分辨不到更好——不加这个地板，大 <span class="arithmatex">\(n\)</span> 下会一直“旋转”舍入噪声，直到 30 次 sweep 用完也不报收敛。</li>
+</ul>
+<p>代价是明确的：float 下 <span class="arithmatex">\(V\)</span> 和 <span class="arithmatex">\(S\)</span> 只有约 7 位有效数字。如果 <code>minfit_</code> 的输入矩阵严重病态（条件数超过 <span class="arithmatex">\(10^7\)</span>），float 分解会丢掉 double 管线能保留的信息。这不是“精度略降”，而是<strong>信息真的没了</strong>，需要在实验里显式检查。</p>
+<h2 id="58-参数阈值与调优">5.8 参数、阈值与调优<a class="headerlink" href="#58-参数阈值与调优" title="Permanent link">&para;</a></h2>
+<h3 id="581-环境变量">5.8.1 环境变量<a class="headerlink" href="#581-环境变量" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">变量</th>
+<th style="text-align: left;">默认值</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>NLOPT_HIPPRAXIS_SVD_MIN_N</code></td>
+<td style="text-align: left;">128</td>
+<td style="text-align: left;">低于此工作维度走主机 <code>minfit_</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NLOPT_HIPPRAXIS_SVD_BACKEND</code></td>
+<td style="text-align: left;"><code>jacobi</code></td>
+<td style="text-align: left;"><code>jacobi</code> / <code>hip</code> / <code>off</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NLOPT_HIPPRAXIS_SVD_SWEEPS</code></td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Jacobi 的最大 sweep 数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NLOPT_HIPPRAXIS_SVD_TOL</code></td>
+<td style="text-align: left;">1e-15</td>
+<td style="text-align: left;">相对正交性容差（按工作精度取地板）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="582-nlopt-参数">5.8.2 NLopt 参数<a class="headerlink" href="#582-nlopt-参数" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">默认</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>t0_tol</code></td>
+<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">若 <span class="arithmatex">\(&gt;0\)</span> 用作 <span class="arithmatex">\(t_0\)</span>；否则由 <code>xtol_abs</code> 的最大值推出，再加 <code>small</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>h0</code>（<code>dx</code>）</td>
+<td style="text-align: left;">自动</td>
+<td style="text-align: left;">初始最大步长，取 <code>dx</code> 各分量绝对值的<strong>最小值</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>machep</code></td>
+<td style="text-align: left;"><code>DBL_EPSILON</code></td>
+<td style="text-align: left;">由 <code>optimize.c</code> 直接传入，用户不可改</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>maxeval</code></td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">按<strong>目标函数评估次数</strong>计，PRAXIS 的评估量正比于 <span class="arithmatex">\(n^2\)</span>，要留足</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ftol_rel/abs</code>、<code>xtol_rel/abs</code></td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">参与 <code>kt</code> 的停滞判断，也参与 <code>flin_</code> 的每次评估检查</td>
+</tr>
+</tbody>
+</table>
+<p>一个常见的坑：PRAXIS 的 <code>maxeval</code> 消耗很快。<span class="arithmatex">\(n=100\)</span> 时一轮外层迭代就可能要上万次评估，如果按“几百次”设上限，算法会在第一次外层迭代中途被 <code>MAXEVAL_REACHED</code> 截断。</p>
+<h3 id="583-实验时应报告的量">5.8.3 实验时应报告的量<a class="headerlink" href="#583-实验时应报告的量" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: left;">为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">目标函数评估次数</td>
+<td style="text-align: left;">PRAXIS 的主要成本，且对精度极敏感</td>
+</tr>
+<tr>
+<td style="text-align: left;">外层迭代数、一维搜索次数 <code>nl</code></td>
+<td style="text-align: left;">判断是否被 <code>maxeval</code> 截断</td>
+</tr>
+<tr>
+<td style="text-align: left;">SVD 时间占比</td>
+<td style="text-align: left;">DCU 加速的实际上限</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jacobi 的 sweep 数与最后一次旋转数</td>
+<td style="text-align: left;">判断是否收敛，还是撞上 30 次上限</td>
+</tr>
+<tr>
+<td style="text-align: left;">最终 <span class="arithmatex">\(f\)</span> 与全 double 的差</td>
+<td style="text-align: left;">混合精度的唯一有效验收标准</td>
+</tr>
+<tr>
+<td style="text-align: left;">墙钟时间</td>
+<td style="text-align: left;">只在上面几项都对齐时才有意义</td>
+</tr>
+</tbody>
+</table>
+<p>如果只报告墙钟时间，很容易把“混合精度让线搜索提前停滞、评估次数变少”误判成“DCU 加速了”。评估次数和最终 <span class="arithmatex">\(f\)</span> 必须一起看。</p>
+<h2 id="59-本章小结">5.9 本章小结<a class="headerlink" href="#59-本章小结" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>PRAXIS 的并行空间很窄</strong>：线搜索严格串行、评估次数随 <span class="arithmatex">\(n^2\)</span> 增长、没有种群也没有对偶，唯一适合设备的是每轮一次的 <span class="arithmatex">\(O(n^3)\)</span> 方向 SVD。</li>
+<li><strong>两个切入点</strong>：设备目标函数（单线程，解决“目标只在设备上”的场景）和 <code>minfit_</code> 的 SVD（真正的并行计算）。</li>
+<li><strong>SVD 后端两级选择</strong>：默认自研单边 Jacobi（避免 <code>hipSOLVER</code> 的模块加载与小 kernel 开销），超过共享内存上限（double 2048 / float 4096）才落到 <code>hipSOLVER</code>。</li>
+<li><strong>Jacobi 的调度</strong>：round-robin 配对保证每个子步内互不重叠，一个子步一次 kernel 启动，整个 sweep 旋转数为 0 才算收敛。</li>
+<li><strong>主机侧优化不是可选项</strong>：边界变换分类一次并融合进 axpy、有理 tanh + AVX2 打包除法、<code>sort_</code> 改用 tim_sort——这些决定了“DCU 之后的墙钟时间”里有多少是真正被加速的。</li>
+<li><strong>混合精度只窄化方向</strong>：<span class="arithmatex">\(V\)</span> 与 SVD 用 float，工作向量、二次模型、步长和所有停止判断保持 double；窄化状态会让评估次数增加 40%–170%。</li>
+<li><strong>没有回退路径</strong>：设备 SVD 不可用且 <span class="arithmatex">\(nw \ge 128\)</span> 时直接返回 <code>NLOPT_FAILURE</code>，只有阈值以下才会走主机 <code>minfit_</code>。</li>
+</ol>
+<h2 id="510-代码位置">5.10 代码位置<a class="headerlink" href="#510-代码位置" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">文件</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>src/algs/praxis/praxis.c</code></td>
+<td style="text-align: left;">串行 PRAXIS（f2c 转换版）与 <code>praxis_minfit_host()</code> 导出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/praxis/praxis.h</code></td>
+<td style="text-align: left;"><code>praxis_()</code> 与主机 <code>minfit_</code> 包装器声明</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPpraxis/HIPpraxis.cpp</code></td>
+<td style="text-align: left;">主机控制流、<code>EvalCtx</code> 边界变换、线搜索、混合精度模板</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPpraxis/HIPpraxis.h</code></td>
+<td style="text-align: left;"><code>HIPpraxis_minimize()</code> 接口与精度语义说明</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPpraxis/HIPpraxis-linalg.cpp</code></td>
+<td style="text-align: left;">Jacobi / hipSOLVER 两个 SVD 后端、设备缓冲、精度转换</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPpraxis/HIPpraxis-linalg.h</code></td>
+<td style="text-align: left;"><code>HipPraxisSvd</code> 接口、阈值与调优参数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/optimize.c</code></td>
+<td style="text-align: left;"><code>NLOPT_LN_PRAXIS</code> / <code>NLOPT_LN_HIP_PRAXIS</code> 分发、<code>initial_step()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/nlopt.h</code></td>
+<td style="text-align: left;">算法编号、<code>nlopt_set_mixed_precision</code> 的适用范围说明</td>
+</tr>
+</tbody>
+</table>
+<h2 id="延伸阅读">延伸阅读<a class="headerlink" href="#延伸阅读" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://nlopt.readthedocs.io/en/latest/NLopt_Algorithms/#praxis-principal-axis">NLopt Algorithms: PRAXIS</a></li>
+<li>R. P. Brent, <em>Algorithms for Finding Zeros and Extrema of Functions Without Calculating Derivatives</em>, Prentice-Hall (1973), Chapter 7.</li>
+<li>G. H. Golub, C. Reinsch, "Singular value decomposition and least squares solutions," <em>Numerische Mathematik</em>, <strong>14</strong>, 403–420 (1970).</li>
+<li>G. E. Forsythe, P. Henrici, "The cyclic Jacobi method for computing the principal values of a complex matrix," <em>Trans. Amer. Math. Soc.</em>, <strong>94</strong>, 1–23 (1960).</li>
+<li><a href="https://rocm.docs.amd.com/projects/HIP/en/latest/">HIP Programming Guide</a></li>
+</ul>
+<blockquote>
+<p>上一章：<a href="../04-ccsaq/">第四章 · CCSAQ 算法与 DCU 并行化</a></p>
+</blockquote>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../04-ccsaq/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第四章 · CCSAQ 算法优化">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第四章 · CCSAQ 算法优化
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../05-optimize/" class="md-footer__link md-footer__link--next" aria-label="下一页: 最优化计算方法">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                最优化计算方法
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Utlyr
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.select", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/extra.js"></script>
+      
+        <script src="../../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

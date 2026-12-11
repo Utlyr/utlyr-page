@@ -1,0 +1,3352 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="我的课程学习笔记与知识整理">
+      
+      
+        <meta name="author" content="Utlyr">
+      
+      
+      
+        <link rel="prev" href="../01-introduction/">
+      
+      
+        <link rel="next" href="../03-mma/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第二章 · CRS 算法优化 - Utlyr 的学习笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第二章--crs-算法与-dcu-并行化" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Utlyr 的学习笔记" class="md-header__button md-logo" aria-label="Utlyr 的学习笔记" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Utlyr 的学习笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第二章 · CRS 算法优化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  课程笔记
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  标签
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  使用指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  关于
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Utlyr 的学习笔记" class="md-nav__button md-logo" aria-label="Utlyr 的学习笔记" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Utlyr 的学习笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程笔记
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课程笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-computer-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机体系结构
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机体系结构
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-computer-architecture/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 量化设计与分析基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-tcp-ip/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP/IP 详解
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TCP/IP 详解
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 链路层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NLOPT 优化
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NLOPT 优化
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · CRS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · CRS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-算法定位" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 算法定位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-算法原理" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 算法原理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 算法原理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#221-种群与记号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 种群与记号
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#222-试验点的构造" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2 试验点的构造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#223-接受准则与局部变异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.3 接受准则与局部变异
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#224-停止条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.4 停止条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-串行算法伪代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 串行算法伪代码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 串行算法伪代码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#231-主流程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.1 主流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#232-随机试验点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.2 随机试验点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#233-单次试验" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.3 单次试验
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-串行实现的数据结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 串行实现的数据结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 串行实现的数据结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#241-扁平种群数组" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1 扁平种群数组
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#242-红黑树维护顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 红黑树维护顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-并行性分析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 并行性分析
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 并行性分析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#251-crs-的并行粒度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.1 CRS 的并行粒度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#252-批式投机并行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.2 批式投机并行
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#253-加速比上界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.3 加速比上界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-dcu-实现总体结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 DCU 实现总体结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6 DCU 实现总体结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#261-目标函数的传递方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.1 目标函数的传递方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#262-初始化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.2 初始化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#263-批循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.3 批循环
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-设备端-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 设备端 kernel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.7 设备端 kernel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#271-试验-kernel-的线程模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7.1 试验 kernel 的线程模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#272-随机数为什么不能直接用-nlopt_urand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7.2 随机数：为什么不能直接用 nlopt_urand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#273-评估预算的原子控制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7.3 评估预算的原子控制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#274-安全上限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7.4 安全上限
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-主机侧更新与算法语义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 主机侧更新与算法语义
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8 主机侧更新与算法语义">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#281-为什么在主机更新" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.1 为什么在主机更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#282-批内多候选的接受顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.2 批内多候选的接受顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#283-单调性与停止条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.3 单调性与停止条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#284-与串行版本的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.4 与串行版本的差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-可复现性讨论" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 可复现性讨论
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-性能瓶颈与优化方向" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 性能瓶颈与优化方向
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.10 性能瓶颈与优化方向">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2101-当前实现的主要开销" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10.1 当前实现的主要开销
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2102-优化方向" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10.2 优化方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2103-适用场景" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10.3 适用场景
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#211-混合精度的切入点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.11 混合精度的切入点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-性能测试" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.12 性能测试
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#213-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.13 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#214-代码位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.14 代码位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-mma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三章 · MMA 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ccsaq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四章 · CCSAQ 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-praxis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五章 · PRAXIS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-optimize/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最优化计算方法
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    最优化计算方法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-optimize/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-example-course/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    示例课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    示例课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-example-course/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-example-course/02-markdown-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 常用语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标签
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-算法定位" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 算法定位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-算法原理" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 算法原理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 算法原理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#221-种群与记号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 种群与记号
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#222-试验点的构造" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2 试验点的构造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#223-接受准则与局部变异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.3 接受准则与局部变异
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#224-停止条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.4 停止条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-串行算法伪代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 串行算法伪代码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 串行算法伪代码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#231-主流程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.1 主流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#232-随机试验点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.2 随机试验点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#233-单次试验" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.3 单次试验
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-串行实现的数据结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 串行实现的数据结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 串行实现的数据结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#241-扁平种群数组" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1 扁平种群数组
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#242-红黑树维护顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 红黑树维护顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-并行性分析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 并行性分析
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 并行性分析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#251-crs-的并行粒度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.1 CRS 的并行粒度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#252-批式投机并行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.2 批式投机并行
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#253-加速比上界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.3 加速比上界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-dcu-实现总体结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 DCU 实现总体结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6 DCU 实现总体结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#261-目标函数的传递方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.1 目标函数的传递方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#262-初始化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.2 初始化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#263-批循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.3 批循环
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-设备端-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 设备端 kernel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.7 设备端 kernel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#271-试验-kernel-的线程模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7.1 试验 kernel 的线程模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#272-随机数为什么不能直接用-nlopt_urand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7.2 随机数：为什么不能直接用 nlopt_urand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#273-评估预算的原子控制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7.3 评估预算的原子控制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#274-安全上限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7.4 安全上限
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-主机侧更新与算法语义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 主机侧更新与算法语义
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8 主机侧更新与算法语义">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#281-为什么在主机更新" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.1 为什么在主机更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#282-批内多候选的接受顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.2 批内多候选的接受顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#283-单调性与停止条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.3 单调性与停止条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#284-与串行版本的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.4 与串行版本的差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-可复现性讨论" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 可复现性讨论
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-性能瓶颈与优化方向" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 性能瓶颈与优化方向
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.10 性能瓶颈与优化方向">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2101-当前实现的主要开销" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10.1 当前实现的主要开销
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2102-优化方向" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10.2 优化方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2103-适用场景" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10.3 适用场景
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#211-混合精度的切入点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.11 混合精度的切入点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-性能测试" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.12 性能测试
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#213-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.13 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#214-代码位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.14 代码位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:crs" class="md-tag">CRS</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:dcu" class="md-tag">DCU</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:hip" class="md-tag">HIP</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:nlopt" class="md-tag">NLopt</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:并行计算" class="md-tag">并行计算</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="第二章--crs-算法与-dcu-并行化">第二章 · CRS 算法与 DCU 并行化<a class="headerlink" href="#第二章--crs-算法与-dcu-并行化" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">本章概览</p>
+<p>本章分析 NLopt 中的 CRS2-LM 全局优化算法：先给出算法原理与串行伪代码，再对照 <code>src/algs/crs/crs.c</code> 说明其数据结构；随后重点讲清 <code>src/algs/HIPcrs/HIPcrs.cpp</code> 的 DCU 并行化设计，包括批式投机并行、设备端随机数、评估预算控制和主机侧种群更新，最后讨论正确性、可复现性、性能瓶颈与混合精度的切入点。</p>
+</div>
+<h2 id="21-算法定位">2.1 算法定位<a class="headerlink" href="#21-算法定位" title="Permanent link">&para;</a></h2>
+<p>CRS（Controlled Random Search，控制随机搜索）是一类<strong>无导数、全局、仅支持边界约束</strong>的随机搜索算法。它维护一个可行点种群，通过“随机选点 + 反射”产生试验点，并用试验点替换种群中最差的点，从而逐步把种群推向全局最优区域。</p>
+<p>NLopt 实现的是 <strong>CRS2</strong> 变体，并加入了 Kaelo 与 Ali 提出的 <strong>local mutation</strong>（局部变异）。在 NLopt 中对应两个算法编号：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">串行算法</td>
+<td style="text-align: left;"><code>NLOPT_GN_CRS2_LM</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 版本</td>
+<td style="text-align: left;"><code>NLOPT_GN_HIP_CRS2_LM</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">类型</td>
+<td style="text-align: left;">全局、无导数（derivative-free）</td>
+</tr>
+<tr>
+<td style="text-align: left;">约束能力</td>
+<td style="text-align: left;">仅边界约束 <span class="arithmatex">\(l_k \le x_k \le u_k\)</span>，不支持非线性约束</td>
+</tr>
+<tr>
+<td style="text-align: left;">默认种群规模</td>
+<td style="text-align: left;"><span class="arithmatex">\(N = 10(n+1)\)</span>，可用 <code>nlopt_set_population()</code> 修改</td>
+</tr>
+<tr>
+<td style="text-align: left;">原始文献</td>
+<td style="text-align: left;">W. L. Price, <em>Global optimization by controlled random search</em>, JOTA <strong>40</strong>(3), 333–348 (1983)</td>
+</tr>
+<tr>
+<td style="text-align: left;">变体文献</td>
+<td style="text-align: left;">P. Kaelo, M. M. Ali, JOTA <strong>130</strong>(2), 253–264 (2006)</td>
+</tr>
+<tr>
+<td style="text-align: left;">代码位置</td>
+<td style="text-align: left;"><code>src/algs/crs/crs.c</code>、<code>src/algs/HIPcrs/HIPcrs.cpp</code></td>
+</tr>
+</tbody>
+</table>
+<p>CRS 常被拿来和遗传算法比较：两者都从随机种群出发，用启发式规则“演化”种群。区别在于 CRS 的演化更像<strong>随机化的 Nelder–Mead</strong>——它不是在单纯形上做确定性的反射、扩张、收缩，而是每次从种群中随机抽出一个“子单纯形”，再做一次反射。</p>
+<h2 id="22-算法原理">2.2 算法原理<a class="headerlink" href="#22-算法原理" title="Permanent link">&para;</a></h2>
+<h3 id="221-种群与记号">2.2.1 种群与记号<a class="headerlink" href="#221-种群与记号" title="Permanent link">&para;</a></h3>
+<p>设优化问题为</p>
+<div class="arithmatex">\[
+\min_{x \in \mathbb{R}^n} f(x), \qquad \text{s.t. } l_k \le x_k \le u_k,\quad k=1,\dots,n.
+\]</div>
+<p>种群记为</p>
+<div class="arithmatex">\[
+\mathcal{P} = \{p_0, p_1, \dots, p_{N-1}\}, \qquad p_i = \bigl(f(x_i),\, x_i\bigr),
+\]</div>
+<p>其中 <span class="arithmatex">\(N \ge n+1\)</span>。种群按目标函数值排序，<span class="arithmatex">\(x_{\text{best}}\)</span> 是当前最优点，<span class="arithmatex">\(x_{\text{worst}}\)</span> 是当前最差点。</p>
+<h3 id="222-试验点的构造">2.2.2 试验点的构造<a class="headerlink" href="#222-试验点的构造" title="Permanent link">&para;</a></h3>
+<p>CRS2 每次从种群中选出一个包含 <span class="arithmatex">\(n+1\)</span> 个点的子集：</p>
+<ul>
+<li><span class="arithmatex">\(x_0 = x_{\text{best}}\)</span>；</li>
+<li>从剩余 <span class="arithmatex">\(N-1\)</span> 个点中<strong>不放回</strong>随机抽取 <span class="arithmatex">\(n\)</span> 个互不相同的点，记作 <span class="arithmatex">\(x_1,\dots,x_n\)</span>；</li>
+<li>其中 <span class="arithmatex">\(x_n\)</span> 被指定为“反射点”，其余 <span class="arithmatex">\(n-1\)</span> 个点参与质心计算。</li>
+</ul>
+<p>令</p>
+<div class="arithmatex">\[
+G = \frac{1}{n}\left(x_0 + x_1 + \cdots + x_{n-1}\right)
+\]</div>
+<p>为这 <span class="arithmatex">\(n\)</span> 个点（包含最优点、不含反射点）的质心，则试验点为</p>
+<div class="arithmatex">\[
+\boxed{\;x_{\text{trial}} = 2G - x_n\;}
+\]</div>
+<p>也就是把反射点 <span class="arithmatex">\(x_n\)</span> 关于质心 <span class="arithmatex">\(G\)</span> 做中心对称。若某个分量越界，则截断到 <span class="arithmatex">\([l_k,u_k]\)</span>。</p>
+<p>这个构造有两个关键点：</p>
+<ol>
+<li><strong>子单纯形由种群中的真实点组成</strong>，因此搜索方向始终受当前种群分布约束，具有“控制”的含义；</li>
+<li><strong>反射点是在抽样完成后随机指定的</strong>，而不是简单地取“最后抽到的点”。如果总取最后一个点，由于抽样过程按索引递增进行，会引入系统性偏差。NLopt 用一个独立的随机数 <code>jn</code> 决定哪个点作为 <span class="arithmatex">\(x_n\)</span>。</li>
+</ol>
+<h3 id="223-接受准则与局部变异">2.2.3 接受准则与局部变异<a class="headerlink" href="#223-接受准则与局部变异" title="Permanent link">&para;</a></h3>
+<p>计算出 <span class="arithmatex">\(x_{\text{trial}}\)</span> 后，评估 <span class="arithmatex">\(f(x_{\text{trial}})\)</span>：</p>
+<ul>
+<li>若 <span class="arithmatex">\(f(x_{\text{trial}}) &lt; f(x_{\text{worst}})\)</span>，则用试验点替换最差点；</li>
+<li>否则不替换，而是以当前最优点为中心做一次<strong>局部变异</strong>：</li>
+</ul>
+<div class="arithmatex">\[
+x'_{k} = x_{\text{best},k}\,(1+w_k) - w_k\, x_{\text{trial},k},
+\qquad w_k \sim U(0,1),
+\]</div>
+<p>再截断到边界。变异后的点同样参与“是否优于最差点”的判断。</p>
+<p>局部变异的作用是：当反射点落在较差区域时，不立即丢弃这次抽样，而是在最优点附近做一次随机外推/内插，增加在最优区域附近的开发（exploitation）能力。NLopt 的实现中 <code>NUM_MUTATION = 1</code>，即每次失败只尝试一次变异；若变异后仍不优于最差点，就重新生成一个全新的随机试验点。</p>
+<h3 id="224-停止条件">2.2.4 停止条件<a class="headerlink" href="#224-停止条件" title="Permanent link">&para;</a></h3>
+<p>CRS 本身没有基于梯度的收敛判据，NLopt 复用通用的停止条件：</p>
+<ul>
+<li><code>minf_max</code>：目标值低于阈值；</li>
+<li><code>ftol_rel</code> / <code>ftol_abs</code>：最优值的相对/绝对改进量足够小；</li>
+<li><code>xtol_rel</code> / <code>xtol_abs</code>：最优点的相对/绝对位移足够小；</li>
+<li><code>maxeval</code>：目标函数评估次数上限；</li>
+<li><code>maxtime</code>：运行时间上限；</li>
+<li>用户强制停止。</li>
+</ul>
+<p>需要注意，随机搜索的 <code>ftol</code>/<code>xtol</code> 判据只说明“最近一次改进很小”，并不构成全局最优的严格证明。</p>
+<h2 id="23-串行算法伪代码">2.3 串行算法伪代码<a class="headerlink" href="#23-串行算法伪代码" title="Permanent link">&para;</a></h2>
+<h3 id="231-主流程">2.3.1 主流程<a class="headerlink" href="#231-主流程" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>算法 1  CRS2-LM 主流程
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>输入: 维数 n, 目标函数 f, 边界 [lb, ub],
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>      种群规模 N (默认 10(n+1)), 停止条件
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>输出: 最优点 x*, 最优值 f*
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a> 1  P ← {x_init} ∪ {N-1 个可行随机点}
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a> 2  对 P 中每个点计算 f(x)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a> 3  x* ← argmin_{p∈P} f(p);  f* ← f(x*)
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a> 4  while 未满足停止条件 do
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a> 5      x_worst ← argmax_{p∈P} f(p)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a> 6      x_trial ← RandomTrial(P, x*)
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a> 7      repeat
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a> 8          f_trial ← f(x_trial);  nevals ← nevals + 1
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a> 9          if f_trial &lt; f(x_worst) then
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>10              break
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>11          end if
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>12          if 还有变异次数 then
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>13              x_trial ← LocalMutation(x*, x_trial)
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>14          else
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>15              x_trial ← RandomTrial(P, x*)
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>16              重置变异次数
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>17          end if
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>18      until 接受或触发停止条件
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>19      P ← (P \ {x_worst}) ∪ {x_trial}
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>20      更新 x*, f*，检查 ftol / xtol
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>21  end while
+</span></code></pre></div>
+<h3 id="232-随机试验点">2.3.2 随机试验点<a class="headerlink" href="#232-随机试验点" title="Permanent link">&para;</a></h3>
+<p><code>RandomTrial</code> 的难点是“从 <span class="arithmatex">\(N-1\)</span> 个点中不放回地均匀抽取 <span class="arithmatex">\(n\)</span> 个互不相同的点”。NLopt 采用 Vitter 的<strong>顺序随机抽样方法 A</strong>（等价于 Knuth 第 2 卷的方法 S），在 <span class="arithmatex">\(O(N)\)</span> 时间内完成，而不需要额外分配索引数组或做 <span class="arithmatex">\(O(N)\)</span> 次拒绝采样。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>算法 2  RandomTrial(P, x_best)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>输入: 种群 P (N 个点), 当前最优点 x_best, 维数 n
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>输出: 试验点 x
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a> 1  x ← x_best
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a> 2  i0 ← x_best 在 P 中的下标
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a> 3  jn ← IURAND(n)              // 哪一个抽样点作为反射点 x_n
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a> 4  Nleft ← N-1;  nleft ← n;  Nfree ← Nleft - nleft
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a> 5  i ← 0;  跳过 i0
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a> 6  while nleft &gt; 1 do
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a> 7      q ← Nfree / Nleft
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a> 8      v ← U(0,1)
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a> 9      while q &gt; v do          // 跳过若干未选中的点
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>10          i ← i+1;  跳过 i0
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>11          Nfree ← Nfree-1;  Nleft ← Nleft-1
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>12          q ← q * Nfree / Nleft
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>13      end while
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>14      if jn == 0 then
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>15          x ← x - 0.5n * P[i].x      // 反射点
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>16          jn ← jn - 1
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>17      else
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>18          x ← x + P[i].x             // 参与质心
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>19      end if
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>20      i ← i+1;  跳过 i0
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>21      Nleft ← Nleft-1;  nleft ← nleft-1
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>22  end while
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>23  从剩余点中均匀选一个下标 i (跳过 i0)
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>24  按 jn 是否为 0，把 P[i].x 作为反射点或质心点累加
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>25  x ← (2/n) * x                  // 等价于 2G - x_n
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>26  将 x 截断到 [lb, ub]
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>27  return x
+</span></code></pre></div>
+<p>第 25 行的归一化来自前面推导：</p>
+<div class="arithmatex">\[
+x = \frac{2}{n}\left(x_{\text{best}} + \sum_{\text{质心点}} x_i - \frac{n}{2}x_n\right)
+  = 2G - x_n .
+\]</div>
+<p>实现上用 <code>x -= 0.5n * x_n</code> 再整体乘 <code>2/n</code>，避免单独存储质心，也减少一次除法。</p>
+<h3 id="233-单次试验">2.3.3 单次试验<a class="headerlink" href="#233-单次试验" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>算法 3  CRS_Trial(P)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>输入: 种群 P, 最优点 x_best, 最差值 f_worst
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>输出: 是否成功替换最差点
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a> 1  x ← RandomTrial(P, x_best)
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a> 2  mutation ← 1
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a> 3  loop
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a> 4      f_x ← f(x);  nevals ← nevals + 1
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a> 5      if 强制停止 then return FORCED_STOP
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a> 6      if f_x &lt; f_worst then break
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a> 7      if nevals ≥ maxeval then return MAXEVAL_REACHED
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a> 8      if time ≥ maxtime then return MAXTIME_REACHED
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a> 9      if mutation &gt; 0 then
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>10          for k ← 1 to n do
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>11              w ← U(0,1)
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>12              x_k ← x_best,k * (1+w) - w * x_k
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>13              x_k ← clamp(x_k, lb_k, ub_k)
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>14          end for
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>15          mutation ← mutation - 1
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>16      else
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>17          x ← RandomTrial(P, x_best)
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>18          mutation ← 1
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>19      end if
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>20  end loop
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>21  用 (f_x, x) 覆盖最差点的键值
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>22  对红黑树重新排序
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>23  return SUCCESS
+</span></code></pre></div>
+<p>注意串行实现里的检查顺序：<strong>先评估、后检查 maxeval / maxtime</strong>。因此当 <code>maxeval</code> 恰好用完时，仍可能多做一次评估后才返回。DCU 版本把预算检查放在评估之前，这一点会在 2.8 节说明。</p>
+<h2 id="24-串行实现的数据结构">2.4 串行实现的数据结构<a class="headerlink" href="#24-串行实现的数据结构" title="Permanent link">&para;</a></h2>
+<p><code>crs.c</code> 的实现非常紧凑，核心只有两个结构：</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* 维数 */</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">lb</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">ub</span><span class="p">;</span><span class="w">  </span><span class="cm">/* 边界 */</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">nlopt_stopping</span><span class="w"> </span><span class="o">*</span><span class="n">stop</span><span class="p">;</span><span class="w">   </span><span class="cm">/* 停止条件 */</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">nlopt_func</span><span class="w"> </span><span class="n">f</span><span class="p">;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">f_data</span><span class="p">;</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* 种群点数 */</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">ps</span><span class="p">;</span><span class="w">             </span><span class="cm">/* N x (n+1)，每行 [f(x), x] */</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">;</span><span class="w">              </span><span class="cm">/* 单点临时缓冲，长度 n+1 */</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="n">rb_tree</span><span class="w"> </span><span class="n">t</span><span class="p">;</span><span class="w">              </span><span class="cm">/* 按 f(x) 排序的红黑树 */</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="n">nlopt_sobol</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w">          </span><span class="cm">/* Sobol 序列，或 NULL */</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="p">}</span><span class="w"> </span><span class="n">crs_data</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="241-扁平种群数组">2.4.1 扁平种群数组<a class="headerlink" href="#241-扁平种群数组" title="Permanent link">&para;</a></h3>
+<p><code>ps</code> 是 <code>N × (n+1)</code> 的连续内存，第 <span class="arithmatex">\(i\)</span> 行为</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[ f(x_i), x_i[0], x_i[1], ..., x_i[n-1] ]
+</span></code></pre></div>
+<p>这样做的好处是：</p>
+<ul>
+<li>种群整体是一块连续内存，初始化、上传/下载设备时只需一次 <code>memcpy</code>；</li>
+<li>红黑树的节点只保存指向某一行的 <code>double *</code>，不需要复制坐标；</li>
+<li>试验点临时放在 <code>ps</code> 最后多出来的一行 <code>p</code> 中，不额外分配。</li>
+</ul>
+<h3 id="242-红黑树维护顺序">2.4.2 红黑树维护顺序<a class="headerlink" href="#242-红黑树维护顺序" title="Permanent link">&para;</a></h3>
+<p>种群需要频繁查询最小值和最大值，并在替换后恢复有序性。NLopt 用一棵以 <code>f(x)</code> 为键的红黑树：</p>
+<ul>
+<li>建树：插入 <span class="arithmatex">\(N\)</span> 个点，<span class="arithmatex">\(O(N\log N)\)</span>；</li>
+<li>取最优/最差：沿最左/最右路径，<span class="arithmatex">\(O(\log N)\)</span>；</li>
+<li>替换最差点：直接把新键写入最差节点，再调用 <code>nlopt_rb_tree_resort()</code> 调整位置，<span class="arithmatex">\(O(\log N)\)</span>。</li>
+</ul>
+<p>用 <code>resort</code> 而不是“删除 + 插入”，可以避免节点分配与释放，并保持指向种群行的指针稳定——这对每轮都要访问 <code>best-&gt;k + 1</code> 的 <code>random_trial</code> 很重要。</p>
+<p>单次串行试验的复杂度可以写成</p>
+<div class="arithmatex">\[
+T_{\text{trial}} = \underbrace{O(N)}_{\text{Vitter 抽样}} + \underbrace{O(n)}_{\text{向量运算}} + \underbrace{t_f}_{\text{目标函数评估}} + \underbrace{O(\log N)}_{\text{树更新}}.
+\]</div>
+<p>当 <span class="arithmatex">\(f\)</span> 是计算密集型函数时，<span class="arithmatex">\(t_f\)</span> 占绝对主导，这也是并行化的主要收益来源。</p>
+<h2 id="25-并行性分析">2.5 并行性分析<a class="headerlink" href="#25-并行性分析" title="Permanent link">&para;</a></h2>
+<h3 id="251-crs-的并行粒度">2.5.1 CRS 的并行粒度<a class="headerlink" href="#251-crs-的并行粒度" title="Permanent link">&para;</a></h3>
+<p>与 L-BFGS、SLSQP 这类算法不同，CRS 内部没有大规模的矩阵运算，也没有长度 <span class="arithmatex">\(n\)</span> 的批量线搜索。一次试验中真正耗时的只有<strong>一次目标函数评估</strong>。因此并行化不能从“向量运算”入手，只能从“同时做多次试验”入手。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">并行层次</th>
+<th style="text-align: center;">是否存在</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">算法层（多起点/多种群）</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: left;">可以把种群拆成多个子种群，但会改变算法语义</td>
+</tr>
+<tr>
+<td style="text-align: left;">试验层（多个 trial 并行）</td>
+<td style="text-align: center;"><strong>是</strong></td>
+<td style="text-align: left;">每次迭代可独立生成并评估一批候选点，是主路径</td>
+</tr>
+<tr>
+<td style="text-align: left;">评估层（单次 <span class="arithmatex">\(f\)</span> 内部并行）</td>
+<td style="text-align: center;">取决于 <span class="arithmatex">\(f\)</span></td>
+<td style="text-align: left;">用户目标函数内部若可并行，可在设备端自行展开</td>
+</tr>
+<tr>
+<td style="text-align: left;">线性代数层</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;">CRS 没有成规模的线性代数运算</td>
+</tr>
+</tbody>
+</table>
+<p>因此本实现选择<strong>试验层的数据并行</strong>：一次生成 <span class="arithmatex">\(B\)</span> 个候选点，用 <span class="arithmatex">\(B\)</span> 个线程同时执行“抽样 → 评估 → 变异/重抽样”的完整循环。</p>
+<h3 id="252-批式投机并行">2.5.2 批式投机并行<a class="headerlink" href="#252-批式投机并行" title="Permanent link">&para;</a></h3>
+<p>串行 CRS 中，每次试验都基于“刚刚更新过”的种群。若想并行，最直接的问题是：<span class="arithmatex">\(B\)</span> 个线程同时读写种群，会产生数据竞争，而且每个线程的接受判断依赖其他线程是否已经替换了最差点。</p>
+<p>本实现采用一种<strong>批式投机（speculative）并行</strong>：</p>
+<ol>
+<li>每批开始时，主机记录当前最优点下标 <code>best_idx</code> 和最差值 <code>worst_val</code>；</li>
+<li>把整个种群快照上传到设备，kernel 期间种群<strong>只读</strong>；</li>
+<li>每个线程独立地用自己的随机流生成候选点，反复“评估 → 变异/重抽样”，直到找到一个严格优于 <code>worst_val</code> 的点，或触发预算/迭代上限；</li>
+<li>kernel 结束后，主机按顺序检查每个候选点，只有仍然优于<strong>当前</strong>最差点的候选才会被接受。</li>
+</ol>
+<p>这样做的代价是：线程看到的是批次开始时的旧种群，而不是串行算法中“实时更新”的种群；好处是 kernel 内部<strong>不需要任何全局同步</strong>，每个线程可以完全独立地运行。</p>
+<p><span class="arithmatex">\(B\)</span> 的选择是一个折中：</p>
+<ul>
+<li><span class="arithmatex">\(B\)</span> 太小，设备并行度不足，kernel 启动和同步开销占比高；</li>
+<li><span class="arithmatex">\(B\)</span> 太大，批次内基于同一快照的候选相关性变强，且主机更新时大量候选可能因“最差点已被别人替换”而失效。</li>
+</ul>
+<p>代码中取</p>
+<div class="arithmatex">\[
+B = \max\left(1,\ \left\lfloor \frac{N}{4} \right\rfloor\right),
+\]</div>
+<p>即最多使用种群的 <span class="arithmatex">\(1/4\)</span> 作为一批。这个上界既保证了种群中仍有足够多的“旧点”维持多样性，也限制了单批的失效候选数量。</p>
+<h3 id="253-加速比上界">2.5.3 加速比上界<a class="headerlink" href="#253-加速比上界" title="Permanent link">&para;</a></h3>
+<p>若把一批中可并行的评估占比记为 <span class="arithmatex">\(\alpha\)</span>，批大小为 <span class="arithmatex">\(B\)</span>，则理想加速比不超过</p>
+<div class="arithmatex">\[
+S(B) \le \frac{1}{(1-\alpha) + \alpha/B}.
+\]</div>
+<p>CRS 中主机侧串行部分包括：候选点回传、红黑树更新、停止条件检查、整份种群上传。设每批主机耗时为 <span class="arithmatex">\(T_h\)</span>，设备耗时为 <span class="arithmatex">\(T_d\)</span>，则实际加速比约为</p>
+<div class="arithmatex">\[
+S \approx \frac{B\,T_{\text{trial}}}{T_h + T_d}.
+\]</div>
+<p>当 <span class="arithmatex">\(f\)</span> 很便宜时，<span class="arithmatex">\(T_d\)</span> 很小，<span class="arithmatex">\(T_h\)</span>（尤其是整份种群上传）会成为瓶颈，DCU 版本甚至可能慢于串行；当 <span class="arithmatex">\(f\)</span> 是昂贵的仿真或大规模计算时，<span class="arithmatex">\(T_d\)</span> 占主导，批式并行才能获得明显收益。这一点在 2.10 节还会展开。</p>
+<h2 id="26-dcu-实现总体结构">2.6 DCU 实现总体结构<a class="headerlink" href="#26-dcu-实现总体结构" title="Permanent link">&para;</a></h2>
+<p><code>HIPcrs.cpp</code> 保留了串行版本的全部算法语义，只把“生成 + 评估”这一段搬到设备上。主机与设备的职责划分如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">组件</th>
+<th style="text-align: left;">主机（CPU）</th>
+<th style="text-align: left;">设备（DCU）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">种群 <code>ps</code></td>
+<td style="text-align: left;">权威副本，用于更新与输出</td>
+<td style="text-align: left;"><code>d_ps</code> 只读镜像</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界 <code>lb/ub</code></td>
+<td style="text-align: left;">原始指针</td>
+<td style="text-align: left;"><code>d_lb/d_ub</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">排序结构</td>
+<td style="text-align: left;">红黑树 <code>t</code></td>
+<td style="text-align: left;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;">候选点</td>
+<td style="text-align: left;"><code>h_cand</code> 暂存</td>
+<td style="text-align: left;"><code>d_cand</code>，<span class="arithmatex">\(B \times (n+1)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">候选有效性</td>
+<td style="text-align: left;"><code>h_valid</code></td>
+<td style="text-align: left;"><code>d_valid</code>，长度 <span class="arithmatex">\(B\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">评估计数</td>
+<td style="text-align: left;"><code>stop-&gt;nevals_p</code></td>
+<td style="text-align: left;"><code>d_nev</code>，原子计数器</td>
+</tr>
+<tr>
+<td style="text-align: left;">随机数</td>
+<td style="text-align: left;">仅用于初始种群（Mersenne Twister / Sobol）</td>
+<td style="text-align: left;">每线程 splitmix64</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标函数</td>
+<td style="text-align: left;"><code>obj-&gt;f</code>（可选）</td>
+<td style="text-align: left;"><code>obj-&gt;f_device</code>（必需）</td>
+</tr>
+</tbody>
+</table>
+<p>整体数据流：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>主机 (CPU)                                    设备 (DCU)
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>────────────────────────────────────────────────────────────────
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>生成初始种群 (Sobol 或均匀随机)
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        │  H2D: d_ps, d_lb, d_ub
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        ├──────────────────────────────────► hip_crs_eval_kernel
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        │                                   每点一个线程，计算 f(x)
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        │  D2H: d_ps
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        ◄──────────────────────────────────
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>建立红黑树，取 best/worst
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>        │
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        │  ┌──────────── 每一批 ────────────┐
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        │  │  H2D: 整份 d_ps               │
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        │  ├──────────────────────────────► hip_crs_trial_kernel
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>        │  │                                │  每线程:
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>        │  │                                │  RandomTrial → f → 变异/重抽
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>        │  │  D2H: d_cand, d_valid, d_nev   │
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>        │  ◄──────────────────────────────┤
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>        │  串行更新红黑树 + 停止判断        │
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        │  └───────────────────────────────┘
+</span></code></pre></div>
+<h3 id="261-目标函数的传递方式">2.6.1 目标函数的传递方式<a class="headerlink" href="#261-目标函数的传递方式" title="Permanent link">&para;</a></h3>
+<p>CRS 的评估完全在设备上发生，因此目标函数必须是设备函数。为此 NLopt 的 HIP 扩展引入了 <code>nlopt_objective_pair</code>：</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">nlopt_func</span><span class="w"> </span><span class="n">f</span><span class="p">;</span><span class="w">               </span><span class="cm">/* 主机目标函数 */</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">f_data</span><span class="p">;</span><span class="w">               </span><span class="cm">/* 主机数据 */</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="n">nlopt_func</span><span class="w"> </span><span class="n">f_device</span><span class="p">;</span><span class="w">        </span><span class="cm">/* 设备目标函数 */</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">f_data_device</span><span class="p">;</span><span class="w">        </span><span class="cm">/* 已上传到设备的数据 */</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">}</span><span class="w"> </span><span class="n">nlopt_objective_pair</span><span class="p">;</span>
+</span></code></pre></div>
+<p>用户在主机侧通过 <code>nlopt_set_min_objective_device()</code> 注册设备函数，并用 <code>REGISTER_DEV_NLOPT_FUNC</code> 宏从设备符号中取出函数指针，用 <code>COPY_F_DATA_TO_DEVICE</code> 把参数复制到显存。kernel 收到的是设备函数指针，调用 <code>f(n, x, NULL, f_data)</code> 时直接执行设备代码。</p>
+<p>如果用户只提供了主机目标函数，<code>optimize.c</code> 会退回到串行实现：</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">case</span><span class="w"> </span><span class="no">NLOPT_GN_HIP_CRS2_LM</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">obj</span><span class="p">.</span><span class="n">f_device</span><span class="p">)</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">crs_minimize</span><span class="p">(</span><span class="n">ni</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">f_data</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">                            </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">minf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">stop</span><span class="p">,</span><span class="w"> </span><span class="n">POP</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HIPcrs_minimize</span><span class="p">(</span><span class="n">ni</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">minf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">stop</span><span class="p">,</span><span class="w"> </span><span class="n">POP</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span></code></pre></div>
+<p>这是一种“优雅降级”：同一套算法编号在缺少设备目标函数时仍可运行，只是没有加速。</p>
+<h3 id="262-初始化">2.6.2 初始化<a class="headerlink" href="#262-初始化" title="Permanent link">&para;</a></h3>
+<p>初始化阶段保留在主机侧完成，原因是 Sobol 低差异序列和 Mersenne Twister 都只有主机实现：</p>
+<ol>
+<li>根据 <code>population</code> 参数确定 <span class="arithmatex">\(N\)</span>，默认 <span class="arithmatex">\(10(n+1)\)</span>，并检查 <span class="arithmatex">\(N \ge n+1\)</span>；</li>
+<li>在主机上生成初始点：第一个点用用户初值 <span class="arithmatex">\(x_{\text{init}}\)</span>，其余 <span class="arithmatex">\(N-1\)</span> 个点用 Sobol 序列或均匀随机数；</li>
+<li>一次性把整个 <code>ps</code> 上传到设备；</li>
+<li>启动 <code>hip_crs_eval_kernel</code>，每个线程负责一个初始点，把 <span class="arithmatex">\(f(x_i)\)</span> 写回行首；</li>
+<li>回传 <code>ps</code>，在主机上逐个插入红黑树，同时检查 <code>minf_max</code>、<code>maxeval</code>、<code>maxtime</code>。</li>
+</ol>
+<p>初始种群的目标函数评估也被放到设备上，这样用户只需要提供设备目标函数，不必再写一份主机版本。代价是初始化时必须有一次 H2D + kernel + D2H 的往返。</p>
+<h3 id="263-批循环">2.6.3 批循环<a class="headerlink" href="#263-批循环" title="Permanent link">&para;</a></h3>
+<p>主循环的每一步对应 2.5.2 节的批式设计：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>算法 4  HIPcrs_minimize 批循环
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a> 1  HIPcrs_init(...)
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a> 2  best ← 树中最小点;  minf ← best.f;  x ← best.x
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a> 3  while 未停止 do
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a> 4      if 强制停止 / maxeval / maxtime then break
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a> 5      best ← 树中最小点;  worst ← 树中最大点
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a> 6      worst_val ← worst.f
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a> 7      best_idx ← best 在 ps 中的行号
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a> 8      budget ← maxeval - nevals        // 0 表示不限制
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a> 9      H2D: ps → d_ps                    // 整份种群快照
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>10      nb ← (budget &gt; 0) ? min(B, budget) : B   // 本批实际线程数
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>11      d_nev ← 0
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>12      hip_crs_trial_kernel&lt;&lt;&lt;...&gt;&gt;&gt;(n, N, d_ps, d_lb, d_ub,
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>13              best_idx, worst_val, d_cand, d_valid, d_nev,
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>14              budget, rng_seed, f_device, f_data, max_iters, nb)
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>15      D2H: d_cand, d_valid, d_nev
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>16      nevals ← nevals + d_nev
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>17      for i ← 0 to nb-1 do
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>18          if valid[i] 且 cand[i].f &lt; 当前最差点的 f then
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>19              用 cand[i] 覆盖最差点;  resort
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>20              更新 minf / x*，检查 ftol / xtol / minf_max
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>21          end if
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>22      end for
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>23      rng_seed ← rng_seed + BATCH_STRIDE
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>24  end while
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>25  释放设备缓冲
+</span></code></pre></div>
+<p>第 12–14 行的参数里，<code>nb</code> 可能小于 <span class="arithmatex">\(B\)</span>：当剩余 <code>maxeval</code> 预算不足一批时，只启动与预算相等的线程数，避免明知会超预算还去启动线程。即便如此，单个线程仍可能评估多次（变异/重抽样），所以 kernel 内部还需要原子计数器来精确控制预算。</p>
+<h2 id="27-设备端-kernel">2.7 设备端 kernel<a class="headerlink" href="#27-设备端-kernel" title="Permanent link">&para;</a></h2>
+<h3 id="271-试验-kernel-的线程模型">2.7.1 试验 kernel 的线程模型<a class="headerlink" href="#271-试验-kernel-的线程模型" title="Permanent link">&para;</a></h3>
+<p><code>hip_crs_trial_kernel</code> 采用“<strong>一个线程 = 一个候选点</strong>”的映射：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">tid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tid</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">nb</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cand</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="p">)</span><span class="w"> </span><span class="n">tid</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n1</span><span class="p">;</span><span class="w">   </span><span class="c1">// 该线程独占的候选槽</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">rng</span><span class="p">.</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seed_base</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="w"> </span><span class="n">tid</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">HIPCRS_MIX_ADD</span><span class="p">;</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">rng</span><span class="p">.</span><span class="n">next_u64</span><span class="p">();</span><span class="w">                          </span><span class="c1">// 预热</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">hip_dev_random_trial</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">ps</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">,</span><span class="w"> </span><span class="n">best_idx</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">rng</span><span class="p">);</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="cm">/* 先从批次预算中“预订”一次评估 */</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">budget</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">        </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">old</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">atomicAdd</span><span class="p">(</span><span class="n">nev</span><span class="p">,</span><span class="w"> </span><span class="mi">1u</span><span class="p">);</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">old</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">budget</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">            </span><span class="n">atomicSub</span><span class="p">(</span><span class="n">nev</span><span class="p">,</span><span class="w"> </span><span class="mi">1u</span><span class="p">);</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">            </span><span class="n">valid</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="w">            </span><span class="k">return</span><span class="p">;</span>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="w">        </span><span class="n">atomicAdd</span><span class="p">(</span><span class="n">nev</span><span class="p">,</span><span class="w"> </span><span class="mi">1u</span><span class="p">);</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="w">    </span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">((</span><span class="kt">unsigned</span><span class="p">)</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">f_data</span><span class="p">);</span>
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>
+</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">worst_val</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// 优于批次开始时的最差点</span>
+</span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="w">        </span><span class="n">valid</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>
+</span><span id="__span-9-31"><a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">++</span><span class="n">iters</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">max_iters</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 安全上限</span>
+</span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="w">        </span><span class="n">valid</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</span><span id="__span-9-34"><a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-9-35"><a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a>
+</span><span id="__span-9-36"><a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mutation</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-37"><a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-38"><a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a><span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rng</span><span class="p">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="w"> </span><span class="mf">1.</span><span class="p">);</span>
+</span><span id="__span-9-39"><a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a><span class="w">            </span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ps</span><span class="p">[(</span><span class="kt">size_t</span><span class="p">)</span><span class="w"> </span><span class="n">best_idx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">w</span><span class="p">)</span>
+</span><span id="__span-9-40"><a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a><span class="w">                     </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">];</span>
+</span><span id="__span-9-41"><a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">ub</span><span class="p">[</span><span class="n">k</span><span class="p">])</span><span class="w">      </span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ub</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
+</span><span id="__span-9-42"><a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a><span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">lb</span><span class="p">[</span><span class="n">k</span><span class="p">])</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lb</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
+</span><span id="__span-9-43"><a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-9-44"><a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a><span class="w">        </span><span class="n">mutation</span><span class="o">--</span><span class="p">;</span>
+</span><span id="__span-9-45"><a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-46"><a id="__codelineno-9-46" name="__codelineno-9-46" href="#__codelineno-9-46"></a><span class="w">        </span><span class="n">hip_dev_random_trial</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">ps</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">,</span><span class="w"> </span><span class="n">best_idx</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">rng</span><span class="p">);</span>
+</span><span id="__span-9-47"><a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a><span class="w">        </span><span class="n">mutation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NUM_MUTATION</span><span class="p">;</span>
+</span><span id="__span-9-48"><a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-9-49"><a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>这段代码与串行 <code>crs_trial</code> 的结构一一对应，区别只有三点：</p>
+<ol>
+<li><strong>接受阈值固定为批次开始时的 <code>worst_val</code></strong>，而不是实时的最差值；</li>
+<li><strong>预算通过原子操作预留</strong>，而不是在主机上检查；</li>
+<li><strong>随机数由每个线程自带的生成器产生</strong>，而不是共享的主机 Mersenne Twister。</li>
+</ol>
+<p>每个线程写自己的 <code>cand[tid]</code> 槽位，<code>valid[tid]</code> 也是独占的，因此 kernel 内部没有写冲突。对 <code>ps</code> 的访问全部是只读的，多个线程同时读取没有问题。</p>
+<h3 id="272-随机数为什么不能直接用-nlopt_urand">2.7.2 随机数：为什么不能直接用 <code>nlopt_urand</code><a class="headerlink" href="#272-随机数为什么不能直接用-nlopt_urand" title="Permanent link">&para;</a></h3>
+<p>NLopt 的 <code>nlopt_urand()</code> / <code>nlopt_iurand()</code> 基于主机侧的 Mersenne Twister，并使用线程局部状态。设备代码无法调用主机函数，也不能共享主机状态。因此 <code>hip-util.h</code> 提供了一个设备端的 <code>HipDevRng</code>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">HipDevRng</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">state</span><span class="p">;</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">__device__</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">next_u64</span><span class="p">();</span><span class="w">          </span><span class="c1">// splitmix64</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="n">__device__</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">uniform</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w">     </span><span class="c1">// 53 位均匀分布</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="n">__device__</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">iurand</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">                      </span><span class="c1">// [0, n)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="p">};</span>
+</span></code></pre></div>
+<p>几个设计点：</p>
+<ul>
+<li>每个线程的状态由 <code>seed_base + tid * MIX_ADD</code> 初始化，其中 <code>MIX_ADD</code> 是 splitmix64 的黄金比例常数，保证相邻线程的流不同；</li>
+<li>每个线程先调用一次 <code>next_u64()</code> 预热，避免种子相近时前几个输出相关性过强；</li>
+<li>每批结束后主机把 <code>seed_base</code> 增加 <code>BATCH_STRIDE</code>，使不同批次使用不同的种子区间；</li>
+<li><code>uniform(a,b)</code> 取 64 位随机数的高 53 位，再映射到 <span class="arithmatex">\([0,1)\)</span>，与 <code>nlopt_urand</code> 的精度约定一致；<code>iurand(n)</code> 用取模实现，满足 <span class="arithmatex">\([0,n)\)</span> 的均匀整数约定。</li>
+</ul>
+<p>这样得到的随机序列与主机 Mersenne Twister <strong>不相同</strong>，但分布相同。也就是说，DCU 版本与串行版本在统计意义上是同一个算法，但不是逐位可复现的同一条轨迹。</p>
+<h3 id="273-评估预算的原子控制">2.7.3 评估预算的原子控制<a class="headerlink" href="#273-评估预算的原子控制" title="Permanent link">&para;</a></h3>
+<p><code>maxeval</code> 是全局评估次数上限。如果每个线程各自检查 <code>stop-&gt;nevals_p</code>，会出现竞态；如果等 kernel 结束后再统计，又可能大幅超预算。本实现的做法是：</p>
+<ol>
+<li>主机在每批开始前计算 <code>budget = maxeval - nevals</code>；</li>
+<li>把 <code>budget</code> 传入 kernel；</li>
+<li>线程在每次评估前执行 <code>atomicAdd(nev, 1)</code>，若返回的旧值已经 <span class="arithmatex">\(\ge budget\)</span>，说明预算已被别的线程抢完，执行 <code>atomicSub</code> 撤销并放弃；</li>
+<li>kernel 结束后，主机把 <code>nev</code> 累加到 <code>nevals</code>。</li>
+</ol>
+<p>这里有一个重要的不变量：<strong>每一次成功预留都对应且仅对应一次目标函数调用</strong>。线程如果没有抢到预算，会在调用 <code>f</code> 之前退出，所以不会出现“评估了但没计数”的情况；撤销操作则保证不会出现“计数了但没评估”的情况。批次结束后 <code>nev</code> 恰好等于本批实际评估次数。</p>
+<h3 id="274-安全上限">2.7.4 安全上限<a class="headerlink" href="#274-安全上限" title="Permanent link">&para;</a></h3>
+<p>串行 <code>crs_trial</code> 的 <code>do/while(1)</code> 只由停止条件约束。设备线程不能无限循环，否则在极端情况下（例如目标函数平台区导致长时间找不到优于最差点的候选）会挂住整个 kernel。因此实现中增加了</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="cp">#define HIPCRS_MAX_TRIAL_ITERS 100000u</span>
+</span></code></pre></div>
+<p>每个线程最多尝试 100000 次评估（包含变异与重抽样），超过就以 <code>valid[tid] = 0</code> 退出。这个上限远大于正常收敛所需的次数，只作为安全阀使用。</p>
+<h2 id="28-主机侧更新与算法语义">2.8 主机侧更新与算法语义<a class="headerlink" href="#28-主机侧更新与算法语义" title="Permanent link">&para;</a></h2>
+<h3 id="281-为什么在主机更新">2.8.1 为什么在主机更新<a class="headerlink" href="#281-为什么在主机更新" title="Permanent link">&para;</a></h3>
+<p>把候选点回传后，主机按顺序执行：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nb</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">h_valid</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="n">rb_node</span><span class="w"> </span><span class="o">*</span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nlopt_rb_tree_max</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="p">.</span><span class="n">t</span><span class="p">);</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h_cand</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n1</span><span class="p">;</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">w</span><span class="o">-&gt;</span><span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w">   </span><span class="c1">// 已经不比当前最差点好</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="n">memcpy</span><span class="p">(</span><span class="n">w</span><span class="o">-&gt;</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n1</span><span class="p">);</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">    </span><span class="n">nlopt_rb_tree_resort</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="p">.</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">);</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">    </span><span class="cm">/* 更新 minf、x*，检查 ftol/xtol */</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>选择在主机更新有三个原因：</p>
+<ol>
+<li><strong>红黑树是主机数据结构</strong>，设备端没有等价的动态有序容器；</li>
+<li>每批只有 <span class="arithmatex">\(B\)</span> 个候选，主机串行处理 <span class="arithmatex">\(O(B\log N)\)</span> 的代价远小于一次 kernel；</li>
+<li>更新逻辑与串行版本完全一致，便于对照验证，也避免了设备端原子操作和动态内存管理。</li>
+</ol>
+<p>代价是每批需要一次 D2H（候选点 + 有效标志 + 计数）和一次 H2D（整份种群）。前者规模是 <span class="arithmatex">\(O(Bn)\)</span>，后者是 <span class="arithmatex">\(O(Nn)\)</span>。在 2.10 节会讨论如何减少这部分传输。</p>
+<h3 id="282-批内多候选的接受顺序">2.8.2 批内多候选的接受顺序<a class="headerlink" href="#282-批内多候选的接受顺序" title="Permanent link">&para;</a></h3>
+<p>kernel 里所有线程都拿 <code>worst_val</code>（批次开始时的最差值）作为接受阈值，因此一批中可能有多个候选都“优于批次开始时的最差点”。主机按线程编号顺序依次处理：</p>
+<ul>
+<li>第一个被接受的候选替换当前最差点，最差值随之变小；</li>
+<li>后续候选若不再优于新的最差点，就会被跳过（<code>continue</code>）；</li>
+<li>最终种群中不会出现重复点，也不会因为批内竞争而破坏“只替换最差点”的规则。</li>
+</ul>
+<p>这种设计会“浪费”一部分已经评估过的候选，但换来了 kernel 内部的无同步执行。<span class="arithmatex">\(B \le N/4\)</span> 的上界就是为了控制这种浪费：批越小，失效候选越少；批越大，并行度越高。</p>
+<h3 id="283-单调性与停止条件">2.8.3 单调性与停止条件<a class="headerlink" href="#283-单调性与停止条件" title="Permanent link">&para;</a></h3>
+<p>可以证明，主机更新保持以下不变量：</p>
+<div class="arithmatex">\[
+f(x_{\text{best}}) \text{ 单调不增}, \qquad
+f(x_{\text{worst}}) \text{ 单调不增}.
+\]</div>
+<p>因为只有满足 <code>cand.f &lt; worst.f</code> 的候选才会写入最差节点，而写入后红黑树重新排序，新的最差点不可能比旧的更差。</p>
+<p>停止条件的检查分布在两处：</p>
+<ul>
+<li><strong>主机侧（每批一次）</strong>：<code>forced</code>、<code>maxeval</code>、<code>maxtime</code>，以及更新后的 <code>minf_max</code>、<code>ftol</code>、<code>xtol</code>；</li>
+<li><strong>设备侧（每次评估）</strong>：只检查批次预算 <code>budget</code>，不检查时间。</li>
+</ul>
+<p>因此 <code>maxtime</code> 和强制停止的响应粒度是“一批”，而不是“一次评估”。如果单批运行时间很长（例如目标函数单次评估就要数秒），停止延迟可能比较明显。这是批式并行固有的代价，可以通过减小 <span class="arithmatex">\(B\)</span> 或把目标函数拆成更细的粒度来缓解。</p>
+<h3 id="284-与串行版本的差异">2.8.4 与串行版本的差异<a class="headerlink" href="#284-与串行版本的差异" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方面</th>
+<th style="text-align: left;">串行 <code>crs.c</code></th>
+<th style="text-align: left;">DCU <code>HIPcrs.cpp</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">种群更新</td>
+<td style="text-align: left;">每次试验后立即更新</td>
+<td style="text-align: left;">每批结束后批量更新</td>
+</tr>
+<tr>
+<td style="text-align: left;">接受阈值</td>
+<td style="text-align: left;">实时最差值</td>
+<td style="text-align: left;">批次开始时的最差值 + 主机复核</td>
+</tr>
+<tr>
+<td style="text-align: left;">随机数</td>
+<td style="text-align: left;">主机 Mersenne Twister</td>
+<td style="text-align: left;">设备端 splitmix64</td>
+</tr>
+<tr>
+<td style="text-align: left;">评估计数</td>
+<td style="text-align: left;">主机递增</td>
+<td style="text-align: left;">设备原子计数器 + 主机汇总</td>
+</tr>
+<tr>
+<td style="text-align: left;">停止检查</td>
+<td style="text-align: left;">每次评估后</td>
+<td style="text-align: left;">主机每批一次</td>
+</tr>
+<tr>
+<td style="text-align: left;">结果</td>
+<td style="text-align: left;">一条确定的轨迹</td>
+<td style="text-align: left;">统计等价、非逐位相同的轨迹</td>
+</tr>
+</tbody>
+</table>
+<p>两者不是逐位等价的实现，但都遵循 CRS2-LM 的“随机子单纯形反射 + 局部变异 + 替换最差点”的算法框架。</p>
+<h2 id="29-可复现性讨论">2.9 可复现性讨论<a class="headerlink" href="#29-可复现性讨论" title="Permanent link">&para;</a></h2>
+<p>当前实现有一个值得注意的细节：设备的初始种子来自</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">d</span><span class="o">-&gt;</span><span class="n">rng_seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="w"> </span><span class="n">nlopt_time_seed</span><span class="p">();</span>
+</span></code></pre></div>
+<p>而 <code>nlopt_time_seed()</code> 使用 <code>gettimeofday()</code> 等时间源，<strong>不受 <code>nlopt_srand()</code> 控制</strong>。这意味着：</p>
+<ul>
+<li>初始种群仍然可以通过 <code>nlopt_srand()</code> 复现（因为它用的是主机 Mersenne Twister 或 Sobol 序列）；</li>
+<li>但后续批次的试验点由时间种子驱动的设备随机流产生，<strong>同一组参数跑两次会得到不同的轨迹</strong>。</li>
+</ul>
+<p>对于随机全局优化，这通常是可以接受的——算法本来就只保证统计性能。但如果要做严格的对照实验（例如比较不同批大小、不同精度对同一条轨迹的影响），就需要可复现的设备随机流。可行的改进是：</p>
+<ol>
+<li>让 <code>nlopt_srand(seed)</code> 同时派生一个设备种子，而不是使用时间；</li>
+<li>或者为 HIP 算法增加一个 <code>seed</code> 参数，主机读取后传给 <code>rng_seed</code>；</li>
+<li>记录每批的 <code>seed_base</code>，便于失败复现。</li>
+</ol>
+<p>此外，当 <code>maxeval</code> 在最后一批被截断时，哪些线程能抢到预算取决于原子操作的执行顺序，因此最后一批的结果本身也带有调度不确定性。这是“预算受限 + 并行抢占”的固有性质，不属于实现缺陷。</p>
+<h2 id="210-性能瓶颈与优化方向">2.10 性能瓶颈与优化方向<a class="headerlink" href="#210-性能瓶颈与优化方向" title="Permanent link">&para;</a></h2>
+<h3 id="2101-当前实现的主要开销">2.10.1 当前实现的主要开销<a class="headerlink" href="#2101-当前实现的主要开销" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">开销</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">整份种群 H2D</td>
+<td style="text-align: left;"><span class="arithmatex">\(O(Nn)\)</span> / 批</td>
+<td style="text-align: left;">每批都把 <code>ps</code> 重新上传，即使只有 <span class="arithmatex">\(B\)</span> 行发生变化</td>
+</tr>
+<tr>
+<td style="text-align: left;">候选点 D2H</td>
+<td style="text-align: left;"><span class="arithmatex">\(O(Bn)\)</span> / 批</td>
+<td style="text-align: left;">必须回传才能做主机更新</td>
+</tr>
+<tr>
+<td style="text-align: left;">设备端抽样</td>
+<td style="text-align: left;"><span class="arithmatex">\(O(N)\)</span> / 线程</td>
+<td style="text-align: left;">每个线程都要扫描种群，Vitter 抽样是串行循环</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标函数评估</td>
+<td style="text-align: left;"><span class="arithmatex">\(t_f\)</span> / 次</td>
+<td style="text-align: left;">主要收益来源，取决于用户函数</td>
+</tr>
+<tr>
+<td style="text-align: left;">主机树更新</td>
+<td style="text-align: left;"><span class="arithmatex">\(O(B\log N)\)</span> / 批</td>
+<td style="text-align: left;">通常远小于 kernel 时间</td>
+</tr>
+</tbody>
+</table>
+<p>其中<strong>整份种群上传</strong>是最容易优化的部分：一批最多替换 <span class="arithmatex">\(B\)</span> 个点，完全可以只上传被替换的行，或者在设备端维护一份“脏行”列表。当前实现选择整份上传，主要是为了代码简单、语义清晰，并且保证设备端看到的种群与主机完全一致。</p>
+<h3 id="2102-优化方向">2.10.2 优化方向<a class="headerlink" href="#2102-优化方向" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>增量同步</strong>：主机记录本批被替换的行号，只对这些行做 H2D；或者用 <code>hipMemcpyAsync</code> 配合固定缓冲，把传输与下一批的计算重叠。</li>
+<li><strong>设备端维护种群顺序</strong>：如果能在设备上维护一个按 <span class="arithmatex">\(f\)</span> 排序的数组（例如每批做一次 <code>thrust::sort</code> 或自定义双调排序），就可以省去整份回传和主机树更新，但会引入额外的排序开销。</li>
+<li><strong>持久化 kernel</strong>：把“生成—评估—更新”做成一个常驻 kernel，用设备端队列传递新种群，减少 kernel 启动和主机同步次数。适合 <span class="arithmatex">\(f\)</span> 很便宜、批很多的小规模问题。</li>
+<li><strong>批大小自适应</strong>：根据 <span class="arithmatex">\(f\)</span> 的平均评估时间、候选失效率动态调整 <span class="arithmatex">\(B\)</span>，在并行度和“无效候选”之间取更优的平衡。</li>
+<li><strong>减少线程内抽样开销</strong>：Vitter 抽样是 <span class="arithmatex">\(O(N)\)</span> 的串行循环，且每个线程都要独立执行。可以预生成随机索引、把抽样向量化，或在种群较小时改用“打乱索引数组 + 取前 <span class="arithmatex">\(n\)</span> 个”的 <span class="arithmatex">\(O(n)\)</span> 方法。</li>
+<li><strong>异步执行</strong>：当前每批都有 <code>hipDeviceSynchronize()</code>，主机在等待设备。可以用流和事件把 D2H、主机更新、下一批 H2D 组织成流水线，隐藏一部分传输延迟。</li>
+</ol>
+<h3 id="2103-适用场景">2.10.3 适用场景<a class="headerlink" href="#2103-适用场景" title="Permanent link">&para;</a></h3>
+<p>综合来看，CRS 的 DCU 版本更适合以下场景：</p>
+<ul>
+<li>目标函数单次评估较贵（仿真、数值积分、大规模模型推理等），<span class="arithmatex">\(t_f\)</span> 足以摊薄传输和同步开销；</li>
+<li>维数中等（例如 <span class="arithmatex">\(n=10\sim100\)</span>），种群规模 <span class="arithmatex">\(N=10(n+1)\)</span> 能提供足够的批并行度；</li>
+<li>允许统计意义上的结果差异，不要求与串行版本逐位一致。</li>
+</ul>
+<p>如果目标函数非常便宜（例如简单的二次函数），kernel 启动、种群上传和主机树更新的固定开销可能超过并行收益，此时串行版本反而更快。这也是做性能评估时必须同时报告“加速比”和“目标函数平均耗时”的原因。</p>
+<h2 id="211-混合精度的切入点">2.11 混合精度的切入点<a class="headerlink" href="#211-混合精度的切入点" title="Permanent link">&para;</a></h2>
+<p>当前 <code>HIPcrs.cpp</code> 全部使用 <code>double</code>，还没有引入混合精度。但从算法结构看，CRS 的精度敏感点和其他算法不太一样，可以按下面的方式分层：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">计算环节</th>
+<th style="text-align: left;">建议精度</th>
+<th style="text-align: left;">理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">目标函数 <span class="arithmatex">\(f(x)\)</span> 的内部计算</td>
+<td style="text-align: left;">FP32 / BF16（可配置）</td>
+<td style="text-align: left;">通常是最大开销，批量评估收益直接</td>
+</tr>
+<tr>
+<td style="text-align: left;">候选点接受比较 <span class="arithmatex">\(f_{\text{trial}} &lt; f_{\text{worst}}\)</span></td>
+<td style="text-align: left;">FP64 或带容差的 FP32</td>
+<td style="text-align: left;">接近最差点时低精度可能误判</td>
+</tr>
+<tr>
+<td style="text-align: left;">种群坐标 <span class="arithmatex">\(x\)</span>、质心 <span class="arithmatex">\(G\)</span>、反射点</td>
+<td style="text-align: left;">FP64</td>
+<td style="text-align: left;">搜索几何对舍入误差敏感，且更新会累积</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界截断、停止判据</td>
+<td style="text-align: left;">FP64</td>
+<td style="text-align: left;">保证可行性与停止条件可信</td>
+</tr>
+<tr>
+<td style="text-align: left;">最终输出 <span class="arithmatex">\(x^*, f^*\)</span></td>
+<td style="text-align: left;">FP64</td>
+<td style="text-align: left;">结果需要与基准对比</td>
+</tr>
+</tbody>
+</table>
+<p>一个可行的设计是“<strong>低精度筛选 + 高精度确认</strong>”：</p>
+<ol>
+<li>设备端先用 FP32 评估候选点，得到 <span class="arithmatex">\(\tilde f\)</span>；</li>
+<li>若 <span class="arithmatex">\(\tilde f &lt; f_{\text{worst}} - \tau\)</span>（<span class="arithmatex">\(\tau\)</span> 为安全裕量），直接接受；</li>
+<li>若 <span class="arithmatex">\(\tilde f\)</span> 落在 <span class="arithmatex">\([f_{\text{worst}} - \tau,\, f_{\text{worst}} + \tau]\)</span> 的模糊区间，则用 FP64 重新评估一次再判断；</li>
+<li>种群的坐标、质心和最终结果始终用 FP64 保存。</li>
+</ol>
+<p>这样大部分评估走低精度快路径，只有接近接受边界的少量候选需要高精度复核，兼顾吞吐与可靠性。</p>
+<p>需要注意，CRS 的接受判断是“与当前最差点比较”，而最差值会随着迭代不断下降。如果低精度评估存在系统性偏差（例如 FP32 对某些函数的舍入方向一致），可能导致算法过早接受较差点，或者反复拒绝本应接受的候选。因此混合精度版本必须与 FP64 基准对比：</p>
+<ul>
+<li>相同 <code>maxeval</code> 下的最终目标值误差；</li>
+<li>达到相同目标值所需的评估次数；</li>
+<li>多次随机种子下的成功率；</li>
+<li>约束违反量（CRS 只有边界约束，检查越界即可）。</li>
+</ul>
+<p>这部分目前属于设计规划，尚未在 <code>HIPcrs.cpp</code> 中实现。</p>
+<h2 id="212-性能测试">2.12 性能测试<a class="headerlink" href="#212-性能测试" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>规模 n</th>
+<th>时间 s / 加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>2.0091 s / 0.38×</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1.8184 s / 0.79×</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.9254 s / 1.75×</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.7502 s / 2.68×</td>
+</tr>
+</tbody>
+</table>
+<h2 id="213-本章小结">2.13 本章小结<a class="headerlink" href="#213-本章小结" title="Permanent link">&para;</a></h2>
+<p>本章围绕 NLopt 的 CRS2-LM 算法，完成了三件事：</p>
+<ol>
+<li><strong>算法层</strong>：说明了 CRS 的种群结构、随机子单纯形反射公式 <span class="arithmatex">\(x_{\text{trial}} = 2G - x_n\)</span>、局部变异和“替换最差点”的接受准则，并给出了主流程、随机试验点和单次试验的伪代码。</li>
+<li><strong>实现层</strong>：对照 <code>crs.c</code> 解释了扁平种群数组 <code>[f(x), x]</code> 与红黑树的组合，以及 Vitter 顺序抽样如何在 <span class="arithmatex">\(O(N)\)</span> 时间内选出 <span class="arithmatex">\(n\)</span> 个互不相同的点。</li>
+<li><strong>DCU 并行层</strong>：分析了 CRS 只能做“试验层并行”的原因，说明了 <code>HIPcrs.cpp</code> 的批式投机并行、设备端 splitmix64 随机数、原子预算控制、主机侧种群更新，以及整份种群同步带来的开销和可优化点。</li>
+</ol>
+<p>CRS 的 DCU 化不是把某段循环简单并行化，而是要在“种群实时更新”和“设备端无同步执行”之间做取舍。当前实现用“批次快照 + 主机复核”换取了 kernel 内部的完全独立执行，适合目标函数较贵的场景；如果目标函数很便宜，传输和同步开销会抵消并行收益。混合精度则是下一步可以叠加的优化方向，但需要针对接受判断设计专门的容差与复核机制。</p>
+<h2 id="214-代码位置">2.14 代码位置<a class="headerlink" href="#214-代码位置" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">文件</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>src/algs/crs/crs.c</code></td>
+<td style="text-align: left;">串行 CRS2-LM 实现</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/crs/crs.h</code></td>
+<td style="text-align: left;">串行接口声明</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPcrs/HIPcrs.cpp</code></td>
+<td style="text-align: left;">DCU/HIP 并行实现（kernel、初始化、批循环）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPcrs/HIPcrs.h</code></td>
+<td style="text-align: left;"><code>HIPcrs_minimize</code> 接口</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/util/hip-util.h</code></td>
+<td style="text-align: left;"><code>HipDevRng</code>、<code>HIP_CHECK</code>、设备随机数工具</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/nlopt.h</code></td>
+<td style="text-align: left;"><code>nlopt_objective_pair</code>、设备目标函数注册宏、算法编号</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/optimize.c</code></td>
+<td style="text-align: left;"><code>NLOPT_GN_HIP_CRS2_LM</code> 的分发与串行回退</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CMakeLists.txt</code></td>
+<td style="text-align: left;"><code>NLOPT_ENABLE_HIP</code> 编译选项与源文件列表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="延伸阅读">延伸阅读<a class="headerlink" href="#延伸阅读" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://nlopt.readthedocs.io/en/latest/NLopt_Algorithms/#controlled-random-search-crs-with-local-mutation">NLopt Algorithms: CRS</a></li>
+<li><a href="https://nlopt.readthedocs.io/en/latest/NLopt_Reference/">NLopt Reference</a></li>
+<li>W. L. Price, "Global optimization by controlled random search," <em>Journal of Optimization Theory and Applications</em>, <strong>40</strong>(3), 333–348 (1983).</li>
+<li>P. Kaelo, M. M. Ali, "Some variants of the controlled random search algorithm for global optimization," <em>Journal of Optimization Theory and Applications</em>, <strong>130</strong>(2), 253–264 (2006).</li>
+<li>J. S. Vitter, "An efficient algorithm for sequential random sampling," <em>ACM Transactions on Mathematical Software</em>, <strong>13</strong>(1), 58–67 (1987).</li>
+<li><a href="https://rocm.docs.amd.com/projects/HIP/en/latest/">HIP Programming Guide</a></li>
+</ul>
+<blockquote>
+<p>上一章：<a href="../01-introduction/">第一章 · 概论</a></p>
+<p>下一章：<a href="../03-mma/">第三章 · MMA 算法与 DCU 并行化</a></p>
+</blockquote>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../01-introduction/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第一章 · 概论">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第一章 · 概论
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../03-mma/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第三章 · MMA 算法优化">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第三章 · MMA 算法优化
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Utlyr
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.select", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/extra.js"></script>
+      
+        <script src="../../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

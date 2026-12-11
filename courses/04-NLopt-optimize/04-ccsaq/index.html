@@ -1,0 +1,3069 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="我的课程学习笔记与知识整理">
+      
+      
+        <meta name="author" content="Utlyr">
+      
+      
+      
+        <link rel="prev" href="../03-mma/">
+      
+      
+        <link rel="next" href="../05-praxis/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第四章 · CCSAQ 算法优化 - Utlyr 的学习笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第四章--ccsaq-算法与-dcu-并行化与-mma-的差异" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Utlyr 的学习笔记" class="md-header__button md-logo" aria-label="Utlyr 的学习笔记" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Utlyr 的学习笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第四章 · CCSAQ 算法优化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  课程笔记
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  标签
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  使用指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  关于
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Utlyr 的学习笔记" class="md-nav__button md-logo" aria-label="Utlyr 的学习笔记" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Utlyr 的学习笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程笔记
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课程笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-computer-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机体系结构
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机体系结构
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-computer-architecture/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 量化设计与分析基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-tcp-ip/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP/IP 详解
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TCP/IP 详解
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 链路层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NLOPT 优化
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NLOPT 优化
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-crs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · CRS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-mma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三章 · MMA 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四章 · CCSAQ 算法优化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四章 · CCSAQ 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-定位同一框架下的两条近似路线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 定位：同一框架下的两条近似路线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-近似的差异有理函数-vs-二次惩罚" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 近似的差异：有理函数 vs 二次惩罚
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 近似的差异：有理函数 vs 二次惩罚">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#421-ccsaq-的局部模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.1 CCSAQ 的局部模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#422-一个关键的计算差异u-与-j-无关" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2 一个关键的计算差异：u 与 j 无关
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-对偶解的差异线性方程代替二次方程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 对偶解的差异：线性方程代替二次方程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 对偶解的差异：线性方程代替二次方程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-一维极小点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 一维极小点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#432-截断与回代" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.2 截断与回代
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#433-对偶函数伪代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.3 对偶函数伪代码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#434-数值含义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.4 数值含义
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-ccsaq-独有的预条件分支" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 CCSAQ 独有的预条件分支
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 CCSAQ 独有的预条件分支">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#441-预条件模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.1 预条件模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#442-为什么预条件分支不走对偶" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.2 为什么预条件分支不走对偶
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#443-对-dcu-并行化的影响" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.3 对 DCU 并行化的影响
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-串行流程中与-mma-的细微差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 串行流程中与 MMA 的细微差异
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5 串行流程中与 MMA 的细微差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#451-步长下限不同" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.1 步长下限不同
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#452-nan-约束的处理不同" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.2 NaN 约束的处理不同
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#453-其余相同点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.3 其余相同点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-dcu-后端的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 DCU 后端的差异
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6 DCU 后端的差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#461-后端选择阈值更高" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.1 后端选择阈值更高
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#462-只对无预条件分支启用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.2 只对无预条件分支启用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#463-j-kernel-的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.3 j-kernel 的差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#464-gc-kernel-的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.4 gc-kernel 的差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#465-生命周期与内存的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.5 生命周期与内存的差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-混合精度的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 混合精度的差异
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 混合精度的差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#471-相同的数据窄化策略" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.1 相同的数据窄化策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#472-关键差异gc-归约的默认精度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.2 关键差异：gc 归约的默认精度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#473-两阶段调度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.3 两阶段调度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#474-对预条件分支无效" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.4 对预条件分支无效
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-选择建议" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 选择建议
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-代码位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 代码位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-praxis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五章 · PRAXIS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-optimize/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最优化计算方法
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    最优化计算方法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-optimize/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-example-course/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    示例课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    示例课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-example-course/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-example-course/02-markdown-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 常用语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标签
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-定位同一框架下的两条近似路线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 定位：同一框架下的两条近似路线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-近似的差异有理函数-vs-二次惩罚" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 近似的差异：有理函数 vs 二次惩罚
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 近似的差异：有理函数 vs 二次惩罚">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#421-ccsaq-的局部模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.1 CCSAQ 的局部模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#422-一个关键的计算差异u-与-j-无关" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2 一个关键的计算差异：u 与 j 无关
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-对偶解的差异线性方程代替二次方程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 对偶解的差异：线性方程代替二次方程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 对偶解的差异：线性方程代替二次方程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-一维极小点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 一维极小点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#432-截断与回代" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.2 截断与回代
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#433-对偶函数伪代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.3 对偶函数伪代码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#434-数值含义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.4 数值含义
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-ccsaq-独有的预条件分支" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 CCSAQ 独有的预条件分支
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 CCSAQ 独有的预条件分支">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#441-预条件模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.1 预条件模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#442-为什么预条件分支不走对偶" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.2 为什么预条件分支不走对偶
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#443-对-dcu-并行化的影响" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.3 对 DCU 并行化的影响
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-串行流程中与-mma-的细微差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 串行流程中与 MMA 的细微差异
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5 串行流程中与 MMA 的细微差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#451-步长下限不同" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.1 步长下限不同
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#452-nan-约束的处理不同" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.2 NaN 约束的处理不同
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#453-其余相同点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.3 其余相同点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-dcu-后端的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 DCU 后端的差异
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6 DCU 后端的差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#461-后端选择阈值更高" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.1 后端选择阈值更高
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#462-只对无预条件分支启用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.2 只对无预条件分支启用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#463-j-kernel-的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.3 j-kernel 的差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#464-gc-kernel-的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.4 gc-kernel 的差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#465-生命周期与内存的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.5 生命周期与内存的差异
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-混合精度的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 混合精度的差异
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 混合精度的差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#471-相同的数据窄化策略" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.1 相同的数据窄化策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#472-关键差异gc-归约的默认精度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.2 关键差异：gc 归约的默认精度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#473-两阶段调度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.3 两阶段调度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#474-对预条件分支无效" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.4 对预条件分支无效
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-选择建议" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 选择建议
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-代码位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 代码位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:ccsaq" class="md-tag">CCSAQ</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:dcu" class="md-tag">DCU</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:hip" class="md-tag">HIP</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:mma" class="md-tag">MMA</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:nlopt" class="md-tag">NLopt</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:混合精度" class="md-tag">混合精度</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="第四章--ccsaq-算法与-dcu-并行化与-mma-的差异">第四章 · CCSAQ 算法与 DCU 并行化：与 MMA 的差异<a class="headerlink" href="#第四章--ccsaq-算法与-dcu-并行化与-mma-的差异" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">本章概览</p>
+<p>CCSAQ 与 MMA 共享同一套 CCSA 外层/内层框架，很多代码是逐行对应的。因此本章不再重复第三章的完整推导，而是围绕“<strong>哪里不一样</strong>”展开：近似形式、一维子问题的解、对偶函数的计算量、预条件分支、<span class="arithmatex">\(\sigma\)</span> 的更新细节、DCU 后端的选择阈值，以及混合精度在两条路径上的实现差异。阅读本章前建议先看<a href="../03-mma/">第三章 · MMA 算法与 DCU 并行化</a>。</p>
+</div>
+<h2 id="41-定位同一框架下的两条近似路线">4.1 定位：同一框架下的两条近似路线<a class="headerlink" href="#41-定位同一框架下的两条近似路线" title="Permanent link">&para;</a></h2>
+<p>CCSAQ 与 MMA 都来自 Svanberg 的 CCSA（Conservative Convex Separable Approximation）算法族，优化问题的形式也相同：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\min_{x \in \mathbb{R}^n}\quad &amp; f(x) \\
+\text{s.t.}\quad &amp; g_i(x) \le 0, \quad i = 1,\dots,m, \\
+&amp; l_j \le x_j \le u_j, \quad j = 1,\dots,n.
+\end{aligned}
+\]</div>
+<p>两者都要求用户提供目标函数和约束的梯度，都只支持非线性<strong>不等式</strong>约束，外层/内层循环、<code>rho</code>/<code>sigma</code> 的自适应、停止条件也基本一致。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">MMA</th>
+<th style="text-align: left;">CCSAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">串行算法</td>
+<td style="text-align: left;"><code>NLOPT_LD_MMA</code></td>
+<td style="text-align: left;"><code>NLOPT_LD_CCSAQ</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 算法</td>
+<td style="text-align: left;"><code>NLOPT_LD_HIP_MMA</code></td>
+<td style="text-align: left;"><code>NLOPT_LD_HIP_CCSAQ</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">局部近似</td>
+<td style="text-align: left;">带极点的有理函数</td>
+<td style="text-align: left;">线性项 + 二次惩罚项</td>
+</tr>
+<tr>
+<td style="text-align: left;">一维子问题</td>
+<td style="text-align: left;">二次方程，含开方</td>
+<td style="text-align: left;">线性方程，直接闭式解</td>
+</tr>
+<tr>
+<td style="text-align: left;">可分离性</td>
+<td style="text-align: left;">始终可分离</td>
+<td style="text-align: left;">无预条件时可分离；有预条件时不可分离</td>
+</tr>
+<tr>
+<td style="text-align: left;">预条件矩阵</td>
+<td style="text-align: left;">不支持</td>
+<td style="text-align: left;">支持（目标函数和每个约束都可以提供）</td>
+</tr>
+<tr>
+<td style="text-align: left;">子问题求解</td>
+<td style="text-align: left;">对偶问题</td>
+<td style="text-align: left;">无预条件：对偶；有预条件：递归求解原问题</td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 路径</td>
+<td style="text-align: left;">对偶函数，始终可分离</td>
+<td style="text-align: left;">仅无预条件分支</td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 启用阈值</td>
+<td style="text-align: left;"><span class="arithmatex">\(mn \ge 100000\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(mn \ge 200000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 的 <code>gcval</code> 累加</td>
+<td style="text-align: left;">固定 float</td>
+<td style="text-align: left;">由模板参数决定：double 或 float</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(\sigma\)</span> 下限</td>
+<td style="text-align: left;"><span class="arithmatex">\(0.01(u_j-l_j)\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(1e-8(u_j-l_j)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">NaN 约束</td>
+<td style="text-align: left;">视为“暂不激活”</td>
+<td style="text-align: left;">未实现该逻辑</td>
+</tr>
+<tr>
+<td style="text-align: left;">代码位置</td>
+<td style="text-align: left;"><code>src/algs/mma/mma.c</code></td>
+<td style="text-align: left;"><code>src/algs/mma/ccsa_quadratic.c</code></td>
+</tr>
+</tbody>
+</table>
+<p>这张表基本概括了本章的内容。下面逐项展开。</p>
+<h2 id="42-近似的差异有理函数-vs-二次惩罚">4.2 近似的差异：有理函数 vs 二次惩罚<a class="headerlink" href="#42-近似的差异有理函数-vs-二次惩罚" title="Permanent link">&para;</a></h2>
+<h3 id="421-ccsaq-的局部模型">4.2.1 CCSAQ 的局部模型<a class="headerlink" href="#421-ccsaq-的局部模型" title="Permanent link">&para;</a></h3>
+<p>在第 <span class="arithmatex">\(k\)</span> 次外层迭代，当前点为 <span class="arithmatex">\(x^k\)</span>，记 <span class="arithmatex">\(d_j = x_j - x_j^k\)</span>。CCSAQ 把目标函数和约束分别近似为</p>
+<div class="arithmatex">\[
+\tilde f(x) = f(x^k) + \sum_{j=1}^n
+\left[
+f'_j\, d_j + \frac{\rho}{2}\frac{d_j^2}{\sigma_j^2}
+\right],
+\]</div>
+<div class="arithmatex">\[
+\tilde g_i(x) = g_i(x^k) + \sum_{j=1}^n
+\left[
+g'_{ij}\, d_j + \frac{\rho^c_i}{2}\frac{d_j^2}{\sigma_j^2}
+\right].
+\]</div>
+<p>其中：</p>
+<ul>
+<li><span class="arithmatex">\(f'_j = \partial f/\partial x_j\)</span>，<span class="arithmatex">\(g'_{ij} = \partial g_i/\partial x_j\)</span>；</li>
+<li><span class="arithmatex">\(\sigma_j &gt; 0\)</span> 是信赖域半径（在这里仍沿用“移动渐近线”的叫法）；</li>
+<li><span class="arithmatex">\(\rho &gt; 0\)</span>、<span class="arithmatex">\(\rho^c_i &gt; 0\)</span> 是二次惩罚系数。</li>
+</ul>
+<p>与 MMA 的近似放在一起对比：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">MMA</th>
+<th style="text-align: left;">CCSAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">目标函数近似</td>
+<td style="text-align: left;"><span class="arithmatex">\(\dfrac{\sigma_j^2 f'_j d_j + (\lvert f'_j\rvert\sigma_j+\rho/2)d_j^2}{\sigma_j^2-d_j^2}\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(f'_j d_j + \dfrac{\rho}{2}\dfrac{d_j^2}{\sigma_j^2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">约束近似</td>
+<td style="text-align: left;"><span class="arithmatex">\(\dfrac{\sigma_j^2 g'_{ij} d_j + (\lvert g'_{ij}\rvert\sigma_j+\rho^c_i/2)d_j^2}{\sigma_j^2-d_j^2}\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(g'_{ij} d_j + \dfrac{\rho^c_i}{2}\dfrac{d_j^2}{\sigma_j^2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">极点</td>
+<td style="text-align: left;"><span class="arithmatex">\(\pm\sigma_j\)</span> 处有极点</td>
+<td style="text-align: left;">无极点</td>
+</tr>
+<tr>
+<td style="text-align: left;">凸性来源</td>
+<td style="text-align: left;">分母为正 + 二次项</td>
+<td style="text-align: left;">二次项系数为正</td>
+</tr>
+<tr>
+<td style="text-align: left;">步长限制</td>
+<td style="text-align: left;">分母要求 <span class="arithmatex">\(\lvert d_j\rvert&lt;\sigma_j\)</span></td>
+<td style="text-align: left;">信赖域 <span class="arithmatex">\(\lvert d_j\rvert\le\sigma_j\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">在 <span class="arithmatex">\(d_j=0\)</span> 处</td>
+<td style="text-align: left;">值与梯度精确匹配</td>
+<td style="text-align: left;">值与梯度精确匹配</td>
+</tr>
+</tbody>
+</table>
+<p>两者的共同点是“<strong>在 <span class="arithmatex">\(x^k\)</span> 处保持函数值和一阶梯度</strong>”；区别在于 CCSAQ 只加了一个二次惩罚项来保证凸性和保守性，而 MMA 用有理函数在 <span class="arithmatex">\(\pm\sigma_j\)</span> 处制造极点，用更复杂的曲率近似来逼近真实函数。</p>
+<h3 id="422-一个关键的计算差异u-与-j-无关">4.2.2 一个关键的计算差异：u 与 j 无关<a class="headerlink" href="#422-一个关键的计算差异u-与-j-无关" title="Permanent link">&para;</a></h3>
+<p>对固定的乘子 <span class="arithmatex">\(y_i \ge 0\)</span>，拉格朗日函数仍然按坐标可分离：</p>
+<div class="arithmatex">\[
+L(x,y) = f(x^k) + \sum_{i=1}^m y_i g_i(x^k)
+        + \sum_{j=1}^n L_j(d_j,y),
+\]</div>
+<p>其中</p>
+<div class="arithmatex">\[
+L_j(d_j,y) = v_j d_j + \frac{u}{2}\frac{d_j^2}{\sigma_j^2},
+\]</div>
+<div class="arithmatex">\[
+\boxed{
+u = \rho + \sum_{i=1}^m y_i \rho^c_i
+}
+\qquad
+\boxed{
+v_j = f'_j + \sum_{i=1}^m y_i g'_{ij}
+}
+\]</div>
+<p>这里出现了一个和 MMA 很不一样的地方：</p>
+<ul>
+<li>MMA 的 <span class="arithmatex">\(u_j = \sigma_j^2\left(f'_j + \sum_i y_i g'_{ij}\right)\)</span> <strong>依赖 <span class="arithmatex">\(j\)</span></strong>，因为每个坐标的梯度不同；</li>
+<li>CCSAQ 的 <span class="arithmatex">\(u = \rho + \sum_i y_i \rho^c_i\)</span> <strong>与 <span class="arithmatex">\(j\)</span> 无关</strong>，只依赖乘子和惩罚系数。它是所有坐标共享的一个标量。</li>
+</ul>
+<p>于是 CCSAQ 的每个坐标只需要计算一个点积 <span class="arithmatex">\(v_j = f'_j + \sum_i y_i g'_{ij}\)</span>，而 MMA 需要同时计算 <span class="arithmatex">\(u_j\)</span> 和 <span class="arithmatex">\(v_j\)</span> 两个点积，还要做一次开方。这个差异直接影响了单元素计算量和 DCU 的启用阈值。</p>
+<h2 id="43-对偶解的差异线性方程代替二次方程">4.3 对偶解的差异：线性方程代替二次方程<a class="headerlink" href="#43-对偶解的差异线性方程代替二次方程" title="Permanent link">&para;</a></h2>
+<h3 id="431-一维极小点">4.3.1 一维极小点<a class="headerlink" href="#431-一维极小点" title="Permanent link">&para;</a></h3>
+<p>对 <span class="arithmatex">\(L_j(d_j)\)</span> 关于 <span class="arithmatex">\(d_j\)</span> 求导：</p>
+<div class="arithmatex">\[
+\frac{\partial L_j}{\partial d_j}
+= v_j + u\frac{d_j}{\sigma_j^2} = 0
+\quad\Longrightarrow\quad
+\boxed{d_j^* = -\frac{\sigma_j^2 v_j}{u}}.
+\]</div>
+<p>与 MMA 的二次方程</p>
+<div class="arithmatex">\[
+u_j d_j^2 + 2v_j\sigma_j^2 d_j + u_j\sigma_j^2 = 0
+\]</div>
+<p>相比，CCSAQ 的中性解是一个<strong>线性方程</strong>，不需要开方，也没有 <span class="arithmatex">\(|u/(v\sigma)|\le 1\)</span> 这类比例约束。由于 <span class="arithmatex">\(u \ge \rho &gt; 0\)</span>，分母永远不为零。</p>
+<h3 id="432-截断与回代">4.3.2 截断与回代<a class="headerlink" href="#432-截断与回代" title="Permanent link">&para;</a></h3>
+<p>得到 <span class="arithmatex">\(d_j^*\)</span> 后，CCSAQ 的截断顺序是：</p>
+<ol>
+<li>若 <span class="arithmatex">\(|d_j^*| &gt; \sigma_j\)</span>，截断到 <span class="arithmatex">\(\pm\sigma_j\)</span>；</li>
+<li>计算 <span class="arithmatex">\(x_{\text{cur},j} = x_j^k + d_j^*\)</span>；</li>
+<li>截断到原始边界 <span class="arithmatex">\([l_j,u_j]\)</span>。</li>
+</ol>
+<p>注意这里第一步就把步长限制在 <span class="arithmatex">\(\pm\sigma_j\)</span>，而 MMA 是先算 <span class="arithmatex">\(d^*\)</span>、再截断到 <span class="arithmatex">\(\pm 0.9\sigma_j\)</span>。CCSAQ 使用完整的 <span class="arithmatex">\(\sigma_j\)</span>，因为二次近似在边界处仍然是有限且凸的，不需要像 MMA 那样给极点留安全距离。</p>
+<p>记最终位移为 <span class="arithmatex">\(\Delta_j = x_{\text{cur},j} - x_j^k\)</span>，定义</p>
+<div class="arithmatex">\[
+q_j = \frac{1}{2}\frac{\Delta_j^2}{\sigma_j^2}.
+\]</div>
+<p>那么 CCSAQ 的累加项非常简洁：</p>
+<div class="arithmatex">\[
+G_{\text{val}} \mathrel{+}= v_j \Delta_j + u\, q_j,
+\]</div>
+<div class="arithmatex">\[
+G_f \mathrel{+}= f'_j \Delta_j + \rho\, q_j,
+\]</div>
+<div class="arithmatex">\[
+W \mathrel{+}= q_j,
+\]</div>
+<div class="arithmatex">\[
+G_{c,i} \mathrel{+}= g'_{ij} \Delta_j + \rho^c_i\, q_j.
+\]</div>
+<p>与 MMA 的四个分式相比，这里没有分母、没有 <code>sqrt</code>、没有 <code>fabs</code>，只有一次乘法和一次加法。</p>
+<h3 id="433-对偶函数伪代码">4.3.3 对偶函数伪代码<a class="headerlink" href="#433-对偶函数伪代码" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>算法 1  CCSAQ_DualEval(y)
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>输入: 当前点 x, 梯度 dfdx, 约束梯度 dfcdx, 约束值 fcval,
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>      渐近线 sigma, 惩罚参数 rho/rhoc, 乘子 y
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>输出: xcur, val, gval, wval, gcval
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a> 1  u ← rho + Σ_i y_i · rhoc_i          // 所有坐标共享
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a> 2  val  ← fval + Σ_i y_i · fcval_i
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a> 3  gval ← fval
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a> 4  wval ← 0
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a> 5  for i ← 1 to m do
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a> 6      gcval_i ← fcval_i
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a> 7  end for
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a> 8  for j ← 1 to n do
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a> 9      if sigma_j == 0 then
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>10          xcur_j ← x_j
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>11          continue
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>12      end if
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>13      v ← dfdx_j + Σ_i y_i · dfcdx_ij
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>14      dx ← -sigma_j^2 · v / u
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>15      if |dx| &gt; sigma_j then dx ← sign(dx) · sigma_j
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>16      xcur_j ← clamp(x_j + dx, lb_j, ub_j)
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>17      dx ← xcur_j - x_j
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>18      q ← 0.5 · dx^2 / sigma_j^2
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>19      val  ← val  + v·dx + u·q
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>20      gval ← gval + dfdx_j·dx + rho·q
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>21      wval ← wval + q
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>22      for i ← 1 to m do
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>23          gcval_i ← gcval_i + dfcdx_ij·dx + rhoc_i·q
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>24      end for
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>25  end for
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>26  return (-val, -gcval)       // 最小化 -G，梯度为 -gcval
+</span></code></pre></div>
+<p>和第三章算法 1 对照，可以看到三处直接差异：</p>
+<ol>
+<li>第 1 行只算一次 <span class="arithmatex">\(u\)</span>，而不是每个 <span class="arithmatex">\(j\)</span> 都重算；</li>
+<li>第 13 行只算 <span class="arithmatex">\(v_j\)</span>，没有 <span class="arithmatex">\(|f'_j|\)</span>、<span class="arithmatex">\(|g'_{ij}|\)</span> 这些绝对值项；</li>
+<li>第 14–18 行是线性解 + 二次项，没有 <code>sqrt</code> 和分母。</li>
+</ol>
+<h3 id="434-数值含义">4.3.4 数值含义<a class="headerlink" href="#434-数值含义" title="Permanent link">&para;</a></h3>
+<p>这两种近似对浮点误差的敏感度不同：</p>
+<ul>
+<li><strong>MMA</strong> 的 <span class="arithmatex">\(d^*\)</span> 表达式含 <span class="arithmatex">\(\sqrt{1-(u/(v\sigma))^2}\)</span>。当 <span class="arithmatex">\(u/v\)</span> 接近 <span class="arithmatex">\(\sigma\)</span> 时，根号内的量接近 0，微小误差会被放大，所以 MMA 对 FP32 的逐坐标算术很敏感；第三章的两阶段调度必须加上对偶评估上限。</li>
+<li><strong>CCSAQ</strong> 的 <span class="arithmatex">\(d^*=-\sigma^2 v/u\)</span> 没有这种放大机制，理论上更适合低精度。但代码仍然保留了同样的两阶段调度和评估上限，原因是：<code>gcval</code> 的 float 累加会让对偶梯度在 <span class="arithmatex">\(10^{-7}\)</span> 量级抖动，嵌套对偶优化器同样可能达不到相对容差。</li>
+</ul>
+<p>换句话说，CCSAQ 的公式更“抗噪”，但<strong>对偶问题的整体求解仍然依赖高精度的一致性</strong>，不能因此就省掉粗阶段的保护。</p>
+<h2 id="44-ccsaq-独有的预条件分支">4.4 CCSAQ 独有的预条件分支<a class="headerlink" href="#44-ccsaq-独有的预条件分支" title="Permanent link">&para;</a></h2>
+<h3 id="441-预条件模型">4.4.1 预条件模型<a class="headerlink" href="#441-预条件模型" title="Permanent link">&para;</a></h3>
+<p>CCSAQ 允许用户为目标函数和每个约束提供预条件矩阵（近似 Hessian）：</p>
+<div class="arithmatex">\[
+\tilde f(x) = f(x^k) + \nabla f(x^k)^T d
++ \frac{\rho}{2}\sum_{j=1}^n \frac{d_j^2}{\sigma_j^2}
++ \frac{1}{2}d^T H d,
+\]</div>
+<div class="arithmatex">\[
+\tilde g_i(x) = g_i(x^k) + \nabla g_i(x^k)^T d
++ \frac{\rho^c_i}{2}\sum_{j=1}^n \frac{d_j^2}{\sigma_j^2}
++ \frac{1}{2}d^T H_i d.
+\]</div>
+<p>用户通过 <code>nlopt_set_precond_min_objective()</code>、<code>nlopt_add_precond_inequality_constraint()</code> 等接口提供 <span class="arithmatex">\(H\)</span> 和 <span class="arithmatex">\(H_i\)</span>。要求 <span class="arithmatex">\(H\)</span> 对称半正定；代码注释中提到，Liang 与作者检查过 Svanberg 的收敛性证明，只要预条件矩阵的特征值有上界，加入 <span class="arithmatex">\(H\)</span> 不会破坏全局收敛性。</p>
+<h3 id="442-为什么预条件分支不走对偶">4.4.2 为什么预条件分支不走对偶<a class="headerlink" href="#442-为什么预条件分支不走对偶" title="Permanent link">&para;</a></h3>
+<p>加入 <span class="arithmatex">\(d^T H d\)</span> 后，不同坐标通过 <span class="arithmatex">\(H\)</span> 耦合，子问题<strong>不再可分离</strong>，因此不能像 MMA 那样逐坐标解析求解，也不能用 <span class="arithmatex">\(m\)</span> 维对偶来协调。</p>
+<p>CCSAQ 的做法是直接把子问题当成一个新的优化问题：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>算法 2  预条件分支的子问题
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>输入: 当前点 x, 梯度 dfdx/dfcdx, 预条件 H/H_i, sigma, rho/rhoc
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a> 1  for j ← 1 to n do
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a> 2      pre_lb_j ← max(lb_j, x_j - sigma_j)
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a> 3      pre_ub_j ← min(ub_j, x_j + sigma_j)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a> 4      xcur_j ← x_j
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a> 5  end for
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a> 6  创建 pre_opt，维度 n，算法与 dual_opt 相同
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a> 7  设置目标 g0(x) = f + ∇f·d + ρ/2 Σ d_j²/σ_j² + 0.5 d^T H d
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a> 8  添加 m 个不等式约束 gi(x) = g_i + ∇g_i·d
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a> 9      + ρ^c_i/2 Σ d_j²/σ_j² + 0.5 d^T H_i d ≤ 0
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>10  在 [pre_lb, pre_ub] 上求解 pre_opt，得到 xcur
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>11  gval ← g0(xcur)
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>12  gcval ← gi(xcur)
+</span></code></pre></div>
+<p>这里的 <code>pre_opt</code> 是一个真正的有约束优化器（默认算法与 <code>dual_opt</code> 相同，即 <code>NLOPT_LD_MMA</code>），它在 <span class="arithmatex">\(n\)</span> 维空间里直接最小化近似目标，约束是 <span class="arithmatex">\(m\)</span> 个近似不等式。这相当于“用 MMA 再解一次局部子问题”，计算量通常比无预条件的对偶求解更大，但预条件矩阵如果接近真实 Hessian，收敛会更快。</p>
+<h3 id="443-对-dcu-并行化的影响">4.4.3 对 DCU 并行化的影响<a class="headerlink" href="#443-对-dcu-并行化的影响" title="Permanent link">&para;</a></h3>
+<p>预条件分支有两个直接后果：</p>
+<ol>
+<li><strong>不能使用 DCU 对偶后端</strong>。<code>HIPccsaq.cpp</code> 只有在 <code>no_precond</code> 为真时才创建 <code>HipCcsaqDual</code>；只要有任意一个预条件矩阵非空，<code>no_precond</code> 就为假，整个子问题留在主机。</li>
+<li><strong>混合精度对这条分支没有实际加速作用</strong>。<code>g0()</code> / <code>gi()</code> 直接读取原始的 <code>dfcdx</code>（double），不会走 <code>dfcdx_f</code> 的 float 镜像；<code>mixed_precision</code> 主要影响无预条件分支的对偶热路径。</li>
+</ol>
+<p>预条件分支的并行化只在主机侧做了一点补充：<code>gfunc()</code> 中的 <span class="arithmatex">\(O(n)\)</span> 循环在 <span class="arithmatex">\(n \ge\)</span> <code>NLOPT_HIPCCSAQ_OPENMP_MIN_N</code>（默认 2048）时用 OpenMP 并行。这是“预条件矩阵应用 + 目标/约束近似值”层面的并行，不是 DCU kernel。</p>
+<p>因此，如果你的问题是预条件的 CCSAQ，当前实现的主要收益来自预条件本身带来的迭代次数下降，而不是 DCU 加速；如果要进一步加速，需要把 <span class="arithmatex">\(g0/gi\)</span> 的 <span class="arithmatex">\(O(n)\)</span> 计算或预条件矩阵乘法搬到设备，这会是一个独立的工作。</p>
+<h2 id="45-串行流程中与-mma-的细微差异">4.5 串行流程中与 MMA 的细微差异<a class="headerlink" href="#45-串行流程中与-mma-的细微差异" title="Permanent link">&para;</a></h2>
+<p>外层/内层控制流与第三章算法 3 基本一致，这里只列出真正不同的地方。</p>
+<h3 id="451-步长下限不同">4.5.1 步长下限不同<a class="headerlink" href="#451-步长下限不同" title="Permanent link">&para;</a></h3>
+<p>两者都用相邻两步位移的乘积调整 <span class="arithmatex">\(\sigma\)</span>：</p>
+<div class="arithmatex">\[
+\text{step}_j = (x_{\text{cur},j}-x_{\text{prev},j})(x_{\text{prev},j}-x_{\text{prevprev},j}),
+\]</div>
+<div class="arithmatex">\[
+\sigma_j \leftarrow \sigma_j \cdot
+\begin{cases}
+0.7, &amp; \text{step}_j &lt; 0 \quad(\text{震荡}),\\
+1.2, &amp; \text{step}_j &gt; 0 \quad(\text{同向}),\\
+1.0, &amp; \text{step}_j = 0.
+\end{cases}
+\]</div>
+<p>上界都是 <span class="arithmatex">\(10(u_j-l_j)\)</span>，但下界不同：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">算法</th>
+<th style="text-align: left;"><span class="arithmatex">\(\sigma\)</span> 下界</th>
+<th style="text-align: left;">代码注释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MMA</td>
+<td style="text-align: left;"><span class="arithmatex">\(0.01(u_j-l_j)\)</span></td>
+<td style="text-align: left;">沿用 Svanberg 的建议</td>
+</tr>
+<tr>
+<td style="text-align: left;">CCSAQ</td>
+<td style="text-align: left;"><span class="arithmatex">\(1e-8(u_j-l_j)\)</span></td>
+<td style="text-align: left;">代码注释认为 0.01 不必要地大</td>
+</tr>
+</tbody>
+</table>
+<p>这意味着 CCSAQ 在接近收敛时允许更小的信赖域，步长可以降得更细；MMA 则更早停止缩小 <span class="arithmatex">\(\sigma\)</span>，在大尺度问题上可能更快但也更粗。</p>
+<h3 id="452-nan-约束的处理不同">4.5.2 NaN 约束的处理不同<a class="headerlink" href="#452-nan-约束的处理不同" title="Permanent link">&para;</a></h3>
+<p>MMA 的实现有一个隐藏特性：当某个约束值返回 NaN 时，该约束在<strong>本轮对偶问题中被视为不激活</strong>（按 0 计入目标和梯度），外层再根据真实约束值决定是否重新激活。</p>
+<p>CCSAQ 没有实现这套逻辑：</p>
+<ul>
+<li>初始可行性检查是 <code>fcval[i] &lt;= 0</code>，NaN 会被判为不可行；</li>
+<li>内层的保守性检查是 <code>gcval[i] &gt;= fcval_cur[i]</code>，NaN 参与比较会得到 false；</li>
+<li>对偶函数中 <code>gcval[i]</code> 直接初始化为 <code>fcval[i]</code>，NaN 会继续传播。</li>
+</ul>
+<p>因此，<strong>使用 CCSAQ 时不应让约束函数返回 NaN</strong>；如果某些约束需要“临时失效”，应在用户代码里用一个很大的正数或显式的开关变量代替，而不是依赖 NaN。</p>
+<h3 id="453-其余相同点">4.5.3 其余相同点<a class="headerlink" href="#453-其余相同点" title="Permanent link">&para;</a></h3>
+<p>以下部分与 MMA 完全一致，不再重复：</p>
+<ul>
+<li>外层/内层的嵌套结构；</li>
+<li><code>rho</code> 内层增大、外层乘以 0.1 并截断到 <span class="arithmatex">\(1e-5\)</span>；</li>
+<li><code>wval</code> 作为 <span class="arithmatex">\(\rho\)</span> 更新的比例因子；</li>
+<li>初始不可行时把对偶上界设为 <span class="arithmatex">\(10^{40}\)</span>；</li>
+<li><code>inner_maxeval</code> 限制内层目标函数评估次数；</li>
+<li><code>ftol</code>/<code>xtol</code>/<code>maxeval</code>/<code>maxtime</code> 停止条件。</li>
+</ul>
+<h2 id="46-dcu-后端的差异">4.6 DCU 后端的差异<a class="headerlink" href="#46-dcu-后端的差异" title="Permanent link">&para;</a></h2>
+<h3 id="461-后端选择阈值更高">4.6.1 后端选择阈值更高<a class="headerlink" href="#461-后端选择阈值更高" title="Permanent link">&para;</a></h3>
+<p>CCSAQ 的后端选择逻辑与 MMA 同构，但阈值不同：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">MMA</th>
+<th style="text-align: left;">CCSAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenMP 最小工作量</td>
+<td style="text-align: left;"><span class="arithmatex">\(mn \ge 65536\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(mn \ge 65536\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 最小工作量</td>
+<td style="text-align: left;"><span class="arithmatex">\(mn \ge 100000\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(mn \ge 200000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 最小约束数</td>
+<td style="text-align: left;"><span class="arithmatex">\(m \ge 8\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(m \ge 8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 最小维数</td>
+<td style="text-align: left;"><span class="arithmatex">\(n \ge 64\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(n \ge 64\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">每 block 线程数</td>
+<td style="text-align: left;">256</td>
+<td style="text-align: left;">256</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标 block 数</td>
+<td style="text-align: left;">4096</td>
+<td style="text-align: left;">4096</td>
+</tr>
+</tbody>
+</table>
+<p>CCSAQ 的 DCU 阈值是 MMA 的两倍。一个合理的解释是：CCSAQ 的每个 <span class="arithmatex">\((i,j)\)</span> 元素计算量更轻（只需一次点积和二次项回代，没有开方），因此需要更大的问题规模才能摊薄 kernel 启动、数据上传和主机归约的固定开销。</p>
+<p>环境变量也对应改名为 <code>NLOPT_HIPCCSAQ_*</code>：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>NLOPT_HIPCCSAQ_OPENMP_MIN_WORK
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>NLOPT_HIPCCSAQ_OPENMP_MIN_N
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>NLOPT_HIPCCSAQ_DEVICE_MIN_WORK
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>NLOPT_HIPCCSAQ_DEVICE_MIN_M
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>NLOPT_HIPCCSAQ_DEVICE_MIN_N
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>NLOPT_HIPCCSAQ_DEVICE_BLOCKS
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>NLOPT_HIPCCSAQ_THREADS
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>NLOPT_HIPCCSAQ_MIXED_PHASE_OUTER
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>NLOPT_HIPCCSAQ_MIXED_PHASE_FTOL
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>NLOPT_HIPCCSAQ_MIXED_PHASE_DUAL_MAXEVAL
+</span></code></pre></div>
+<h3 id="462-只对无预条件分支启用">4.6.2 只对无预条件分支启用<a class="headerlink" href="#462-只对无预条件分支启用" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">dd</span><span class="p">.</span><span class="n">use_openmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">work</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">hipccsaq_openmp_min_work</span><span class="p">();</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">no_precond</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">m</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">hipccsaq_device_min_m</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">hipccsaq_device_min_n</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">work</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">hipccsaq_device_min_work</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">backend</span><span class="p">.</span><span class="n">reset</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HipCcsaqDual</span><span class="p">());</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="p">...</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>只要目标函数或任意一个约束带有预条件矩阵，<code>no_precond</code> 为假，DCU 后端就不会创建。这是 CCSAQ 与 MMA 在并行架构上最大的结构差异：<strong>MMA 的对偶问题永远可分离，所以永远可以走 DCU；CCSAQ 只有无预条件的那一半可以。</strong></p>
+<h3 id="463-j-kernel-的差异">4.6.3 j-kernel 的差异<a class="headerlink" href="#463-j-kernel-的差异" title="Permanent link">&para;</a></h3>
+<p>两个算法的 kernel 都是“一个线程负责一个坐标 <span class="arithmatex">\(j\)</span>”，但 CCSAQ 的 j-kernel 明显更简单：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">MMA j-kernel</th>
+<th style="text-align: left;">CCSAQ j-kernel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">逐坐标未知量</td>
+<td style="text-align: left;"><span class="arithmatex">\(u_j\)</span>、<span class="arithmatex">\(v_j\)</span></td>
+<td style="text-align: left;">只有 <span class="arithmatex">\(v_j\)</span>；<span class="arithmatex">\(u\)</span> 全局共享</td>
+</tr>
+<tr>
+<td style="text-align: left;">一维解</td>
+<td style="text-align: left;">二次方程 + <code>sqrt</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(-\sigma^2 v/u\)</span>，无开方</td>
+</tr>
+<tr>
+<td style="text-align: left;">中间数组</td>
+<td style="text-align: left;"><code>c</code>、<code>dx2</code>、<code>deninv</code></td>
+<td style="text-align: left;"><code>dx</code>、<code>q</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">步长截断</td>
+<td style="text-align: left;">先截断到 <span class="arithmatex">\([lb,ub]\)</span>，再截断到 <span class="arithmatex">\(\pm0.9\sigma\)</span></td>
+<td style="text-align: left;">先截断到 <span class="arithmatex">\(\pm\sigma\)</span>，再截断到 <span class="arithmatex">\([lb,ub]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">共享内存缓存</td>
+<td style="text-align: left;">缓存 <code>fcval/y/rhoc</code>（前 1024 项）</td>
+<td style="text-align: left;">不缓存，直接读全局内存</td>
+</tr>
+<tr>
+<td style="text-align: left;">块内归约</td>
+<td style="text-align: left;">一次归约同时处理 <code>lv/lg/lw</code></td>
+<td style="text-align: left;">三次独立的块归约</td>
+</tr>
+<tr>
+<td style="text-align: left;">每个 <span class="arithmatex">\((i,j)\)</span> 的运算</td>
+<td style="text-align: left;">两次点积 + 绝对值</td>
+<td style="text-align: left;">一次点积（<span class="arithmatex">\(u\)</span> 可共享；当前实现仍重复算 <span class="arithmatex">\(u\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p>CCSAQ 的 j-kernel 伪代码：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>算法 3  hip_ccsaq_dual_j_kernel
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>网格: blocks_j = ceil(n / threads)
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>线程: j = blockIdx.x * blockDim.x + threadIdx.x
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a> 1  lv ← 0;  lg ← 0;  lw ← 0
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a> 2  if j &lt; n then
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a> 3      sig ← sigma[j]
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a> 4      if sig == 0 then
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a> 5          xcur[j] ← x[j];  dx[j] ← 0;  q[j] ← 0
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a> 6      else
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a> 7          sig2 ← sig^2
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a> 8          u ← rho
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a> 9          v ← dfdx[j]
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>10          for i ← 1 to m do
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>11              u ← u + rhoc_i · y_i             // 每个线程重复计算
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>12              v ← v + dfcdx_ij · y_i
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>13          end for
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>14          dx0 ← -sig2 · v / u
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>15          if |dx0| &gt; sig then dx0 ← copysign(sig, dx0)
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>16          xc ← clamp(x[j] + dx0, lb[j], ub[j])
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>17          dxj ← xc - x[j]
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>18          qj ← 0.5 · dxj^2 / sig2
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>19          xcur[j] ← xc;  dx[j] ← dxj;  q[j] ← qj
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>20          lv ← v·dxj + u·qj
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>21          lg ← dfdx[j]·dxj + rho·qj
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>22          lw ← qj
+</span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>23      end if
+</span><span id="__span-4-29"><a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>24  end if
+</span><span id="__span-4-30"><a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>25
+</span><span id="__span-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>26  partial[blockIdx.x·3 + 0] ← block_reduce_sum(lv)
+</span><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>27  partial[blockIdx.x·3 + 1] ← block_reduce_sum(lg)
+</span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>28  partial[blockIdx.x·3 + 2] ← block_reduce_sum(lw)
+</span></code></pre></div>
+<p>第 8–13 行有一个值得注意的实现细节：虽然 <span class="arithmatex">\(u=\rho+\sum_i y_i\rho^c_i\)</span> 与 <span class="arithmatex">\(j\)</span> 无关，但当前 kernel 仍然让每个线程各自算一遍。这不会影响正确性，但在 <span class="arithmatex">\(m\)</span> 较大时会重复 <span class="arithmatex">\(m\)</span> 次加法。一个可能的优化是：在主机上先算好 <span class="arithmatex">\(u\)</span>，作为标量参数传入 kernel，或者用一个单独的 1-block kernel 先算 <span class="arithmatex">\(u\)</span>，j-kernel 直接读取。这样可以再省掉一次 <span class="arithmatex">\(O(m)\)</span> 的逐线程循环。</p>
+<h3 id="464-gc-kernel-的差异">4.6.4 gc-kernel 的差异<a class="headerlink" href="#464-gc-kernel-的差异" title="Permanent link">&para;</a></h3>
+<p>CCSAQ 的 gc-kernel 也按 <span class="arithmatex">\((i,\text{chunk})\)</span> 组织，但公式和精度模板不同：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>算法 4  hip_ccsaq_dual_gc_kernel
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>网格: (m, chunks)；blockIdx.x = i, blockIdx.y = chunk
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a> 1  sum ← 0;  fsum ← 0
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a> 2  if i &lt; m then
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a> 3      rhoi ← rhoc[i]
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a> 4      stride ← blockDim.x · chunks
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a> 5      for j ← chunk·blockDim.x + threadIdx.x; j &lt; n; j ← j + stride do
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a> 6          term ← dfcdx_ij · dx[j] + rhoi · q[j]
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a> 7          if GC_FLOAT then fsum ← fsum + (float)term
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a> 8          else             sum  ← sum  + term
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a> 9      end for
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>10      if GC_FLOAT then sum ← (double)fsum
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>11  end if
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>12  s ← block_reduce_sum(sum)
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>13  partial_gc[i·chunks + chunk] ← s
+</span></code></pre></div>
+<p>与 MMA 的 gc-kernel 相比：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">MMA</th>
+<th style="text-align: left;">CCSAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">输入中间量</td>
+<td style="text-align: left;"><code>c</code>、<code>dx2</code>、<code>deninv</code></td>
+<td style="text-align: left;"><code>dx</code>、<code>q</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">单项公式</td>
+<td style="text-align: left;"><span class="arithmatex">\(\left[g'_{ij}c_j + \left(\lvert g'_{ij}\rvert\sigma_j+\rho^c_i/2\right)\Delta_j^2\right]\cdot\text{deninv}_j\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(g'_{ij}\Delta_j + \rho^c_i q_j\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">需要的额外数组</td>
+<td style="text-align: left;"><code>sigma</code>、<code>fcval</code></td>
+<td style="text-align: left;"><code>rhoc</code>（不再需要 <code>sigma</code>/<code>fcval</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">精度</td>
+<td style="text-align: left;">固定 float 累加</td>
+<td style="text-align: left;">模板参数 <code>GC_FLOAT</code>：double 或 float</td>
+</tr>
+</tbody>
+</table>
+<p>CCSAQ 的 gc-kernel 更简单：因为 <code>dx[j]</code> 和 <code>q[j]</code> 已经在 j-kernel 里算好，第二个 kernel 不需要再访问 <code>sigma</code>、<code>fcval</code>，也不需要判断 NaN。</p>
+<h3 id="465-生命周期与内存的差异">4.6.5 生命周期与内存的差异<a class="headerlink" href="#465-生命周期与内存的差异" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">MMA</th>
+<th style="text-align: left;">CCSAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">状态上传</td>
+<td style="text-align: left;"><code>update(lb/ub/sigma)</code> + <code>prepare(x,dfdx,dfcdx,...)</code></td>
+<td style="text-align: left;">统一由 <code>prepare(x,lb,ub,sigma,dfdx,dfcdx,...)</code> 上传</td>
+</tr>
+<tr>
+<td style="text-align: left;">主机工作区</td>
+<td style="text-align: left;"><code>hipHostMalloc</code>，无回退</td>
+<td style="text-align: left;"><code>hipHostMalloc</code>，失败回退到 <code>std::vector</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">kernel 启动错误检查</td>
+<td style="text-align: left;">注释掉了 <code>hipGetLastError</code></td>
+<td style="text-align: left;">检查 <code>hipGetLastError</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">预条件状态</td>
+<td style="text-align: left;">不涉及</td>
+<td style="text-align: left;">预条件分支不创建后端</td>
+</tr>
+</tbody>
+</table>
+<p>CCSAQ 的 <code>prepare</code> 每次都上传 <code>lb</code>、<code>ub</code>、<code>sigma</code>，即使它们在内层循环中通常不变。这是一次 <span class="arithmatex">\(O(n)\)</span> 的额外传输，相对于 <span class="arithmatex">\(O(mn)\)</span> 的 <code>dfcdx</code> 来说很小，但严格来说可以像 MMA 那样拆成 <code>update</code> 和 <code>prepare</code> 两步。</p>
+<h2 id="47-混合精度的差异">4.7 混合精度的差异<a class="headerlink" href="#47-混合精度的差异" title="Permanent link">&para;</a></h2>
+<h3 id="471-相同的数据窄化策略">4.7.1 相同的数据窄化策略<a class="headerlink" href="#471-相同的数据窄化策略" title="Permanent link">&para;</a></h3>
+<p>CCSAQ 的混合精度与 MMA 共享同一套语义：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据/计算</th>
+<th style="text-align: left;">精度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>dfcdx</code></td>
+<td style="text-align: left;">float（DCU 常驻 / 主机 OpenMP 镜像）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gcval</code> 累加</td>
+<td style="text-align: left;">float</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(u\)</span>、<span class="arithmatex">\(v_j\)</span>、<span class="arithmatex">\(\Delta_j\)</span>、<span class="arithmatex">\(q_j\)</span></td>
+<td style="text-align: left;">double（粗阶段例外）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>xcur</code>、<code>dx</code>、<code>q</code> 输出</td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>val</code>、<code>gval</code>、<code>wval</code></td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标函数/约束真实值</td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rho</code>、<code>sigma</code>、停止条件</td>
+<td style="text-align: left;">double</td>
+</tr>
+</tbody>
+</table>
+<p>主机 OpenMP 路径同样维护 <code>dfcdx_f</code> 镜像，每次被接受的内层迭代后刷新一次；串行路径（<span class="arithmatex">\(mn &lt; 65536\)</span>）不启用镜像。</p>
+<h3 id="472-关键差异gc-归约的默认精度">4.7.2 关键差异：<code>gc</code> 归约的默认精度<a class="headerlink" href="#472-关键差异gc-归约的默认精度" title="Permanent link">&para;</a></h3>
+<p>这是两条 DCU 后端最容易忽略的区别：</p>
+<ul>
+<li><strong>MMA</strong> 的 <code>hip_mma_dual_gc_kernel</code> 无论 <code>mixed_precision</code> 是否为 0，都使用 <code>float</code> 累加；</li>
+<li><strong>CCSAQ</strong> 的 <code>hip_ccsaq_dual_gc_kernel</code> 带有 <code>GC_FLOAT</code> 模板参数：</li>
+<li><code>mixed_precision == 0</code> → <code>launch_eval&lt;double, false&gt;</code> → <code>gc</code> 用 double 累加；</li>
+<li><code>mixed_precision != 0</code> → <code>launch_eval&lt;float, true&gt;</code> → <code>gc</code> 用 float 累加。</li>
+</ul>
+<p>因此，CCSAQ 在 <code>mixed_precision == 0</code> 时是<strong>真正的全 double DCU 路径</strong>（<code>dfcdx</code> double、j-kernel double、gc-kernel double），比 MMA 的“全 double”更彻底。这也意味着 CCSAQ 的混合精度开关对数值的影响更直接：打开后 <code>gc</code> 从 double 变成 float。</p>
+<h3 id="473-两阶段调度">4.7.3 两阶段调度<a class="headerlink" href="#473-两阶段调度" title="Permanent link">&para;</a></h3>
+<p>CCSAQ 沿用与 MMA 相同的两阶段调度：</p>
+<ul>
+<li>前 <code>NLOPT_HIPCCSAQ_MIXED_PHASE_OUTER</code> 次外层迭代（默认 1 次）使用 FP32 j-kernel；</li>
+<li>同时把对偶 <code>ftol_rel</code> 放宽到 <code>max(用户值, 1e-4)</code>，把对偶 <code>maxeval</code> 限制到 <code>min(用户值, 100)</code>；</li>
+<li>之后恢复 FP64 和用户原来的容差/上限；</li>
+<li>外层结束后恢复 <code>dual_opt</code> 的原始设置。</li>
+</ul>
+<p>代码中保留了与 MMA 相同的警告：FP32 下对偶值在 <span class="arithmatex">\(10^{-7}\)</span> 量级不自洽，嵌套对偶优化器无法达到相对容差，必须靠评估上限兜底；最终 <span class="arithmatex">\(f\)</span> 始终用 double 重算，因此输出精度不受影响。</p>
+<h3 id="474-对预条件分支无效">4.7.4 对预条件分支无效<a class="headerlink" href="#474-对预条件分支无效" title="Permanent link">&para;</a></h3>
+<p>如 4.4.3 节所述，预条件分支的 <code>g0()</code> / <code>gi()</code> 直接使用 double 的 <code>dfcdx</code>，不读取 <code>dfcdx_f</code>。因此：</p>
+<ul>
+<li><code>mixed_precision</code> 不会加速预条件分支的 <span class="arithmatex">\(O(n)\)</span> / <span class="arithmatex">\(O(mn)\)</span> 计算；</li>
+<li>预条件分支的并行化只有 <code>gfunc()</code> 里的 OpenMP，不涉及 DCU；</li>
+<li>如果用户同时使用预条件和混合精度，实际收益主要来自无预条件时的对偶路径，或者根本用不上。</li>
+</ul>
+<h2 id="48-选择建议">4.8 选择建议<a class="headerlink" href="#48-选择建议" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: left;">建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">没有预条件矩阵，<span class="arithmatex">\(m,n\)</span> 较大</td>
+<td style="text-align: left;">优先 CCSAQ 或 MMA 的 DCU 版；两者都能并行对偶，CCSAQ 单元素更轻，但 DCU 阈值更高</td>
+</tr>
+<tr>
+<td style="text-align: left;">有可靠的 Hessian 近似</td>
+<td style="text-align: left;">用 CCSAQ 的预条件分支；DCU 不参与，但迭代次数可能明显下降</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标函数/约束较贵</td>
+<td style="text-align: left;">两者 DCU 收益都有限，因为真实评估仍在主机串行</td>
+</tr>
+<tr>
+<td style="text-align: left;">约束可能返回 NaN</td>
+<td style="text-align: left;">用 MMA；CCSAQ 没有 NaN 约束失效逻辑</td>
+</tr>
+<tr>
+<td style="text-align: left;">需要更细的收敛步长</td>
+<td style="text-align: left;">CCSAQ（<span class="arithmatex">\(\sigma\)</span> 下限 <span class="arithmatex">\(1e-8\)</span> 比 MMA 的 <span class="arithmatex">\(0.01\)</span> 更小）</td>
+</tr>
+<tr>
+<td style="text-align: left;">想要实现简单、易验证</td>
+<td style="text-align: left;">CCSAQ 的对偶是一维线性解，比 MMA 的有理近似更容易核对</td>
+</tr>
+</tbody>
+</table>
+<p>NLopt 官方文档也提到，CCSAQ 在不少问题上表现与 MMA 相当，某些情况下更好，因此建议先试 CCSAQ。不过这不改变本章的结论：<strong>两者的 DCU 加速点相同（对偶函数的 <span class="arithmatex">\(O(mn)\)</span> 归约），但 CCSAQ 多了一条预条件分支，而这条分支目前不享受 DCU 加速。</strong></p>
+<h2 id="49-本章小结">4.9 本章小结<a class="headerlink" href="#49-本章小结" title="Permanent link">&para;</a></h2>
+<p>本章没有重复 MMA 的完整推导，而是集中比较了 CCSAQ 与 MMA 的差异：</p>
+<ol>
+<li><strong>近似形式</strong>：CCSAQ 用线性项 + 二次惩罚，MMA 用带极点的有理函数；两者都在当前点保持函数值和梯度。</li>
+<li><strong>对偶解</strong>：CCSAQ 的 <span class="arithmatex">\(u\)</span> 与坐标无关，每个坐标只需算一个点积 <span class="arithmatex">\(v_j\)</span>，解是 <span class="arithmatex">\(-\sigma^2 v/u\)</span>；MMA 的 <span class="arithmatex">\(u_j\)</span>、<span class="arithmatex">\(v_j\)</span> 都依赖坐标，还要解二次方程并开方。</li>
+<li><strong>预条件</strong>：CCSAQ 支持用户 Hessian 近似，但有预条件时子问题不可分离，必须在主机上递归求解；DCU 后端只对无预条件分支启用。</li>
+<li><strong>实现细节</strong>：CCSAQ 的 <span class="arithmatex">\(\sigma\)</span> 下限更小（<span class="arithmatex">\(1e-8\)</span>），不实现 MMA 的 NaN 约束失效逻辑，DCU 阈值更高（<span class="arithmatex">\(mn \ge 200000\)</span>）。</li>
+<li><strong>混合精度</strong>：数据窄化策略相同，但 CCSAQ 的 <code>gc</code> 归约由模板参数控制，<code>mixed_precision == 0</code> 时是真正的全 double；MMA 的 <code>gc</code> 归约固定为 float。</li>
+<li><strong>DCU kernel</strong>：CCSAQ 的 j-kernel 更简单（无开方、无共享缓存、三次独立归约），gc-kernel 也不需要 <code>sigma</code>/<code>fcval</code>；两者共享“两个 kernel + 主机部分和归约”的整体架构。</li>
+</ol>
+<p>理解这些差异后，再看 <code>HIPccsaq.cpp</code> 和 <code>HIPccsaq-dual.cpp</code>，会发现它们与 MMA 的代码结构几乎是镜像的——真正的区别集中在近似公式、预条件分支和精度模板这三处。</p>
+<h2 id="410-代码位置">4.10 代码位置<a class="headerlink" href="#410-代码位置" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">文件</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>src/algs/mma/ccsa_quadratic.c</code></td>
+<td style="text-align: left;">串行 CCSAQ 实现（含预条件分支）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPmma/HIPccsaq.cpp</code></td>
+<td style="text-align: left;">DCU 版 CCSAQ 主机控制流、后端选择、混合精度调度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPmma/HIPccsaq.h</code></td>
+<td style="text-align: left;"><code>HIPccsaq_minimize</code> 接口</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPmma/HIPccsaq-dual.h</code></td>
+<td style="text-align: left;"><code>HipCcsaqDual</code> 接口、阈值与两阶段参数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPmma/HIPccsaq-dual.cpp</code></td>
+<td style="text-align: left;">j-kernel、gc-kernel、设备缓冲与异步传输</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/optimize.c</code></td>
+<td style="text-align: left;"><code>NLOPT_LD_CCSAQ</code> / <code>NLOPT_LD_HIP_CCSAQ</code> 分发</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/nlopt.h</code></td>
+<td style="text-align: left;">算法编号、预条件接口、<code>nlopt_set_mixed_precision</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="延伸阅读">延伸阅读<a class="headerlink" href="#延伸阅读" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://nlopt.readthedocs.io/en/latest/NLopt_Algorithms/#mma-method-of-moving-asymptotes-and-ccsa">NLopt Algorithms: MMA and CCSA</a></li>
+<li><a href="https://nlopt.readthedocs.io/en/latest/NLopt_Reference/#preconditioning-with-approximate-hessians">NLopt Reference: Preconditioning</a></li>
+<li>K. Svanberg, "A class of globally convergent optimization methods based on conservative convex separable approximations," <em>SIAM Journal on Optimization</em>, <strong>12</strong>(2), 555–573 (2002).</li>
+<li><a href="https://rocm.docs.amd.com/projects/HIP/en/latest/">HIP Programming Guide</a></li>
+</ul>
+<blockquote>
+<p>上一章：<a href="../03-mma/">第三章 · MMA 算法与 DCU 并行化</a></p>
+<p>下一章：<a href="../05-praxis/">第五章 · PRAXIS 算法与 DCU 并行化</a></p>
+</blockquote>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../03-mma/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第三章 · MMA 算法优化">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第三章 · MMA 算法优化
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-praxis/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第五章 · PRAXIS 算法优化">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第五章 · PRAXIS 算法优化
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Utlyr
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.select", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/extra.js"></script>
+      
+        <script src="../../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
