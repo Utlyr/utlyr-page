@@ -625,6 +625,60 @@ kbd {
   font-weight: 600;
 }
 
+/* 可折叠的课程分组：课程名用衬线体，章节列表缩进 */
+.md-nav--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item {
+  margin-top: 0.32rem;
+}
+
+.md-nav--primary
+  .md-nav[data-md-level="1"]
+  > .md-nav__list
+  > .md-nav__item
+  > .md-nav__container
+  > a.md-nav__link {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.md-nav--primary
+  .md-nav[data-md-level="1"]
+  > .md-nav__list
+  > .md-nav__item
+  > .md-nav__container
+  > a.md-nav__link:hover,
+.md-nav--primary
+  .md-nav[data-md-level="1"]
+  > .md-nav__list
+  > .md-nav__item
+  > .md-nav__container
+  > a.md-nav__link--active {
+  color: var(--accent);
+}
+
+.md-nav--primary .md-nav__container > label.md-nav__link {
+  color: var(--ink-3);
+}
+
+.md-nav--primary .md-nav__container > label.md-nav__link:hover {
+  color: var(--accent);
+}
+
+.md-nav--primary .md-nav[data-md-level="2"] > .md-nav__list > .md-nav__item > .md-nav__link {
+  padding-left: 0.55rem;
+  font-size: 0.69rem;
+  color: var(--ink-3);
+}
+
+.md-nav--primary
+  .md-nav[data-md-level="2"]
+  > .md-nav__list
+  > .md-nav__item
+  > .md-nav__link--active {
+  color: var(--accent);
+}
+
 .md-nav--secondary {
   border-left: 1px solid var(--rule);
   padding-left: 0.1rem;
