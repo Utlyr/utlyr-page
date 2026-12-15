@@ -1,0 +1,4090 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="我的课程学习笔记与知识整理">
+      
+      
+        <meta name="author" content="Utlyr">
+      
+      
+      
+        <link rel="prev" href="../05-praxis/">
+      
+      
+        <link rel="next" href="../../05-optimize/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第六章 · SLSQP 算法优化 - Utlyr 的学习笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第六章--slsqp-算法与-dcu-并行化" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Utlyr 的学习笔记" class="md-header__button md-logo" aria-label="Utlyr 的学习笔记" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Utlyr 的学习笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第六章 · SLSQP 算法优化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  课程笔记
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  标签
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  使用指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  关于
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Utlyr 的学习笔记" class="md-nav__button md-logo" aria-label="Utlyr 的学习笔记" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Utlyr 的学习笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程笔记
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课程笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-computer-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机体系结构
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机体系结构
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-computer-architecture/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 量化设计与分析基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-tcp-ip/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP/IP 详解
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TCP/IP 详解
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 链路层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三章 · IP：网际协议
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-tcp-ip/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四章 · ARP：地址解析协议
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NLOPT 优化
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NLOPT 优化
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-crs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · CRS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-mma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第三章 · MMA 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ccsaq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第四章 · CCSAQ 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-praxis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五章 · PRAXIS 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六章 · SLSQP 算法优化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六章 · SLSQP 算法优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-算法定位" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 算法定位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-问题形式与-sqp-子问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 问题形式与 SQP 子问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 问题形式与 SQP 子问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#621-化为约束最小二乘" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.1 化为约束最小二乘
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#622-qp-子问题的符号与边界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.2 QP 子问题的符号与边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-约束最小二乘的求解链lsei--lsi--ldp--nnls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 约束最小二乘的求解链：LSEI / LSI / LDP / NNLS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 约束最小二乘的求解链：LSEI / LSI / LDP / NNLS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#631-lsei等式约束的零空间消元" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.1 LSEI：等式约束的零空间消元
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#632-lsiqr-化到-ldp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.2 LSI：QR 化到 LDP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#633-ldp-与-nnls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.3 LDP 与 NNLS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#634-秩亏情形svd-分支" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.4 秩亏情形：SVD 分支
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-主循环sqpl_1-罚函数与-bfgs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 主循环：SQP、\(L_1\) 罚函数与 BFGS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4 主循环：SQP、\(L_1\) 罚函数与 BFGS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#641-乘子罚权重与方向导数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.1 乘子、罚权重与方向导数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#642-非精确线搜索" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.2 非精确线搜索
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#643-修正-bfgs-更新" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.3 修正 BFGS 更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#644-主循环伪代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.4 主循环伪代码
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-串行实现结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 串行实现结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-并行性分析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 并行性分析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-dcu-总体设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 DCU 总体设计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 DCU 总体设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#671-调用链" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.1 调用链
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#672-主机与设备的职责" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.2 主机与设备的职责
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#673-设备缓冲与句柄" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.3 设备缓冲与句柄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-设备线性代数后端hipdensesolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 设备线性代数后端：HipDenseSolver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.8 设备线性代数后端：HipDenseSolver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#681-householder-qr-与隐式-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.1 Householder QR 与隐式 \(Q\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#682-三个-ormqr-包装" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.2 三个 ormqr 包装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#683-cholesky-与岭修正" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.3 Cholesky 与岭修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#684-svd-与秩亏最小二乘" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.4 SVD 与秩亏最小二乘
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#685-hipblascomputegtandht" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.5 hipBLAS：computeGtAndHt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#686-一次-qp-的设备调用时序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.6 一次 QP 的设备调用时序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#69-主机侧的关键细节" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9 主机侧的关键细节
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.9 主机侧的关键细节">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#691-目标函数与约束评估" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9.1 目标函数与约束评估
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#692-nnls-与主机-mgs-qr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9.2 NNLS 与主机 MGS-QR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#693-其余主机侧计算与-openmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9.3 其余主机侧计算与 OpenMP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#694-调试输出" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9.4 调试输出
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#610-混合精度现状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.10 混合精度现状
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#611-正确性失败语义与串行实现的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11 正确性、失败语义与串行实现的差异
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.11 正确性、失败语义与串行实现的差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6111-内部模式到-nlopt-状态的映射" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11.1 内部模式到 NLopt 状态的映射
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6112-没有主机回退路径" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11.2 没有主机回退路径
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6113-与串行-slsqpc-的差异汇总" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11.3 与串行 slsqp.c 的差异汇总
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6114-数值一致性的验收" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11.4 数值一致性的验收
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#612-复杂度与性能分析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.12 复杂度与性能分析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#613-参数调试与实验建议" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.13 参数、调试与实验建议
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.13 参数、调试与实验建议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6131-nlopt-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.13.1 NLopt 参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6132-固定内部常数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.13.2 固定内部常数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6133-实验时应报告的量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.13.3 实验时应报告的量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#614-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.14 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#615-代码位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.15 代码位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-optimize/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最优化计算方法
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    最优化计算方法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-optimize/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-optimize/02-basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-example-course/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    示例课程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    示例课程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-example-course/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一章 · 快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-example-course/02-markdown-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二章 · 常用语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标签
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-算法定位" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 算法定位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-问题形式与-sqp-子问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 问题形式与 SQP 子问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 问题形式与 SQP 子问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#621-化为约束最小二乘" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.1 化为约束最小二乘
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#622-qp-子问题的符号与边界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.2 QP 子问题的符号与边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-约束最小二乘的求解链lsei--lsi--ldp--nnls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 约束最小二乘的求解链：LSEI / LSI / LDP / NNLS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 约束最小二乘的求解链：LSEI / LSI / LDP / NNLS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#631-lsei等式约束的零空间消元" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.1 LSEI：等式约束的零空间消元
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#632-lsiqr-化到-ldp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.2 LSI：QR 化到 LDP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#633-ldp-与-nnls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.3 LDP 与 NNLS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#634-秩亏情形svd-分支" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.4 秩亏情形：SVD 分支
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-主循环sqpl_1-罚函数与-bfgs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 主循环：SQP、\(L_1\) 罚函数与 BFGS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4 主循环：SQP、\(L_1\) 罚函数与 BFGS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#641-乘子罚权重与方向导数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.1 乘子、罚权重与方向导数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#642-非精确线搜索" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.2 非精确线搜索
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#643-修正-bfgs-更新" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.3 修正 BFGS 更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#644-主循环伪代码" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.4 主循环伪代码
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-串行实现结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 串行实现结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-并行性分析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 并行性分析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-dcu-总体设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 DCU 总体设计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 DCU 总体设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#671-调用链" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.1 调用链
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#672-主机与设备的职责" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.2 主机与设备的职责
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#673-设备缓冲与句柄" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.3 设备缓冲与句柄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-设备线性代数后端hipdensesolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 设备线性代数后端：HipDenseSolver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.8 设备线性代数后端：HipDenseSolver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#681-householder-qr-与隐式-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.1 Householder QR 与隐式 \(Q\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#682-三个-ormqr-包装" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.2 三个 ormqr 包装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#683-cholesky-与岭修正" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.3 Cholesky 与岭修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#684-svd-与秩亏最小二乘" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.4 SVD 与秩亏最小二乘
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#685-hipblascomputegtandht" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.5 hipBLAS：computeGtAndHt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#686-一次-qp-的设备调用时序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8.6 一次 QP 的设备调用时序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#69-主机侧的关键细节" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9 主机侧的关键细节
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.9 主机侧的关键细节">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#691-目标函数与约束评估" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9.1 目标函数与约束评估
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#692-nnls-与主机-mgs-qr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9.2 NNLS 与主机 MGS-QR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#693-其余主机侧计算与-openmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9.3 其余主机侧计算与 OpenMP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#694-调试输出" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9.4 调试输出
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#610-混合精度现状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.10 混合精度现状
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#611-正确性失败语义与串行实现的差异" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11 正确性、失败语义与串行实现的差异
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.11 正确性、失败语义与串行实现的差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6111-内部模式到-nlopt-状态的映射" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11.1 内部模式到 NLopt 状态的映射
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6112-没有主机回退路径" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11.2 没有主机回退路径
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6113-与串行-slsqpc-的差异汇总" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11.3 与串行 slsqp.c 的差异汇总
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6114-数值一致性的验收" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11.4 数值一致性的验收
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#612-复杂度与性能分析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.12 复杂度与性能分析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#613-参数调试与实验建议" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.13 参数、调试与实验建议
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.13 参数、调试与实验建议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6131-nlopt-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.13.1 NLopt 参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6132-固定内部常数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.13.2 固定内部常数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6133-实验时应报告的量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.13.3 实验时应报告的量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#614-本章小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.14 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#615-代码位置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.15 代码位置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#延伸阅读" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:dcu" class="md-tag">DCU</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:hip" class="md-tag">HIP</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:nlopt" class="md-tag">NLopt</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:slsqp" class="md-tag">SLSQP</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:sqp" class="md-tag">SQP</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:并行计算" class="md-tag">并行计算</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="第六章--slsqp-算法与-dcu-并行化">第六章 · SLSQP 算法与 DCU 并行化<a class="headerlink" href="#第六章--slsqp-算法与-dcu-并行化" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">本章概览</p>
+<p>SLSQP（Sequential Least Squares Programming）是 Kraft 提出的序列二次规划（SQP）算法：每次迭代在当前点线性化约束，解一个以 BFGS Hessian 近似为二次项的 QP 子问题，再沿 <span class="arithmatex">\(L_1\)</span> 罚函数做非精确线搜索。它和 CRS/MMA/CCSAQ 的并行形态都不同——没有种群可以批量评估，也没有可分离的对偶函数可逐坐标并行。DCU 版本（<code>src/algs/HIPslsqp/</code>）把 QP 子问题里最贵的三个稠密分解——<strong>Cholesky、QR、SVD</strong>——交给 hipSOLVER，把 <span class="arithmatex">\(G R^{-1}\)</span> 与 <span class="arithmatex">\(h-G_t f_t\)</span> 的部分运算交给 hipBLAS，而把线搜索、<span class="arithmatex">\(L_1\)</span> 罚函数、BFGS 更新、NNLS 有效集和所有小规模三角求解留在主机。本章先讲 SLSQP 的数学结构，再对照 <code>slsqp.c</code> 与 <code>HIPslsqp.cpp</code>、<code>HIPslsqp-linalg.cpp</code> 说明这些取舍，最后说明它当前为什么没有混合精度路径。</p>
+</div>
+<h2 id="61-算法定位">6.1 算法定位<a class="headerlink" href="#61-算法定位" title="Permanent link">&para;</a></h2>
+<p>SLSQP 源自 Dieter Kraft 的 Fortran 软件包（DFVLR-FB 88-28、ACM Algorithm 733 / TOMP），NLopt 中的 C 版本由 SciPy 的 f2c 转换代码清理而来，S. G. Johnson 在 2010 年将其改为可重入并接入 NLopt 的停止条件与边界处理。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">串行算法</td>
+<td style="text-align: left;"><code>NLOPT_LD_SLSQP</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">DCU 版本</td>
+<td style="text-align: left;"><code>NLOPT_LD_HIP_SLSQP</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">类型</td>
+<td style="text-align: left;">局部、梯度型、序列二次规划（SQP）</td>
+</tr>
+<tr>
+<td style="text-align: left;">约束能力</td>
+<td style="text-align: left;">边界约束 + 一般非线性<strong>不等式</strong>约束 + 一般非线性<strong>等式</strong>约束</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标函数</td>
+<td style="text-align: left;">需要同时提供 <span class="arithmatex">\(f(x)\)</span> 与 <span class="arithmatex">\(\nabla f(x)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">约束函数</td>
+<td style="text-align: left;">需要同时提供约束值及梯度；不等式约定 <span class="arithmatex">\(g_i(x)\le 0\)</span>，等式约定 <span class="arithmatex">\(h_j(x)=0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">初始参数</td>
+<td style="text-align: left;">无算法专属超参数；内部固定从 <span class="arithmatex">\(H_0=I\)</span>、<span class="arithmatex">\(\mu_0=0\)</span> 开始</td>
+</tr>
+<tr>
+<td style="text-align: left;">理论文献</td>
+<td style="text-align: left;">D. Kraft, <em>A Software Package for Sequential Quadratic Programming</em>, DFVLR-FB 88-28 (1988)；D. Kraft, ACM TOMS <strong>20</strong>(3), 262–281 (1994)</td>
+</tr>
+<tr>
+<td style="text-align: left;">代码位置</td>
+<td style="text-align: left;"><code>src/algs/slsqp/slsqp.c</code>、<code>src/algs/HIPslsqp/HIPslsqp.cpp</code>、<code>src/algs/HIPslsqp/HIPslsqp-linalg.cpp</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">“最小二乘”在这里指什么</p>
+<p>SLSQP 的名字容易让人以为目标函数是平方和。实际上这里的 <strong>Least Squares</strong> 指 QP 子问题的求解方式：对正定 Hessian 近似做 Cholesky 分解 <span class="arithmatex">\(H=R^{\mathsf T}R\)</span> 后，</p>
+<div class="arithmatex">\[
+\frac12\|Rs-F\|^2 = \frac12 s^{\mathsf T}Hs + g^{\mathsf T}s + \text{常数},
+\]</div>
+<p>于是“带线性约束的二次规划”等价于“带线性约束的线性最小二乘问题”，可以直接复用 Lawson–Hanson 的 LSEI/LSI/LDP/NNLS 程序链，而不必实现一个完整的有效集 QP 求解器。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">NLopt 中支持等式约束的局部梯度算法不多</p>
+<p>MMA 与 CCSAQ 只接受非线性不等式约束；SLSQP 通过 <code>nlopt_add_equality_constraint()</code> / <code>nlopt_add_equality_mconstraint()</code> 同时支持等式和不等式约束，<code>options.c</code> 的 <code>equality_ok()</code> 也显式允许 <code>NLOPT_LD_SLSQP</code> 和 <code>NLOPT_LD_HIP_SLSQP</code>。约束线性化后，等式约束被送入 LSEI 的 <span class="arithmatex">\(Cx=d\)</span> 部分，不等式约束和边界一起被展开成 <span class="arithmatex">\(Gy\ge h\)</span> 部分。</p>
+</div>
+<h2 id="62-问题形式与-sqp-子问题">6.2 问题形式与 SQP 子问题<a class="headerlink" href="#62-问题形式与-sqp-子问题" title="Permanent link">&para;</a></h2>
+<p>考虑一般非线性约束优化问题：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\min_{x\in\mathbb R^n}\quad &amp; f(x) \\
+\text{s.t.}\quad &amp; h_j(x)=0, &amp;&amp; j=1,\dots,p,\\
+&amp; g_i(x)\le 0, &amp;&amp; i=1,\dots,m,\\
+&amp; l_k\le x_k\le u_k, &amp;&amp; k=1,\dots,n.
+\end{aligned}
+\]</div>
+<p>在第 <span class="arithmatex">\(k\)</span> 次 SQP 迭代，当前点为 <span class="arithmatex">\(x^k\)</span>，记目标梯度 <span class="arithmatex">\(g_k=\nabla f(x^k)\)</span>，等式约束雅可比 <span class="arithmatex">\(A_{\text{eq}}\)</span> 的第 <span class="arithmatex">\(j\)</span> 行为 <span class="arithmatex">\(\nabla h_j(x^k)^{\mathsf T}\)</span>，不等式约束雅可比 <span class="arithmatex">\(A_{\text{in}}\)</span> 的第 <span class="arithmatex">\(i\)</span> 行为 <span class="arithmatex">\(\nabla g_i(x^k)^{\mathsf T}\)</span>，约束值分别记为 <span class="arithmatex">\(c_{\text{eq}}=h(x^k)\)</span>、<span class="arithmatex">\(c_{\text{in}}=g(x^k)\)</span>。SLSQP 求解如下 QP 子问题得到搜索方向 <span class="arithmatex">\(s\)</span>：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\min_{s\in\mathbb R^n}\quad &amp; \frac12 s^{\mathsf T}H_k s + g_k^{\mathsf T}s \\
+\text{s.t.}\quad &amp; A_{\text{eq}}s=-c_{\text{eq}}, \\
+&amp; A_{\text{in}}s\le -c_{\text{in}}, \\
+&amp; l-x^k\le s\le u-x^k.
+\end{aligned}
+\]</div>
+<p>这里 <span class="arithmatex">\(H_k\approx\nabla_{xx}^2\mathcal L(x^k,\lambda^k)\)</span> 是拉格朗日函数 Hessian 的正定 BFGS 近似，初值为单位阵。注意方向 <span class="arithmatex">\(s\)</span> 本身是<strong>完整步</strong>；线搜索之后再以步长 <span class="arithmatex">\(\alpha\)</span> 得到实际位移 <span class="arithmatex">\(\alpha s\)</span>，BFGS 更新也使用缩放后的 <span class="arithmatex">\(\alpha s\)</span>。</p>
+<h3 id="621-化为约束最小二乘">6.2.1 化为约束最小二乘<a class="headerlink" href="#621-化为约束最小二乘" title="Permanent link">&para;</a></h3>
+<p>由于 <span class="arithmatex">\(H_k\)</span> 正定，存在上三角 Cholesky 因子 <span class="arithmatex">\(R\)</span> 使 <span class="arithmatex">\(H_k=R^{\mathsf T}R\)</span>。取</p>
+<div class="arithmatex">\[
+E=R,\qquad F=-R^{-\mathsf T}g_k,
+\]</div>
+<p>则</p>
+<div class="arithmatex">\[
+\frac12\|Es-F\|^2
+=\frac12 s^{\mathsf T}H_k s + g_k^{\mathsf T}s + \frac12\|F\|^2,
+\]</div>
+<p>所以 QP 子问题等价于</p>
+<div class="arithmatex">\[
+\min_s\ \|Es-F\|_2
+\quad\text{s.t.}\quad
+C s=d,\quad G s\ge h,
+\]</div>
+<p>其中合并等式、不等式与边界后：</p>
+<ul>
+<li><span class="arithmatex">\(C=A_{\text{eq}}\)</span>，<span class="arithmatex">\(d=-c_{\text{eq}}\)</span>；</li>
+<li><span class="arithmatex">\(G\)</span> 的前 <span class="arithmatex">\(m\)</span> 行是 <span class="arithmatex">\(-A_{\text{in}}\)</span>，对应 <span class="arithmatex">\(h\)</span> 的前 <span class="arithmatex">\(m\)</span> 项是 <span class="arithmatex">\(c_{\text{in}}\)</span>，因为
+  $$
+  A_{\text{in}}s\le -c_{\text{in}}
+  \iff
+  (-A_{\text{in}})s\ge c_{\text{in}};
+  $$</li>
+<li>对每个有限下界 <span class="arithmatex">\(l_k\)</span> 加一行 <span class="arithmatex">\(e_k^{\mathsf T}\)</span>、右端 <span class="arithmatex">\(l_k-x_k^k\)</span>；对每个有限上界 <span class="arithmatex">\(u_k\)</span> 加一行 <span class="arithmatex">\(-e_k^{\mathsf T}\)</span>、右端 <span class="arithmatex">\(-(u_k-x_k^k)\)</span>；无穷边界不生成行。</li>
+</ul>
+<p>在 HIP 实现里，若第一次 Cholesky 失败，会对 <span class="arithmatex">\(H\)</span> 的对角线加一个小的岭项后重试一次：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ridge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mf">1e-12</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tr</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">));</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">Hr</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ridge</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">la</span><span class="p">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">Hr</span><span class="p">,</span><span class="w"> </span><span class="n">R</span><span class="p">))</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span></code></pre></div>
+<p>如果加岭后仍失败，QP 以内部模式 <code>5</code> 失败；注意岭项只加在局部副本 <code>Hr</code> 上，不修改主循环中的 <span class="arithmatex">\(H\)</span>。</p>
+<h3 id="622-qp-子问题的符号与边界">6.2.2 QP 子问题的符号与边界<a class="headerlink" href="#622-qp-子问题的符号与边界" title="Permanent link">&para;</a></h3>
+<p>HIP 版 <code>solve_qp()</code> 接收的输入直接是：</p>
+<div class="arithmatex">\[
+\min_s\ \tfrac12 s^{\mathsf T}Hs + g^{\mathsf T}s
+\quad\text{s.t.}\quad
+A_{\text{eq}}s=-c_{\text{eq}},\quad
+A_{\text{in}}s\ge-c_{\text{in}},\quad
+lb_x\le s\le ub_x,
+\]</div>
+<p>其中 <code>lbx[j] = lb[j] - xcur[j]</code>、<code>ubx[j] = ub[j] - xcur[j]</code> 只在原始边界有限时填写。构造函数内部再把 <span class="arithmatex">\(A_{\text{in}}\)</span> 取负、把边界拆成正负两行，拼成标准 LSEI 形式：</p>
+<div class="arithmatex">\[
+G=\begin{bmatrix}
+-A_{\text{in}}\\
++I_{\text{lower}}\\
+-I_{\text{upper}}
+\end{bmatrix},
+\qquad
+h=\begin{bmatrix}
+c_{\text{in}}\\
+lb_x\\
+-ub_x
+\end{bmatrix}.
+\]</div>
+<p>QP 解出来后，HIP 代码只保留前 <span class="arithmatex">\(m\)</span> 个一般不等式约束的乘子作为 <code>lam_ineq</code>；边界行的乘子不参与后续 BFGS 与收敛量计算。等式乘子 <code>lam_eq</code> 在 LSEI 返回之后，再利用平稳条件通过主机侧 QR 最小二乘恢复：</p>
+<div class="arithmatex">\[
+A_{\text{eq}}^{\mathsf T}\lambda_{\text{eq}}
+=-(g+Hs)-\sum_{i=1}^{m}\lambda_{\text{in},i}\,A_{\text{in},i}^{\mathsf T}.
+\]</div>
+<p>这一步不形成正规方程，而是把 <span class="arithmatex">\(A_{\text{eq}}^{\mathsf T}\)</span> 交给主机 <code>solve_ls_qr()</code> 做带重正交化的修正 Gram–Schmidt 最小二乘。</p>
+<h2 id="63-约束最小二乘的求解链lsei--lsi--ldp--nnls">6.3 约束最小二乘的求解链：LSEI / LSI / LDP / NNLS<a class="headerlink" href="#63-约束最小二乘的求解链lsei--lsi--ldp--nnls" title="Permanent link">&para;</a></h2>
+<p>SLSQP 的核心数值引擎是 Lawson–Hanson 的约束最小二乘程序族。它们层层归约，每一层只解决一个更小、更标准的问题：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">子程序</th>
+<th style="text-align: left;">解决的问题</th>
+<th style="text-align: left;">在 SLSQP 中的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>lsei</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(\min\|Ex-f\|\)</span> s.t. <span class="arithmatex">\(Cx=d,\ Gx\ge h\)</span></td>
+<td style="text-align: left;">QP 子问题（含等式约束）的顶层入口</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lsi</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(\min\|Ex-f\|\)</span> s.t. <span class="arithmatex">\(Gx\ge h\)</span></td>
+<td style="text-align: left;">无等式约束，或消元后的约化问题</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldp</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(\min\|z\|\)</span> s.t. <span class="arithmatex">\(Gz\ge h\)</span></td>
+<td style="text-align: left;">LSI 做 QR 后的最小距离问题</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nnls</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(\min\|Au-b\|\)</span> s.t. <span class="arithmatex">\(u\ge0\)</span></td>
+<td style="text-align: left;">LDP 的对偶归约</td>
+</tr>
+<tr>
+<td style="text-align: left;">QR / SVD</td>
+<td style="text-align: left;">正交三角化 / 秩亏处理</td>
+<td style="text-align: left;">消元与求伪逆；HIP 版在设备上做</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cholesky</td>
+<td style="text-align: left;"><span class="arithmatex">\(H=R^{\mathsf T}R\)</span></td>
+<td style="text-align: left;">把 QP 目标化为最小二乘残差；HIP 版在设备上做</td>
+</tr>
+</tbody>
+</table>
+<h3 id="631-lsei等式约束的零空间消元">6.3.1 LSEI：等式约束的零空间消元<a class="headerlink" href="#631-lsei等式约束的零空间消元" title="Permanent link">&para;</a></h3>
+<p>设等式约束个数为 <span class="arithmatex">\(m_{\text{eq}}\le n\)</span>。HIP 版 <code>lsei()</code> 先对 <span class="arithmatex">\(C^{\mathsf T}\)</span>（<span class="arithmatex">\(n\times m_{\text{eq}}\)</span>）做 QR：</p>
+<div class="arithmatex">\[
+C^{\mathsf T}=Q\begin{bmatrix}R_C\\0\end{bmatrix},
+\qquad
+C=\begin{bmatrix}R_C^{\mathsf T}&amp;0\end{bmatrix}Q^{\mathsf T},
+\]</div>
+<p>其中 <span class="arithmatex">\(Q\)</span> 是 <span class="arithmatex">\(n\times n\)</span> 正交矩阵，<span class="arithmatex">\(R_C\)</span> 是 <span class="arithmatex">\(m_{\text{eq}}\times m_{\text{eq}}\)</span> 上三角矩阵。令</p>
+<div class="arithmatex">\[
+y=Q^{\mathsf T}x=\begin{bmatrix}y_1\\y_2\end{bmatrix},
+\qquad y_1\in\mathbb R^{m_{\text{eq}}},\ y_2\in\mathbb R^{n-m_{\text{eq}}}.
+\]</div>
+<p>等式约束 <span class="arithmatex">\(Cx=d\)</span> 变为 <span class="arithmatex">\(R_C^{\mathsf T}y_1=d\)</span>，可直接前代求出 <span class="arithmatex">\(y_1\)</span>。再把 <span class="arithmatex">\(EQ=[E_1,E_2]\)</span>、<span class="arithmatex">\(GQ=[G_1,G_2]\)</span> 分块，原问题化为只关于 <span class="arithmatex">\(y_2\)</span> 的 LSI：</p>
+<div class="arithmatex">\[
+\min_{y_2}\ \|E_2y_2-(f-E_1y_1)\|
+\quad\text{s.t.}\quad
+G_2y_2\ge h-G_1y_1,
+\]</div>
+<p>求得 <span class="arithmatex">\(y_2\)</span> 后还原 <span class="arithmatex">\(x=Q\,[y_1;y_2]^{\mathsf T}\)</span>。在 HIP 代码中，<span class="arithmatex">\(Q\)</span> 从不显式形成：QR 的 Householder 因子与 <span class="arithmatex">\(\tau\)</span> 留在设备上，<span class="arithmatex">\(EQ\)</span>、<span class="arithmatex">\(GQ\)</span> 通过 <code>hipsolverDormqr</code>（<code>apply_q_right</code>）直接作用到 <span class="arithmatex">\(E\)</span>、<span class="arithmatex">\(G\)</span> 上；由于后面调用 <code>lsi()</code> 时还会再做一次 QR 并覆盖同一组设备因子，代码用 <code>save_q()</code> 先把当前因子备份回主机、结束 <code>lsi()</code> 后再 <code>restore_q()</code>，最后用 <code>apply_q_left()</code> 还原 <span class="arithmatex">\(x\)</span>。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>算法 1  LSEI_HIP（等式 + 不等式约束最小二乘）
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>输入: E(n×n 上三角)、f(n)、C(mc×n)、d(mc)、G(mg×n)、h(mg)
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>输出: x(n)、不等式乘子 mult(mg)、内部模式 mode
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a> 1  if mc = 0 then
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a> 2      return LSI(E, f, G, h)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a> 3  end if
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a> 4  R ← QR(Cᵀ)                      // n×mc，Householder 因子留在设备
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a> 5  save_q()                        // 备份因子，防止后续 QR 覆盖
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a> 6  for i ← 1 to mc do              // 前代 Rᵀ y1 = d
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a> 7      y1[i] ← (d[i] − Σ_{j&lt;i} R[j,i]·y1[j]) / R[i,i]
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a> 8      if |R[i,i]| ≤ 1e-14 then return 6  // C 奇异
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a> 9  end for
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>10  EQ ← E·Q;  GQ ← G·Q             // 设备侧 ormqr(SIDE_RIGHT, OP_N)
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>11  f2 ← f − E1·y1;  h2 ← h − G1·y1
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>12  y2 ← LSI(E2, f2, G2, h2)        // 列数为 l = n − mc
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>13  y  ← [y1; y2]
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>14  restore_q()                     // 恢复 QR(Cᵀ) 的因子
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>15  x  ← Q·y                        // 设备侧 ormqr(SIDE_LEFT, OP_N)
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>16  return x, mult
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>────────────────────────────────────────────────────────────
+</span></code></pre></div>
+<h3 id="632-lsiqr-化到-ldp">6.3.2 LSI：QR 化到 LDP<a class="headerlink" href="#632-lsiqr-化到-ldp" title="Permanent link">&para;</a></h3>
+<p>无等式约束时，HIP 版 <code>lsi()</code> 对 <span class="arithmatex">\(E\)</span>（<span class="arithmatex">\(m_E\times n\)</span>，通常 <span class="arithmatex">\(m_E\ge n\)</span>）做 Householder QR，只取上三角 <span class="arithmatex">\(R\)</span>，不显式形成 <span class="arithmatex">\(Q\)</span>。检查 <span class="arithmatex">\(R\)</span> 的对角元判断是否满列秩：</p>
+<div class="arithmatex">\[
+\text{tol}=10^{-12}\max(1,m_E,n)\cdot \max_i |R_{ii}|.
+\]</div>
+<p>若满秩，令 <span class="arithmatex">\(f_t=Q^{\mathsf T}f\)</span>。因为</p>
+<div class="arithmatex">\[
+\|Ex-f\|_2=\|Q(Rx-f_t)\|_2=\|Rx-f_t\|_2,
+\]</div>
+<p>记 <span class="arithmatex">\(z=Rx-f_t\)</span>，即 <span class="arithmatex">\(x=R^{-1}(z+f_t)\)</span>，目标函数就是 <span class="arithmatex">\(\|z\|_2\)</span>，而约束变为</p>
+<div class="arithmatex">\[
+Gx\ge h
+\iff
+G R^{-1}z\ge h-G R^{-1}f_t.
+\]</div>
+<p>记 <span class="arithmatex">\(G_t=G R^{-1}\)</span>、<span class="arithmatex">\(h_t=h-G_t f_t\)</span>，问题化为标准 LDP：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>算法 2  LSI_HIP（满秩分支）
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>输入: E(m×n)、f(m)、G(mg×n)、h(mg)
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>输出: x(n)、不等式乘子 mult(mg)、mod
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a> 1  R ← QR(E)                      // 设备 geqrf，只回传 R
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a> 2  if R 存在对角元 ≤ 1e-12·max(m,n)·max_i|R_ii| then
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a> 3      return 秩亏分支（SVD）
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a> 4  end if
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a> 5  ft ← Qᵀf                         // 设备 ormqr(SIDE_LEFT, OP_T)
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a> 6  if mg·n² ≥ 1024·1024 then
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a> 7      // 主机 OpenMP 路径：逐行前代求 Gt = G·R⁻¹，再算 ht
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a> 8      Gt ← G·R⁻¹;  ht ← h − Gt·ft
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a> 9  else
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>10      // 设备 hipBLAS 路径：trsm + gemv
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>11      Gt ← G·R⁻¹;  ht ← h − Gt·ft
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>12  end if
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>13  (z, mult, mode) ← LDP(Gt, mg, n, ht)
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>14  if mode ≠ 0 then return mode end if
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>15  对 i = n..1 回代解 R·x = z + ft
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>16  return x, mult
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>────────────────────────────────────────────────────────────
+</span></code></pre></div>
+<p>第 6–12 行的分支是 HIP 版一个很实际的工程细节：<code>HIPslsqp.cpp</code> 用 <code>mg*n*n &gt;= 1024*1024</code> 作为阈值——<strong>达到阈值走主机 OpenMP，低于阈值走设备 hipBLAS</strong>（<code>trsm</code> 做 <span class="arithmatex">\(G R^{-1}\)</span>，<code>gemv</code> 做 <span class="arithmatex">\(h-G_tf_t\)</span>）。代码注释分别标了 <code>// openmp</code> 与 <code>// dcu</code>。这个分界方向看起来与直觉相反，但它是当前版本的实测取舍；若换平台或换规模，应重新标定这两个阈值。</p>
+<p>若 <span class="arithmatex">\(E\)</span> 秩亏，HIP 版转入 SVD 分支（见 6.3.4）。</p>
+<h3 id="633-ldp-与-nnls">6.3.3 LDP 与 NNLS<a class="headerlink" href="#633-ldp-与-nnls" title="Permanent link">&para;</a></h3>
+<p>LDP 的标准问题是</p>
+<div class="arithmatex">\[
+\min_{z\in\mathbb R^n}\ \|z\|_2^2
+\quad\text{s.t.}\quad
+Gz\ge h,\qquad G\in\mathbb R^{m_g\times n}.
+\]</div>
+<p>Lawson–Hanson 的解法是构造 <span class="arithmatex">\((n+1)\times m_g\)</span> 矩阵</p>
+<div class="arithmatex">\[
+A=\begin{bmatrix}G^{\mathsf T}\\h^{\mathsf T}\end{bmatrix},
+\qquad b=e_{n+1}\in\mathbb R^{n+1},
+\]</div>
+<p>然后解一个非负最小二乘（NNLS）问题</p>
+<div class="arithmatex">\[
+\min_{u\ge0}\ \|Au-b\|_2.
+\]</div>
+<p>设 NNLS 输出 <span class="arithmatex">\(u\ge0\)</span>、残差范数 <code>rnorm</code>，令</p>
+<div class="arithmatex">\[
+\text{fac}=1-h^{\mathsf T}u.
+\]</div>
+<p>HIP 代码判定：若 <code>rnorm &lt;= 1e-13</code> 或 <code>fac &lt;= 1e-13</code>，返回内部模式 <code>4</code>（不等式约束不相容）；否则</p>
+<div class="arithmatex">\[
+z=\frac{G^{\mathsf T}u}{\text{fac}},\qquad
+\text{mult}_i=\frac{u_i}{\text{fac}}.
+\]</div>
+<p>其中 <code>mult</code> 就是原 LDP 中对应 <span class="arithmatex">\(Gz\ge h\)</span> 各行的乘子；在 LSI 里再作为原约束的乘子返回，最终进入 <code>solve_qp()</code> 的 <code>lam_ineq</code>。</p>
+<div class="admonition note">
+<p class="admonition-title">HIP 版的 NNLS 是主机端重写的</p>
+<p>串行 <code>slsqp.c</code> 的 <code>nnls_()</code> 是 f2c 转换的 Lawson–Hanson 代码，使用 <code>h12_</code> Householder 反射和固定列顺序。HIP 版没有把 NNLS 搬上设备，而是在 <code>HIPslsqp.cpp</code> 中重写了主机版 <code>nnls()</code>：</p>
+<ul>
+<li>用被动集/主动集（passive/active set）的 Lawson–Hanson 迭代，外层最多 <code>max(3*n, 30)</code> 步，内层最多 <code>3*n+10</code> 步；</li>
+<li>被动集上的最小二乘由主机 <code>solve_ls_qr()</code> 完成：修正 Gram–Schmidt（MGS）加一次按 Daniel 准则决定的重正交化（当正交化后范数低于初始范数的 <span class="arithmatex">\(0.707\)</span> 时做第二遍）；</li>
+<li>停止与舍入阈值 <code>eps = 1e-13</code>；</li>
+<li>对残差与梯度 <span class="arithmatex">\(w=A^{\mathsf T}r\)</span> 的循环加了 OpenMP 条件并行（工作量或维数达到阈值时开启）；</li>
+<li>列主序存储 <code>A[i + j*m]</code>，与 LAPACK/hipSOLVER 约定一致。</li>
+</ul>
+<p>这种做法让 NNLS 与串行版在数值细节上不完全逐位一致，但数学上是同一个算法；也意味着当 <span class="arithmatex">\(m_g\)</span> 很大时，NNLS 有效集迭代仍是主机侧瓶颈之一。</p>
+</div>
+<h3 id="634-秩亏情形svd-分支">6.3.4 秩亏情形：SVD 分支<a class="headerlink" href="#634-秩亏情形svd-分支" title="Permanent link">&para;</a></h3>
+<p>若 LSI 中 <span class="arithmatex">\(R\)</span> 的某个对角元不超过 <span class="arithmatex">\(\text{tol}\)</span>，HIP 版认为 <span class="arithmatex">\(E\)</span> 秩亏，转入设备 SVD（薄 SVD）：</p>
+<div class="arithmatex">\[
+E=U\Sigma V^{\mathsf T},\qquad
+U\in\mathbb R^{m_E\times n},\quad
+V\in\mathbb R^{n\times n},
+\]</div>
+<p>其中 <code>la.svd()</code> 返回的 <code>V</code> 以<strong>行</strong>存放右奇异向量（即 <span class="arithmatex">\(V(i,j)=V^{\mathsf T}(i,j)\)</span>），奇异值按降序排列。秩的判定阈值为</p>
+<div class="arithmatex">\[
+\text{stol}=10^{-12}\max(m_E,n)\cdot S_0,
+\qquad
+r=\#\{k:S_k&gt;\text{stol}\}.
+\]</div>
+<p>先取最小范数最小二乘解</p>
+<div class="arithmatex">\[
+y_p=\sum_{k=1}^{r}\frac{u_k^{\mathsf T}f}{S_k}v_k
+=U_{1:r}\Sigma_{1:r}^{-1}U_{1:r}^{\mathsf T}f,
+\]</div>
+<p>再把解写成 <span class="arithmatex">\(y=y_p+V_{\text{null}}w\)</span>，其中 <span class="arithmatex">\(V_{\text{null}}\)</span> 由第 <span class="arithmatex">\(r+1,\dots,n\)</span> 个右奇异向量组成（零空间基）。原不等式约束变为</p>
+<div class="arithmatex">\[
+G y\ge h
+\iff
+(GV_{\text{null}})w\ge h-Gy_p.
+\]</div>
+<p>HIP 代码令 <span class="arithmatex">\(G_v=GV_{\text{null}}\)</span>、<span class="arithmatex">\(h_v=h-Gy_p\)</span>：</p>
+<ul>
+<li>若零空间为空（<span class="arithmatex">\(r=n\)</span>），检查 <span class="arithmatex">\(h_v\)</span> 是否有分量大于 <span class="arithmatex">\(10^{-10}\)</span>；有则返回模式 <code>4</code>，否则取 <span class="arithmatex">\(y=y_p\)</span>；</li>
+<li>否则对 <span class="arithmatex">\(G_v w\ge h_v\)</span> 调用 LDP，得到 <span class="arithmatex">\(w\)</span> 及乘子 <code>mult</code>，再令 <span class="arithmatex">\(y=y_p+V_{\text{null}}w\)</span>。</li>
+</ul>
+<p>串行 <code>lsi_()</code> 在 QR 后直接检查 <span class="arithmatex">\(|R_{jj}|&lt;\text{epmach}\)</span>（<span class="arithmatex">\(2.22\times10^{-16}\)</span>），失败即返回模式 <code>5</code>；串行 <code>lsei_()</code> 在无不等式约束（<code>mg==0</code>）时则调用列主元 Householder 秩亏最小二乘 <code>hfti_()</code>。HIP 版把“秩亏”从错误路径改成 SVD 重建路径：好处是数值上更稳健、面对冗余约束不会立刻失败；代价是这条路径要做两次 <span class="arithmatex">\(O(mn^2)\)</span> 的 SVD（设备 <code>gesvd</code>），且伴随多次设备到主机的矩阵拷贝。</p>
+<h2 id="64-主循环sqpl_1-罚函数与-bfgs">6.4 主循环：SQP、<span class="arithmatex">\(L_1\)</span> 罚函数与 BFGS<a class="headerlink" href="#64-主循环sqpl_1-罚函数与-bfgs" title="Permanent link">&para;</a></h2>
+<h3 id="641-乘子罚权重与方向导数">6.4.1 乘子、罚权重与方向导数<a class="headerlink" href="#641-乘子罚权重与方向导数" title="Permanent link">&para;</a></h3>
+<p>QP 子问题解出后，HIP 版先构造当前点的拉格朗日梯度</p>
+<div class="arithmatex">\[
+v=g+A_{\text{eq}}^{\mathsf T}\lambda_{\text{eq}}
++A_{\text{in}}^{\mathsf T}\lambda_{\text{in}},
+\]</div>
+<p>然后计算 KKT 残差类的两个量</p>
+<div class="arithmatex">\[
+h_1=|g^{\mathsf T}s|
++\sum_j|\lambda_{\text{eq},j}|\,|c_{\text{eq},j}|
++\sum_i|\lambda_{\text{in},i}|\,|c_{\text{in},i}|,
+\]</div>
+<div class="arithmatex">\[
+h_2=\sum_j|c_{\text{eq},j}|
++\sum_i\max(c_{\text{in},i},0).
+\]</div>
+<p>若 <span class="arithmatex">\(h_1\le0\)</span> 且 <span class="arithmatex">\(h_2\le0\)</span>（方向导数项、乘子与约束残差项都已消失）就直接返回 <code>NLOPT_SUCCESS</code>。随后更新 <span class="arithmatex">\(L_1\)</span> 精确罚权重：</p>
+<div class="arithmatex">\[
+\mu_k\leftarrow
+\max\left(
+|\lambda_k|,\ \frac{\mu_k+|\lambda_k|}{2}
+\right),
+\]</div>
+<p>其中 <span class="arithmatex">\(\mu_k\)</span> 与 <span class="arithmatex">\(\lambda_k\)</span> 对一般等式、不等式约束分别维护；边界约束不进入罚函数（线搜索时直接投影回箱约束）。<span class="arithmatex">\(L_1\)</span> 罚函数定义为</p>
+<div class="arithmatex">\[
+\phi_\mu(x)=f(x)
++\sum_{j=1}^{p}\mu^{\text{eq}}_j|h_j(x)|
++\sum_{i=1}^{m}\mu^{\text{in}}_i\max(g_i(x),0).
+\]</div>
+<p>记当前点的违反量部分为 <span class="arithmatex">\(\phi_\mu(x)-f(x)\)</span>。因为 QP 方向 <span class="arithmatex">\(s\)</span> 满足线性化约束，罚函数沿 <span class="arithmatex">\(s\)</span> 的预测下降方向导数为</p>
+<div class="arithmatex">\[
+\text{dirder}
+=g^{\mathsf T}s-\bigl(\phi_\mu(x)-f(x)\bigr).
+\]</div>
+<p>若 <code>dirder &gt;= 0</code>，说明 <span class="arithmatex">\(s\)</span> 不是 <span class="arithmatex">\(L_1\)</span> 罚函数的下降方向：HIP 代码执行与串行 SLSQP 相同的策略——把 <span class="arithmatex">\(H\)</span> 重置为单位阵并重试，最多 5 次（<code>ireset</code> 计数）；超过 5 次后返回 <code>NLOPT_ROUNDOFF_LIMITED</code>，若当前点可行则把 <code>ftol_rel/ftol_abs/xtol_rel</code> 临时放大 10 倍，检查是否达到放宽后的 <code>FTOL_REACHED</code> 或 <code>XTOL_REACHED</code>，恢复参数后返回。</p>
+<h3 id="642-非精确线搜索">6.4.2 非精确线搜索<a class="headerlink" href="#642-非精确线搜索" title="Permanent link">&para;</a></h3>
+<p>线搜索是 Armijo 型非精确搜索，步长从 <span class="arithmatex">\(\alpha=1\)</span> 开始，最多尝试 20 次（<code>line &lt; 20</code>）：</p>
+<ol>
+<li>计算试探点
+   $$
+   x_t=\operatorname{clamp}\bigl(x_{\text{old}}+\alpha s, lb, ub\bigr);
+   $$</li>
+<li>评估 <span class="arithmatex">\(f(x_t)\)</span> 与约束值，计算罚函数 <span class="arithmatex">\(\phi_\mu(x_t)\)</span> 和实际下降量
+   $$
+   \text{dec}=\phi_\mu(x_t)-\phi_\mu(x_{\text{old}});
+   $$</li>
+<li>令 <span class="arithmatex">\(h_3=\alpha\cdot\text{dirder}\)</span>。若 <code>dec</code> 有限且满足
+   $$
+   \text{dec}\le \frac{h_3}{10}\quad\text{或尝试次数}&gt;10,
+   $$
+   则接受；否则按二次插值更新步长：
+   $$
+   \alpha\leftarrow\max\left(\frac{h_3}{2(h_3-\text{dec})},\,0.1\right)
+   $$
+   （当 <code>dec</code> 有限且 <span class="arithmatex">\(h_3-\text{dec}&gt;10^{-16}\)</span>），否则 <span class="arithmatex">\(\alpha\leftarrow\max(\alpha/2,0.1)\)</span>；</li>
+<li><strong>第一次线搜索步同时请求梯度</strong>（<code>want_grad = (line == 1)</code>）。如果第一步就被接受，接受点的梯度已经在试探评估中算好，直接复用，避免像串行版早期实现那样对同一个点做第二次“函数 + 梯度”评估（这就是 NLopt 2010 年给串行 SLSQP 加入的 <code>mode = -2</code> 优化在 HIP 版中的等价物）。</li>
+</ol>
+<p>若 20 次尝试后仍未接受，返回 <code>NLOPT_ROUNDOFF_LIMITED</code>。</p>
+<h3 id="643-修正-bfgs-更新">6.4.3 修正 BFGS 更新<a class="headerlink" href="#643-修正-bfgs-更新" title="Permanent link">&para;</a></h3>
+<p>设实际位移 <span class="arithmatex">\(s_{\text{act}}=\alpha s\)</span>（注意若线搜索中 <span class="arithmatex">\(x_t\)</span> 被投影到边界，<code>s_act</code> 仍用缩放后的 QP 方向，不重新计算为 <span class="arithmatex">\(x_{\text{new}}-x_{\text{old}}\)</span>——这与串行 SLSQP 在行搜索里直接 <code>dscal</code> 缩放 <code>s</code> 的行为一致）。记 <span class="arithmatex">\(H=H_k\)</span>、<span class="arithmatex">\(H_s=Hs_{\text{act}}\)</span>，曲率</p>
+<div class="arithmatex">\[
+y=\nabla_x\mathcal L(x_{\text{new}},\lambda_{\text{new}})
+-\nabla_x\mathcal L(x_{\text{old}},\lambda_{\text{old}}),
+\]</div>
+<p>其中 <span class="arithmatex">\(\nabla_x\mathcal L\)</span> 按“目标梯度 + 约束梯度乘子”构造，且当前点和接受点都使用<strong>本次 QP 子问题解出的同一组乘子</strong> <span class="arithmatex">\(\lambda_{\text{eq}},\lambda_{\text{in}}\)</span>：当前点的拉格朗日梯度就是上面的 <span class="arithmatex">\(v\)</span>，接受点则用新点的梯度 <code>next.g</code> 与新点的约束雅可比 <code>next.A</code> 乘上同一组乘子。若 <span class="arithmatex">\(s_{\text{act}}^{\mathsf T}H s_{\text{act}}\le10^{-14}\)</span> 则跳过更新。为保证 <span class="arithmatex">\(H\)</span> 正定，采用 Powell 阻尼：当</p>
+<div class="arithmatex">\[
+s_{\text{act}}^{\mathsf T}y &lt; 0.2\,s_{\text{act}}^{\mathsf T}Hs_{\text{act}}
+\]</div>
+<p>时，令 <span class="arithmatex">\(\theta=\dfrac{0.8\,s_{\text{act}}^{\mathsf T}Hs_{\text{act}}}
+{s_{\text{act}}^{\mathsf T}Hs_{\text{act}}-s_{\text{act}}^{\mathsf T}y}\)</span>，并替换</p>
+<div class="arithmatex">\[
+y\leftarrow\theta y+(1-\theta)Hs_{\text{act}}.
+\]</div>
+<p>若阻尼后 <span class="arithmatex">\(s_{\text{act}}^{\mathsf T}y&gt;10^{-14}\)</span>，执行秩二 BFGS 更新：</p>
+<div class="arithmatex">\[
+H\leftarrow
+H+\frac{yy^{\mathsf T}}{s_{\text{act}}^{\mathsf T}y}
+-\frac{Hs_{\text{act}}(Hs_{\text{act}})^{\mathsf T}}
+{s_{\text{act}}^{\mathsf T}Hs_{\text{act}}}.
+\]</div>
+<p>这是 HIP 版与串行版最明显的实现差异之一：串行 <code>slsqpb_</code> 不显式存 <span class="arithmatex">\(H\)</span>，而是以列主序的下三角数组 <code>l</code> 保存 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 分解，用两次 <code>ldl_()</code>（Fletcher–Powell 秩一修正）完成同一个 BFGS 更新；HIP 版为了方便在设备上做 Cholesky，直接存稠密 <span class="arithmatex">\(H\)</span>，每轮做 <span class="arithmatex">\(O(n^2)\)</span> 的显式秩二更新，再在下一轮 QP 中做设备 Cholesky。</p>
+<h3 id="644-主循环伪代码">6.4.4 主循环伪代码<a class="headerlink" href="#644-主循环伪代码" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>算法 3  SLSQP_MainLoop（HIPslsqp.cpp 控制流）
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>────────────────────────────────────────────────────────────
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>输入: 目标 f/∇f、等式约束 h/∇h、不等式约束 g/∇g、边界 [lb, ub]、x0
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>输出: 最优点 x、最优值 *minf、NLopt 状态 ret
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a> 1  (fcur, g, c, A) ← evaluate(x)               // 初始评估
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a> 2  H ← I_n;  μ ← 0;  xprev ← x;  fprev ← +∞
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a> 3  feasible ← false;  infeasibility ← +∞;  ireset ← 1;  qp_failures ← 0
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a> 4  while ret = NLOPT_SUCCESS do
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a> 5      // 拆分等式/不等式线性化矩阵
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a> 6      Aeq ← A[0:p];  ceq ← c[0:p]
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a> 7      Aineq ← A[p:p+m];  cineq ← c[p:p+m]
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a> 8      lbx ← lb − x;  ubx ← ub − x
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a> 9      (s, λeq, λin, qmode) ← SolveQP(H, g, ...)
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>10      if qmode ≠ 0 then
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>11          if qmode = 4 且 qp_failures &lt; 5 then
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>12              qp_failures ← qp_failures + 1;  H ← I_n;  continue
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>13          end if
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>14          ret ← map_mode(qmode);  break
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>15      end if
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>16      qp_failures ← 0
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>17      v ← g + Aeqᵀλeq + Aineqᵀλin
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>18      gs ← gᵀs;  h1/h2 ← ...                  // 见 6.4.1
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>19      if h1 ≤ 0 且 h2 ≤ 0 then ret ← SUCCESS; break end if
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>20      μ ← max(|λ|, (μ + |λ|)/2)
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>21      φ ← fcur + Σ μ |c|（等式） + Σ μ max(c,0)（不等式）
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>22      dirder ← gs − (φ − fcur)
+</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>23      if dirder ≥ 0 then
+</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>24          if ireset &lt; 5 then ireset++; H ← I_n; continue
+</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>25          else ret ← ROUNDOFF_LIMITED（可放宽 10× ftol/xtol）; break
+</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>26      end if
+</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>27      α ← 1;  line ← 0;  accepted ← false
+</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>28      while line &lt; 20 do
+</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>29          line ← line + 1;  h3 ← α·dirder
+</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>30          xt ← clamp(x + α·s, lb, ub)
+</span><span id="__span-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>31          evaluate(xt) → (ft, gt, ct, At)，第 1 步同时取梯度
+</span><span id="__span-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>32          dec ← φ(xt) − φ;  更新 α（二次插值 / 减半，下限 0.1）
+</span><span id="__span-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>33          if dec 有限 且 (dec ≤ h3/10 或 line &gt; 10) then
+</span><span id="__span-3-39"><a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>34              accepted ← true;  break
+</span><span id="__span-3-40"><a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>35          end if
+</span><span id="__span-3-41"><a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a>36      end while
+</span><span id="__span-3-42"><a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a>37      if not accepted then ret ← ROUNDOFF_LIMITED; break end if
+</span><span id="__span-3-43"><a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a>38      x ← xt;  (f,g,c,A) ← (ft,gt,ct,At)
+</span><span id="__span-3-44"><a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a>39      更新历史最优点（可行优先；都不可行时比较违反量）
+</span><span id="__span-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a>40      if fprev 有限 且 新点可行 then
+</span><span id="__span-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a>41          检查 ftol_rel/abs → FTOL_REACHED；检查 xtol_rel/abs → XTOL_REACHED
+</span><span id="__span-3-47"><a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a>42      end if
+</span><span id="__span-3-48"><a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a>43      fprev ← f;  xprev ← x
+</span><span id="__span-3-49"><a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a>44      BFGS 修正（Powell 阻尼 + 秩二更新，见 6.4.3）
+</span><span id="__span-3-50"><a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a>45      检查 maxeval / maxtime / stopval → 对应停止状态
+</span><span id="__span-3-51"><a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a>46  end while
+</span><span id="__span-3-52"><a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a>47  if *minf 仍是 +∞ then 用最后一个点 (fcur, x) 兜底
+</span><span id="__span-3-53"><a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a>48  return ret
+</span><span id="__span-3-54"><a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a>────────────────────────────────────────────────────────────
+</span></code></pre></div>
+<h2 id="65-串行实现结构">6.5 串行实现结构<a class="headerlink" href="#65-串行实现结构" title="Permanent link">&para;</a></h2>
+<p>串行算法在 <code>src/algs/slsqp/slsqp.c</code>，是 f2c 转换后的 Fortran 77 风格代码：数组从 1 开始、用 <code>goto L100/L130/...</code> 组织流程、workspace 用一维数组手工切分、大量 <code>MAXX/MAX2</code> 宏和 BLAS-1 风格小函数（<code>dcopy___</code>、<code>daxpy_sl__</code>、<code>ddot_sl__</code>、<code>dnrm2___</code> 等）。主要函数如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">文件 / 函数</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>nlopt_slsqp()</code></td>
+<td style="text-align: left;">NLopt 接口：约束计数、workspace 分配、反向通信状态机、停止条件与最优点维护</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>slsqp()</code> / <code>slsqpb_()</code></td>
+<td style="text-align: left;">SQP 主体；<code>slsqpb_</code> 用 <code>mode</code> 在“求 QP 方向 / 线搜索评估 / BFGS 更新 / 收敛检查”之间切换</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lsq_()</code></td>
+<td style="text-align: left;">从 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子恢复 <span class="arithmatex">\(E\)</span>、<span class="arithmatex">\(F\)</span>，把上下界展开成不等式行，调用 <code>lsei_()</code>，还原乘子</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lsei_()</code></td>
+<td style="text-align: left;">等式 + 不等式约束最小二乘：Householder <code>h12_</code> 消元 + <code>hfti_</code> / <code>lsi_</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lsi_()</code></td>
+<td style="text-align: left;">不等式约束最小二乘：Householder QR + <code>ldp_()</code>；秩亏报模式 <code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldp_()</code></td>
+<td style="text-align: left;">最小距离规划：构造 <span class="arithmatex">\([G^{\mathsf T};h^{\mathsf T}]\)</span>，调 <code>nnls_()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nnls_()</code></td>
+<td style="text-align: left;">Lawson–Hanson 非负最小二乘（f2c 版，H12 变换）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hfti_()</code></td>
+<td style="text-align: left;">列主元 Householder 秩亏最小二乘（LSEI 无不等式分支使用）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldl_()</code></td>
+<td style="text-align: left;">对 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子的秩一更新（Fletcher–Powell），供 BFGS 更新调用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>h12_()</code></td>
+<td style="text-align: left;">Householder 反射的生成与应用（QR 的基本积木）</td>
+</tr>
+</tbody>
+</table>
+<p>阅读串行代码时容易困惑的几个点：</p>
+<ul>
+<li><strong>反向通信（reverse communication）</strong>：<code>nlopt_slsqp()</code> 在循环里反复调用 <code>slsqp()</code>，<code>slsqp()</code> 通过 <code>mode</code> 返回“需要评估什么”。<code>mode = -2/-1</code> 表示需要目标与梯度，<code>mode = 1</code> 表示只需要函数值，<code>mode = 0</code> 表示完成；<code>slsqp.c</code> 顶部对每个返回码都有注释。</li>
+<li><strong>一维 workspace</strong>：<code>nlopt_slsqp()</code> 用 <code>length_work()</code> 一次算出 <code>len_w</code> 和 <code>len_jw</code>，把 <code>c</code>、<code>grad</code>、<code>xcur</code>、<code>xprev</code>、<code>cgradtmp</code>、<code>w</code>、<code>jw</code> 从一块 <code>malloc</code> 内存中切出来，和 Fortran 版本的 <code>W/L_W</code> 约定对应。</li>
+<li><strong><code>l</code> 数组存的是 Hessian 的 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子</strong>，不是 Hessian 本身：<code>lsq_()</code> 顶部从 <code>l</code> 和 <code>g</code> 恢复上三角 <span class="arithmatex">\(E\)</span> 与向量 <span class="arithmatex">\(F\)</span>，这正是 6.2.1 的 <span class="arithmatex">\(H=R^{\mathsf T}R\)</span> 与 <span class="arithmatex">\(F=-R^{-\mathsf T}g\)</span> 在串行版里的形式。</li>
+<li><strong>SGJ 2010 的改动</strong>：把原本依赖静态保存变量（<code>SAVE</code>）的状态放进 <code>slsqpb_state</code> 结构体以支持可重入；在第一次线搜索步用 <code>mode = -2</code> 复用梯度；把超出边界的舍入误差夹回 <code>[xl, xu]</code>；忽略无穷边界（不再生成无效行）；修正 <code>lsei_()</code> 在 <span class="arithmatex">\(m_{\text{eq}}=n\)</span> 时未初始化变量的问题；修改 <code>lsq_()</code> 以正确处理无穷上下界。</li>
+<li><strong>精确线搜索被禁用</strong>：<code>slsqpb_</code> 中 <code>iexact</code> 分支的 <code>linmin_()</code> 调用被 <code>#if 0</code> 关掉，返回 <code>mode = 9</code>；NLopt 版使用非精确线搜索（<code>acc &gt;= 0</code>），README 说明若需要精确线搜索应递归调用 NLopt 的局部优化器而不是使用旧的 <code>linmin_</code>。</li>
+</ul>
+<h2 id="66-并行性分析">6.6 并行性分析<a class="headerlink" href="#66-并行性分析" title="Permanent link">&para;</a></h2>
+<p>SLSQP 是<strong>强串行</strong>算法：第 <span class="arithmatex">\(k\)</span> 次迭代只有一个 QP 子问题，其方向 <span class="arithmatex">\(s\)</span> 又完全依赖当前点的 <span class="arithmatex">\(f\)</span>、<span class="arithmatex">\(\nabla f\)</span>、约束值和约束梯度；线搜索的每个试探点依赖前一个试探点的罚函数值；BFGS 更新依赖相邻两步的梯度差。因此不存在 CRS 那样“同时评估多个独立试验点”的批量并行性，也不存在 MMA/CCSAQ 那样“在每次对偶评估里并行 <span class="arithmatex">\(O(mn)\)</span> 归约”的形态。</p>
+<p>每次外层迭代的主要计算量可以拆成：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">复杂度</th>
+<th style="text-align: left;">当前位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">目标 + 约束评估（含梯度）</td>
+<td style="text-align: left;">取决于用户函数</td>
+<td style="text-align: left;">主机串行；若只有设备目标则单线程 kernel</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cholesky <span class="arithmatex">\(H=R^{\mathsf T}R\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(O(n^3)\)</span></td>
+<td style="text-align: left;">DCU hipSOLVER <code>potrf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">QR of <span class="arithmatex">\(C^{\mathsf T}\)</span>（有等式时）</td>
+<td style="text-align: left;"><span class="arithmatex">\(O(n\,m_{\text{eq}}^2)\)</span></td>
+<td style="text-align: left;">DCU hipSOLVER <code>geqrf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">应用 <span class="arithmatex">\(Q\)</span> / <span class="arithmatex">\(Q^{\mathsf T}\)</span> 到 <span class="arithmatex">\(E\)</span>、<span class="arithmatex">\(G\)</span>、<span class="arithmatex">\(y\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(O((n^2+m_g n)\,m_{\text{eq}})\)</span></td>
+<td style="text-align: left;">DCU hipSOLVER <code>ormqr</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">LSI 中 QR of <span class="arithmatex">\(E\)</span> 或 <span class="arithmatex">\(E_2\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(O(m_E n^2)\)</span> 或 <span class="arithmatex">\(O(n(n-m_{\text{eq}})^2)\)</span></td>
+<td style="text-align: left;">DCU hipSOLVER <code>geqrf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(G_t=GR^{-1}\)</span>、<span class="arithmatex">\(h_t=h-G_tf_t\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(O(m_g n^2)\)</span></td>
+<td style="text-align: left;">小于阈值走 DCU hipBLAS；达到阈值走主机 OpenMP</td>
+</tr>
+<tr>
+<td style="text-align: left;">秩亏 SVD</td>
+<td style="text-align: left;"><span class="arithmatex">\(O(m_E n^2)\)</span></td>
+<td style="text-align: left;">DCU hipSOLVER <code>gesvd</code>（仅秩亏时）</td>
+</tr>
+<tr>
+<td style="text-align: left;">LDP/NNLS 有效集</td>
+<td style="text-align: left;">外层 <span class="arithmatex">\(O(\max(3m_g,30))\)</span> 次，内层 MGS-QR <span class="arithmatex">\(O(m k^2)\)</span></td>
+<td style="text-align: left;">主机串行 + 条件 OpenMP</td>
+</tr>
+<tr>
+<td style="text-align: left;">三角回代、矩阵乘、乘子恢复</td>
+<td style="text-align: left;"><span class="arithmatex">\(O(n^2+m_g n)\)</span></td>
+<td style="text-align: left;">主机</td>
+</tr>
+<tr>
+<td style="text-align: left;">BFGS 秩二更新</td>
+<td style="text-align: left;"><span class="arithmatex">\(O(n^2)\)</span></td>
+<td style="text-align: left;">主机（<span class="arithmatex">\(n\ge64\)</span> 时 OpenMP）</td>
+</tr>
+<tr>
+<td style="text-align: left;">线搜索试探评估</td>
+<td style="text-align: left;">每次一次 <span class="arithmatex">\(f\)</span> + 约束评估（通常 1–3 次）</td>
+<td style="text-align: left;">主机串行</td>
+</tr>
+</tbody>
+</table>
+<p>可以看到，DCU 能接手的只有<strong>稠密分解</strong>这一层：矩阵越大、约束/变量越多，Cholesky/QR/SVD 的 <span class="arithmatex">\(O(n^3)\)</span> 或 <span class="arithmatex">\(O(m n^2)\)</span> 占比越高，设备化收益越明显。反过来，若问题规模很小（工程中 SLSQP 常用于 <span class="arithmatex">\(n\)</span> 从几到几百的 MPC/结构优化问题），每次 QP 要付 Cholesky/QR 的 Host→Device 拷贝、库调用与 Device→Host 拷贝，固定开销可能超过计算本身；<code>HIPslsqp</code> 当前没有像 PRAXIS 的 <code>NLOPT_HIPPRAXIS_SVD_MIN_N</code> 那样的“小规模回退主机”阈值，所有 QP 都会调用设备分解。</p>
+<p>另一个关键点是<strong>设备目标函数不构成并行</strong>：<code>HIPslsqp.cpp</code> 中的 <code>eval_objective_kernel</code> 使用 <code>dim3(1), dim3(1)</code>，只有一个 block 的一个线程调用目标函数。它解决的是“目标函数只能在设备上执行/依赖设备端数据”的可用性问题，而不是为了加速；如果用户同时提供了主机目标函数，<code>evaluate()</code> 会优先使用主机版本。每次设备评估还要分配/释放 <code>dx</code>、<code>dgrad</code>、<code>dval</code> 三块设备内存并做 H2D/D2H 拷贝，代价相当高。</p>
+<h2 id="67-dcu-总体设计">6.7 DCU 总体设计<a class="headerlink" href="#67-dcu-总体设计" title="Permanent link">&para;</a></h2>
+<h3 id="671-调用链">6.7.1 调用链<a class="headerlink" href="#671-调用链" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>nlopt_optimize()
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  └─ nlopt_optimize_()
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>       └─ case NLOPT_LD_HIP_SLSQP:
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>            HIPslsqp_minimize(n, &amp;obj, m, fc, p, h, lb, ub, x, minf, stop)
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>              ├─ collect_constraints()             // 合并等式/不等式约束维度
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>              ├─ HipDenseSolver la                 // 创建 hipsolver + hipblas handle
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>              ├─ evaluate(x)                       // 初始评估
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>              └─ while (ret == NLOPT_SUCCESS):
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>                   ├─ solve_qp()                   // Cholesky + LSEI
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>                   │    └─ lsei() → lsi() → ldp() → nnls()
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>                   ├─ 更新 μ、罚函数、dirder
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>                   ├─ 线搜索循环: evaluate(xt)
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>                   ├─ BFGS 更新 H
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>                   └─ 停止条件检查
+</span></code></pre></div>
+<h3 id="672-主机与设备的职责">6.7.2 主机与设备的职责<a class="headerlink" href="#672-主机与设备的职责" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层级</th>
+<th style="text-align: left;">主机（<code>HIPslsqp.cpp</code>）</th>
+<th style="text-align: left;">设备（<code>HIPslsqp-linalg.cpp</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">控制流</td>
+<td style="text-align: left;">SQP 外层循环、QP 失败重试、惩罚权重、线搜索、停止条件</td>
+<td style="text-align: left;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;">函数评估</td>
+<td style="text-align: left;">约束评估（<code>nlopt_eval_constraint</code>）、主机目标函数；设备目标经 kernel</td>
+<td style="text-align: left;">单线程 <code>eval_objective_kernel</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">矩阵存储</td>
+<td style="text-align: left;">所有向量和矩阵用 <code>std::vector&lt;double&gt;</code>，列主序</td>
+<td style="text-align: left;"><code>DevBuf&lt;double&gt;</code> 设备缓冲，按需增长并复用</td>
+</tr>
+<tr>
+<td style="text-align: left;">QP 目标化</td>
+<td style="text-align: left;">构造 <span class="arithmatex">\(G\)</span>、<span class="arithmatex">\(h\)</span>，调用 Cholesky；失败加岭重试</td>
+<td style="text-align: left;"><code>hipsolverDpotrf</code> 上三角 Cholesky，回传 <span class="arithmatex">\(R\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">等式消元</td>
+<td style="text-align: left;">回代 <span class="arithmatex">\(R_C^{\mathsf T}y_1=d\)</span>，拆分 <span class="arithmatex">\(EQ/GQ\)</span> 分块</td>
+<td style="text-align: left;"><code>hipsolverDgeqrf</code> / <code>hipsolverDormqr</code> 做隐式 <span class="arithmatex">\(Q\)</span> 左乘右乘</td>
+</tr>
+<tr>
+<td style="text-align: left;">LSI</td>
+<td style="text-align: left;">秩判定、调用 LDP/NNLS、三角回代</td>
+<td style="text-align: left;"><code>hipsolverDgeqrf</code>、秩亏时 <code>hipsolverDgesvd</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">小型代数</td>
+<td style="text-align: left;">乘子恢复、NNLS 有效集、MGS-QR、回代、BFGS</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">大矩阵 <span class="arithmatex">\(G_t/h_t\)</span></td>
+<td style="text-align: left;">达阈值时 OpenMP 逐行计算</td>
+<td style="text-align: left;">低阈值时 <code>hipblasDtrsm</code> + <code>hipblasDgemv</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="673-设备缓冲与句柄">6.7.3 设备缓冲与句柄<a class="headerlink" href="#673-设备缓冲与句柄" title="Permanent link">&para;</a></h3>
+<p><code>HipDenseSolver</code> 把 hipSOLVER 与 hipBLAS 句柄封装在一个类里：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">HipDenseSolver</span><span class="o">::</span><span class="n">HipDenseSolver</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">impl_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Impl</span><span class="p">())</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="p">{</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">hipsolverHandle_t</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hipsolverCreate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HIPSOLVER_STATUS_SUCCESS</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">        </span><span class="n">handle_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="n">handle_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hipblasCreate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">impl_</span><span class="o">-&gt;</span><span class="n">blas</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HIPBLAS_STATUS_SUCCESS</span><span class="p">)</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="n">impl_</span><span class="o">-&gt;</span><span class="n">blas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li><code>available()</code> 只检查 <code>handle_</code>（hipSOLVER）是否为空；若 hipBLAS 句柄创建失败，Cholesky/QR/SVD 仍可能工作，但走 hipBLAS 的 <code>computeGtAndHt()</code> 会失败（返回 <code>false</code>，在 LSI 中传播为模式 <code>5</code>）。</li>
+<li><code>Impl</code> 中的设备缓冲都是 <code>DevBuf&lt;T&gt;</code>：<code>ensure(n)</code> 只在容量不足时 <code>hipFree</code> 旧缓冲并重新 <code>hipMalloc</code>，之后跨迭代复用；这避免了每次迭代反复分配。</li>
+<li><code>get_info()</code> 统一做 <code>hipDeviceSynchronize()</code> + 把设备端 <code>info</code> 拷回主机；所有 hipSOLVER 调用都检查 <code>info == 0</code>，非零则 <code>std::fprintf(stderr, ...)</code> 报错并返回 <code>false</code>。</li>
+<li>矩阵统一按<strong>列主序</strong>存储，与 LAPACK/hipSOLVER 的 Fortran 布局一致；<code>U</code>、<code>S</code>、<code>V</code> 的返回约定在各方法注释中有明确说明。</li>
+<li>设备内存类别为普通 <code>hipMalloc</code>，没有使用钉住主机内存，也没有使用异步流；每次库调用都是同步拷贝/同步等待。</li>
+</ul>
+<h2 id="68-设备线性代数后端hipdensesolver">6.8 设备线性代数后端：<code>HipDenseSolver</code><a class="headerlink" href="#68-设备线性代数后端hipdensesolver" title="Permanent link">&para;</a></h2>
+<p><code>HipDenseSolver</code> 的公开接口（<code>HIPslsqp-linalg.h</code>）如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">语义</th>
+<th style="text-align: left;">底层调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>qr(m,n,A,R)</code></td>
+<td style="text-align: left;">对 <span class="arithmatex">\(m\times n\)</span> 列主序 <span class="arithmatex">\(A\)</span> 做 Householder QR，只返回 <span class="arithmatex">\(n\times n\)</span> 上三角 <span class="arithmatex">\(R\)</span>；Householder 因子留在设备</td>
+<td style="text-align: left;"><code>hipsolverDgeqrf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>save_q()</code> / <code>restore_q()</code></td>
+<td style="text-align: left;">备份/恢复最近一次 QR 的 Householder 因子与 <span class="arithmatex">\(\tau\)</span></td>
+<td style="text-align: left;">主机↔设备拷贝</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>apply_q_right(rows,qdim,B,C)</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(C=BQ\)</span></td>
+<td style="text-align: left;"><code>hipsolverDormqr(SIDE_RIGHT, OP_N)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>apply_qt_left(qdim,ncols,B,C)</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(C=Q^{\mathsf T}B\)</span></td>
+<td style="text-align: left;"><code>hipsolverDormqr(SIDE_LEFT, OP_T)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>apply_q_left(qdim,ncols,B,C)</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(C=QB\)</span></td>
+<td style="text-align: left;"><code>hipsolverDormqr(SIDE_LEFT, OP_N)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>svd(m,n,A,U,S,V)</code></td>
+<td style="text-align: left;">薄 SVD <span class="arithmatex">\(A=U\Sigma V^{\mathsf T}\)</span>；<span class="arithmatex">\(U\)</span> 为 <span class="arithmatex">\(m\times n\)</span>，<span class="arithmatex">\(S\)</span> 长度 <span class="arithmatex">\(n\)</span> 降序，<span class="arithmatex">\(V\)</span> 以行存 <span class="arithmatex">\(V^{\mathsf T}\)</span></td>
+<td style="text-align: left;"><code>hipsolverDgesvd('S','S')</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cholesky(n,A,R)</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(A=R^{\mathsf T}R\)</span>，返回上三角 <span class="arithmatex">\(R\)</span></td>
+<td style="text-align: left;"><code>hipsolverDpotrf(UPPER)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gemm(m,n,k,A,B,C)</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(C=AB\)</span> 列主序</td>
+<td style="text-align: left;"><code>hipblasDgemm</code>（当前路径未调用）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>computeGtAndHt(...)</code></td>
+<td style="text-align: left;"><span class="arithmatex">\(G_t=GR^{-1}\)</span>，<span class="arithmatex">\(h_t=h-G_tf_t\)</span></td>
+<td style="text-align: left;"><code>hipblasDtrsm</code> + <code>hipblasDgemv</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="681-householder-qr-与隐式-q">6.8.1 Householder QR 与隐式 <span class="arithmatex">\(Q\)</span><a class="headerlink" href="#681-householder-qr-与隐式-q" title="Permanent link">&para;</a></h3>
+<p><code>qr()</code> 的核心是：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">hipsolverDgeqrf_bufferSize</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">impl_</span><span class="o">-&gt;</span><span class="n">a</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">lwork</span><span class="p">);</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">impl_</span><span class="o">-&gt;</span><span class="n">work</span><span class="p">.</span><span class="n">ensure</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">));</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">hipsolverDgeqrf</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">impl_</span><span class="o">-&gt;</span><span class="n">a</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">impl_</span><span class="o">-&gt;</span><span class="n">tau</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">                </span><span class="n">impl_</span><span class="o">-&gt;</span><span class="n">work</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">impl_</span><span class="o">-&gt;</span><span class="n">info</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+</span></code></pre></div>
+<p>三个实现细节：</p>
+<ol>
+<li><strong>不显式形成 <span class="arithmatex">\(Q\)</span>，也不调用 <code>orgqr</code></strong>。<code>hipsolverDgeqrf</code> 返回后，设备缓冲 <code>a</code> 的前 <span class="arithmatex">\(n\)</span> 列存放 Householder 向量与上三角 <span class="arithmatex">\(R\)</span>，<code>tau</code> 存放反射系数。后续所有 <span class="arithmatex">\(Q\)</span> 的乘积都通过 <code>ormqr</code> 以包装形式作用于其他矩阵，节省了 <span class="arithmatex">\(O(m^2)\)</span> 的 <span class="arithmatex">\(Q\)</span> 存储和生成。</li>
+<li><strong><span class="arithmatex">\(R\)</span> 的回传方式</strong>：<code>qr()</code> 目前把整个 <span class="arithmatex">\(m\times n\)</span> 的因子矩阵 <code>a</code> 拷回主机（<code>std::vector&lt;double&gt; factor(m*n)</code>），再只提取上三角 <span class="arithmatex">\(n(n+1)/2\)</span> 个元素填入 <code>R</code>。这比只拷上三角多传了约一半数据，是一个明确的拷贝优化点。</li>
+<li><strong><code>save_q</code> / <code>restore_q</code></strong>：因为 <code>Impl</code> 只有一套 <code>a</code>、<code>tau</code> 缓冲，<code>lsei()</code> 在做完 <code>QR(Cᵀ)</code> 后调用 <code>lsi()</code> 会再次调用 <code>qr(E2)</code> 覆盖它。<code>save_q()</code> 在主机保存 <code>saved_a</code>、<code>saved_tau</code>、<code>saved_m/n/k</code>，<code>restore_q()</code> 再拷回设备并恢复 <code>last_q_*</code> 元数据；随后 <code>apply_q_left()</code> 才能用旧因子还原 <span class="arithmatex">\(x=Qy\)</span>。备份/恢复本身是 <span class="arithmatex">\(O(n\,m_{\text{eq}})\)</span> 的主机-设备拷贝，在等式约束较多时不可忽略。</li>
+</ol>
+<h3 id="682-三个-ormqr-包装">6.8.2 三个 <code>ormqr</code> 包装<a class="headerlink" href="#682-三个-ormqr-包装" title="Permanent link">&para;</a></h3>
+<p>三个 <code>apply_*</code> 方法都先检查 <code>last_q_dim</code> 是否匹配 <code>qdim</code>，再调用 <code>hipsolverDormqr_bufferSize</code> / <code>hipsolverDormqr</code>：</p>
+<ul>
+<li><code>apply_q_right(rows, qdim, B, C)</code>：<code>SIDE_RIGHT, OP_N</code>，计算 <span class="arithmatex">\(BQ\)</span>；<code>rows</code> 是 <span class="arithmatex">\(B\)</span> 的行数，<code>qdim</code> 必须等于最近一次 QR 的 <span class="arithmatex">\(m\)</span>（这里是 <span class="arithmatex">\(C^{\mathsf T}\)</span> 的 <span class="arithmatex">\(n\)</span>）。</li>
+<li><code>apply_qt_left(qdim, ncols, B, C)</code>：<code>SIDE_LEFT, OP_T</code>，计算 <span class="arithmatex">\(Q^{\mathsf T}B\)</span>；用于 LSI 中 <span class="arithmatex">\(f_t=Q^{\mathsf T}f\)</span>。</li>
+<li><code>apply_q_left(qdim, ncols, B, C)</code>：<code>SIDE_LEFT, OP_N</code>，计算 <span class="arithmatex">\(QB\)</span>；用于 LSEI 最后还原 <span class="arithmatex">\(x=Qy\)</span>。</li>
+</ul>
+<p>当 <code>last_q_k == 0</code>（例如 <span class="arithmatex">\(n=0\)</span> 的空分解）时直接返回输入副本；不匹配 <code>qdim</code> 或分配失败返回 <code>false</code>，调用方转换为内部错误码 <code>5</code> 或 <code>6</code>。</p>
+<h3 id="683-cholesky-与岭修正">6.8.3 Cholesky 与岭修正<a class="headerlink" href="#683-cholesky-与岭修正" title="Permanent link">&para;</a></h3>
+<p><code>cholesky(n,A,R)</code> 调用 <code>hipsolverDpotrf(..., HIPSOLVER_FILL_MODE_UPPER, n, ...)</code>，把结果拷回主机后只保留上三角。在 <code>solve_qp()</code> 中：</p>
+<ol>
+<li>先直接对 <span class="arithmatex">\(H\)</span> 做 Cholesky；成功则 <span class="arithmatex">\(H=R^{\mathsf T}R\)</span>。</li>
+<li>失败时，计算迹 <span class="arithmatex">\(\operatorname{tr}(H)\)</span>，取岭参数
+   $$
+   \text{ridge}=\max\left(10^{-12}, 10^{-10}\frac{\operatorname{tr}(H)}{n}\right),
+   $$
+   构造 <span class="arithmatex">\(H_r=H+\text{ridge}\cdot I\)</span> 再试一次；仍失败则 QP 返回内部模式 <code>5</code>。</li>
+<li>即使加了岭，也只影响本次求解的副本 <code>Hr</code>，主循环的 <span class="arithmatex">\(H\)</span> 不变；若这次 QP 失败且主循环允许重试，会继续用原 <span class="arithmatex">\(H\)</span> 或按策略重置为单位阵。</li>
+</ol>
+<h3 id="684-svd-与秩亏最小二乘">6.8.4 SVD 与秩亏最小二乘<a class="headerlink" href="#684-svd-与秩亏最小二乘" title="Permanent link">&para;</a></h3>
+<p><code>svd(m,n,A,U,S,V)</code> 调用 <code>hipsolverDgesvd(h, 'S', 'S', m, n, ...)</code> 做薄 SVD。接口约定需要特别注意：</p>
+<ul>
+<li><span class="arithmatex">\(U\)</span> 是 <span class="arithmatex">\(m\times n\)</span>（列主序，前 <span class="arithmatex">\(n\)</span> 列）；</li>
+<li><span class="arithmatex">\(S\)</span> 长度 <span class="arithmatex">\(n\)</span>，按降序排列；</li>
+<li><span class="arithmatex">\(V\)</span> 是 <span class="arithmatex">\(n\times n\)</span>，但注释明确规定 <code>V(i,j) = V^T(i,j)</code>，即右奇异向量按<strong>行</strong>存放；这就是为什么 <code>lsi()</code> 在秩亏分支里计算 <span class="arithmatex">\(V_{\text{null}}\)</span> 时用 <code>V[k + j*n]</code> 取第 <span class="arithmatex">\(k\)</span> 个右奇异向量的第 <span class="arithmatex">\(j\)</span> 个分量。</li>
+<li>工作空间：<code>rwork</code> 分配 <code>5*n</code>，<code>work</code> 按 <code>hipsolverDgesvd_bufferSize</code> 查询分配，<code>U</code>、<code>S</code>、<code>V</code> 一次性从设备拷回主机。</li>
+</ul>
+<p>HIP 版只有在 LSI 秩判定失败时才进入 SVD 分支；这通常发生在有冗余/线性相关约束或 Hessian 极端病态的问题上，因此它不是一个“每次迭代都会走”的热路径。但只要触发，<code>gesvd</code> 及其多次同步拷回会在单次迭代中占据相当可观的时间。</p>
+<h3 id="685-hipblascomputegtandht">6.8.5 hipBLAS：<code>computeGtAndHt</code><a class="headerlink" href="#685-hipblascomputegtandht" title="Permanent link">&para;</a></h3>
+<p>在 LSI 满秩分支中，<span class="arithmatex">\(G_t=GR^{-1}\)</span> 与 <span class="arithmatex">\(h_t=h-G_tf_t\)</span> 有两种实现：</p>
+<ul>
+<li>主机 OpenMP 分支（默认用于 <span class="arithmatex">\(m_g n^2\ge 1024^2\)</span>）：逐行做前代求解 <span class="arithmatex">\(g_i R^{-1}\)</span>，再点乘 <span class="arithmatex">\(f_t\)</span> 得到 <span class="arithmatex">\(h_{t,i}\)</span>，外层的 <code>for (i = 0; i &lt; mg; ++i)</code> 用 <code>#pragma omp parallel for if (mg &gt;= 2)</code> 并行；每行内部是 <span class="arithmatex">\(O(n^2)\)</span> 的前代。</li>
+<li>设备 hipBLAS 分支（用于 <span class="arithmatex">\(m_g n^2&lt;1024^2\)</span>）：<code>computeGtAndHt()</code> 内部把 <span class="arithmatex">\(G\)</span>、<span class="arithmatex">\(R\)</span>、<span class="arithmatex">\(f_t\)</span>、<span class="arithmatex">\(h\)</span> 上传到设备，用 <code>hipblasDtrsm(SIDE_RIGHT, UPPER, OP_N, DIAG_NON_UNIT, mg, n, ...)</code> 原地把暂存的 <span class="arithmatex">\(G\)</span> 变成 <span class="arithmatex">\(G_t=GR^{-1}\)</span>，再用 <code>hipblasDgemv(OP_N, mg, n, alpha=-1, beta=1, ...)</code> 计算 <span class="arithmatex">\(h_t=h-G_tf_t\)</span>，同步后拷回主机。</li>
+</ul>
+<p><code>gemm()</code> 方法虽然已经实现（<code>hipblasDgemm</code> 计算 <span class="arithmatex">\(C=AB\)</span>），但在 <code>HIPslsqp.cpp</code> 当前路径中没有调用者；它更像是为后续把主机矩阵乘法迁移到设备预留的接口。</p>
+<h3 id="686-一次-qp-的设备调用时序">6.8.6 一次 QP 的设备调用时序<a class="headerlink" href="#686-一次-qp-的设备调用时序" title="Permanent link">&para;</a></h3>
+<p>以带等式约束的一次 QP 为例，主机与设备的同步交互大致如下：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>solve_qp:
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  cholesky(n, H)                 H2D H (n²) → potrf → D2H R (n²)
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  lsei:
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    qr(n, mc, Cᵀ)                H2D Cᵀ (n·mc) → geqrf → D2H 因子 (n·mc) → 取 R
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    save_q()                     D2H a,tau → 主机备份
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    apply_q_right(E)             H2D E (n²) → ormqr → D2H EQ (n²)
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    apply_q_right(G)             H2D G (mg·n) → ormqr → D2H GQ (mg·n)
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    lsi:
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>      qr(n, l, E2)               H2D E2 → geqrf → D2H 因子 → 取 R2
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>      apply_qt_left(f2)          H2D f2 → ormqr → D2H ft
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>      computeGtAndHt(...)        H2D G2,R2,h2,ft → trsm+gemv → D2H Gt,ht
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>      ldp(...)                   主机 NNLS（无设备交互）
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>      回代 R2 x = z + ft         主机
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>    restore_q()                  H2D saved a,tau
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>    apply_q_left(y)              H2D y → ormqr → D2H x
+</span></code></pre></div>
+<p>每一步都是同步的：<code>get_info()</code> 里的 <code>hipDeviceSynchronize()</code> 与阻塞式 <code>hipMemcpy</code> 保证了主机拿到结果后才继续。控制流简单、正确性好验证，但迭代数多、矩阵小时固定延迟占比会很高。</p>
+<h2 id="69-主机侧的关键细节">6.9 主机侧的关键细节<a class="headerlink" href="#69-主机侧的关键细节" title="Permanent link">&para;</a></h2>
+<h3 id="691-目标函数与约束评估">6.9.1 目标函数与约束评估<a class="headerlink" href="#691-目标函数与约束评估" title="Permanent link">&para;</a></h3>
+<p><code>evaluate()</code> 是 HIP 版每次迭代和线搜索都会调用的统一入口：</p>
+<ul>
+<li><strong>目标函数</strong>：优先调用主机指针 <code>obj-&gt;f</code>；只有 <code>obj-&gt;f == nullptr</code> 且 <code>obj-&gt;f_device != nullptr</code> 时才走设备路径 <code>eval_objective_device()</code>。</li>
+<li><strong>设备目标 kernel</strong>：单线程 kernel：</li>
+</ul>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">eval_objective_kernel</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nlopt_func</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f_data</span><span class="p">,</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">                                      </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grad</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">                                      </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">{</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">        </span><span class="o">*</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">grad</span><span class="p">,</span><span class="w"> </span><span class="n">f_data</span><span class="p">);</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><code>eval_objective_device()</code> 每次调用都 <code>hipMalloc</code> 三块缓冲（<code>dx</code>、<code>dgrad</code>、<code>dval</code>），把 <code>x</code> 拷到设备，以 <code>dim3(1), dim3(1)</code> 启动 kernel，<code>hipDeviceSynchronize()</code> 后把函数值（以及需要的梯度）拷回主机，再 <code>hipFree</code> 三块缓冲。这是“功能可用”而非“性能优化”的实现：每次评估都有一次完整分配/释放与多次同步拷贝。若用户的主机上同时有目标函数，主机版本会被优先使用。
+- <strong>约束函数</strong>：无论目标是主机还是设备，约束都通过 <code>nlopt_eval_constraint()</code> 在主机上评估；<code>HIPslsqp</code> 没有为约束提供设备 kernel 或设备端约束评估路径。等式约束值和梯度先写入连续行，不等式再写入后续行；梯度按列主序存入 <code>A</code> 的 <code>mtotal×n</code> 缓冲。
+- <strong>评估计数与停止</strong>：每调用一次 <code>evaluate()</code>，无论目标是主机还是设备，都执行 <code>++*(stop-&gt;nevals_p)</code>；随后检查 <code>nlopt_stop_forced(stop)</code>。约束评估后也会检查 forced stop 并立即返回 <code>NLOPT_FORCED_STOP</code>。
+- <strong>可行性判定</strong>：对等式检查 <span class="arithmatex">\(|c_j|\le\text{tol}[row]\)</span>，对不等式检查 <span class="arithmatex">\(c_i\le\text{tol}[row]\)</span>；<code>infeasibility</code> 对等式取 <span class="arithmatex">\(|c_j|\)</span> 最大值，对不等式取 <span class="arithmatex">\(\max(c_i,0)\)</span> 的最大值。约束容差 <code>tol</code> 来自 NLopt 每个约束注册时的 <code>tol</code> 数组。</p>
+<h3 id="692-nnls-与主机-mgs-qr">6.9.2 NNLS 与主机 MGS-QR<a class="headerlink" href="#692-nnls-与主机-mgs-qr" title="Permanent link">&para;</a></h3>
+<p><code>lsi()</code> 满秩分支的最后一步调用 <code>ldp()</code>，而 <code>ldp()</code> 构造 <span class="arithmatex">\((n+1)\times m_g\)</span> 的 <span class="arithmatex">\(A\)</span> 列主序矩阵并调用主机 <code>nnls()</code>。<code>nnls()</code> 的被动集最小二乘由 <code>solve_ls_qr()</code> 完成：</p>
+<ul>
+<li>MGS 从第 <span class="arithmatex">\(j\)</span> 列构造标准正交基，按列存放 <code>Q</code>、上三角存放 <code>R</code>；</li>
+<li>第一遍正交化后若“正交化后范数大于 <span class="arithmatex">\(0.707\)</span> 倍初始范数”就跳过第二遍（Daniel 准则），否则再做一遍重正交化；</li>
+<li>若剩余范数 <span class="arithmatex">\(&lt;10^{-14}\)</span>，置该列为零列并把 <span class="arithmatex">\(R_{jj}\)</span> 设为 <span class="arithmatex">\(10^{-14}\)</span>，避免除以零；</li>
+<li>回代解 <span class="arithmatex">\(Rz=Q^{\mathsf T}b\)</span>。</li>
+</ul>
+<p><code>nnls()</code> 的有效集循环中，残差 <code>r</code> 与梯度 <code>w=A^T r</code> 的计算在满足条件时用 OpenMP 并行：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="cp">#pragma omp parallel for schedule(static) if (n*m &gt;= 128)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">...</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="cp">#pragma omp parallel for if (n &gt;= 64)</span>
+</span></code></pre></div>
+<p>这里的 <code>n</code>、<code>m</code> 是 NNLS 的列数与行数（在 LDP 调用中对应约束数与 <span class="arithmatex">\(n+1\)</span>），阈值写死，没有环境变量可调。</p>
+<h3 id="693-其余主机侧计算与-openmp">6.9.3 其余主机侧计算与 OpenMP<a class="headerlink" href="#693-其余主机侧计算与-openmp" title="Permanent link">&para;</a></h3>
+<p>除 NNLS 外，主机侧还有几处 <span class="arithmatex">\(O(n^2)\)</span> 或 <span class="arithmatex">\(O(mn)\)</span> 的循环带条件 OpenMP：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">位置</th>
+<th style="text-align: left;">计算</th>
+<th style="text-align: left;">OpenMP 条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>nnls()</code> 残差</td>
+<td style="text-align: left;"><span class="arithmatex">\(r=b-Ax\)</span></td>
+<td style="text-align: left;"><code>n*m &gt;= 128</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nnls()</code> 梯度</td>
+<td style="text-align: left;"><span class="arithmatex">\(w=A^{\mathsf T}r\)</span></td>
+<td style="text-align: left;"><code>n &gt;= 64</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>solve_qp()</code> 等式乘子右端</td>
+<td style="text-align: left;"><span class="arithmatex">\(g+Hs-A_{\text{in}}^{\mathsf T}\lambda_{\text{in}}\)</span></td>
+<td style="text-align: left;"><code>n &gt;= 64</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">BFGS 的 <span class="arithmatex">\(Hs\)</span> 与秩二更新</td>
+<td style="text-align: left;">两次矩阵-向量 / 矩阵更新</td>
+<td style="text-align: left;"><code>n &gt;= 64</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">LSI 的 <span class="arithmatex">\(G_t/h_t\)</span> 主机分支</td>
+<td style="text-align: left;">逐行前代</td>
+<td style="text-align: left;"><code>mg &gt;= 2</code> 且 <span class="arithmatex">\(m_g n^2\ge1024^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>这些 OpenMP 并行都只在主机线程上做，不涉及设备；它们和 DCU 共享同一份主机矩阵，不需要额外数据搬运。</p>
+<h3 id="694-调试输出">6.9.4 调试输出<a class="headerlink" href="#694-调试输出" title="Permanent link">&para;</a></h3>
+<p><code>HIPslsqp.cpp</code> 里唯一的运行期开关是环境变量 <code>NLOPT_HIPSLSQP_DEBUG</code>（任意非空值即开启）。开启后会在 <code>stderr</code> 打印：</p>
+<ul>
+<li><code>solve_qp()</code> 解出 <span class="arithmatex">\(s\)</span> 后的最大等式/不等式残差 <code>QP residual: eq=... ineq=...</code>；</li>
+<li>每次外层迭代的 <code>penalty=... maxmu=... maxviol=... dirder=...</code>；</li>
+<li>线搜索前 3 次的 <code>alpha</code>、<code>dec</code>、<code>h3</code> 与接受行号/步长；</li>
+<li><code>HIPslsqp:</code> 开头的 QP 失败信息（含 <code>n</code>、<code>meq</code>、<code>mineq</code>、<code>f</code>）。</li>
+</ul>
+<p>此外所有 hipSOLVER/hipBLAS 失败都会以 <code>HIPslsqp qr: ...</code>、<code>HIPslsqp svd: ...</code>、<code>HIPslsqp chol: ...</code> 等形式打印错误，便于定位是哪一步分解出错。</p>
+<h2 id="610-混合精度现状">6.10 混合精度现状<a class="headerlink" href="#610-混合精度现状" title="Permanent link">&para;</a></h2>
+<p>与 HIP MMA、HIP CCSAQ、HIP PRAXIS 不同，<code>NLOPT_LD_HIP_SLSQP</code> <strong>目前没有混合精度实现</strong>。<code>HIPslsqp_minimize()</code> 的函数签名里没有 <code>mixed_precision</code> 参数，<code>optimize.c</code> 的分发分支也没有把 <code>opt-&gt;mixed_precision</code> 传进来：</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">case</span><span class="w"> </span><span class="no">NLOPT_LD_HIP_SLSQP</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="cp">#ifdef NLOPT_HIP</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HIPslsqp_minimize</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">opt</span><span class="o">-&gt;</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">opt</span><span class="o">-&gt;</span><span class="n">fc</span><span class="p">,</span><span class="w"> </span><span class="n">opt</span><span class="o">-&gt;</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">opt</span><span class="o">-&gt;</span><span class="n">h</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">                             </span><span class="n">lb</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">minf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">stop</span><span class="p">);</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="cp">#else</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">NLOPT_INVALID_ARGS</span><span class="p">;</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="cp">#endif</span>
+</span></code></pre></div>
+<p><code>src/api/nlopt.h</code> 对 <code>nlopt_set_mixed_precision()</code> 的注释也明确列出已实现的算法只有 HIP MMA / HIP CCSAQ（对偶的 <span class="arithmatex">\(O(mn)\)</span> 部分）与 HIP PRAXIS（<code>minfit_</code> 的 SVD），并写明“the serial algorithms and the other HIP algorithms ignore the flag”。</p>
+<p>从代码看，当前 SLSQP 路径全部为 double：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">组件</th>
+<th style="text-align: left;">当前精度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">所有主机向量/矩阵（<code>Vec = std::vector&lt;double&gt;</code>）</td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">设备缓冲 <code>DevBuf&lt;double&gt;</code></td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">hipSOLVER 分解（<code>potrf</code> / <code>geqrf</code> / <code>gesvd</code>）</td>
+<td style="text-align: left;">double（<code>D</code> 版本）</td>
+</tr>
+<tr>
+<td style="text-align: left;">hipBLAS（<code>dtrsm</code> / <code>dgemv</code> / <code>dgemm</code>）</td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">设备目标 kernel 与函数值/梯度</td>
+<td style="text-align: left;">double</td>
+</tr>
+<tr>
+<td style="text-align: left;">线搜索、罚函数、BFGS、停止判断</td>
+<td style="text-align: left;">double</td>
+</tr>
+</tbody>
+</table>
+<p>为什么没有像对偶问题那样直接窄化？从算法性质上看，SLSQP 每一步的 QP 子问题包含有效集判定（NNLS 的非负判定、秩判定、Cholesky 失败判定、<code>dirder &gt;= 0</code> 的重置判定）和基于 <span class="arithmatex">\(10^{-13}\sim10^{-16}\)</span> 量级的阈值比较；这些判断对精度非常敏感，一旦因 float 噪声误判有效集或秩，序列二次规划的方向可能完全偏离。若未来要做混合精度，较稳妥的切入点应是把<strong>设备端稠密分解</strong>（例如 Cholesky / QR / SVD 或 hipBLAS 矩阵乘）作为单独的“低精度求解 + 主机 double 残差校正/迭代修正”来处理，而不是简单地把整个 <code>std::vector&lt;double&gt;</code> 换成 <code>float</code>。目前代码尚未实现这条路径，调用 <code>nlopt_set_mixed_precision(opt, 1)</code> 对 SLSQP 不会产生任何效果。</p>
+<h2 id="611-正确性失败语义与串行实现的差异">6.11 正确性、失败语义与串行实现的差异<a class="headerlink" href="#611-正确性失败语义与串行实现的差异" title="Permanent link">&para;</a></h2>
+<h3 id="6111-内部模式到-nlopt-状态的映射">6.11.1 内部模式到 NLopt 状态的映射<a class="headerlink" href="#6111-内部模式到-nlopt-状态的映射" title="Permanent link">&para;</a></h3>
+<p><code>HIPslsqp.cpp</code> 用内部整数 <code>mode</code> 表示 QP/LSEI 子问题的结果，最后由 <code>map_mode()</code> 转成 <code>nlopt_result</code>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">内部模式</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;"><code>HIPslsqp</code> 处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">成功</td>
+<td style="text-align: left;"><code>NLOPT_SUCCESS</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">不等式约束不相容 / LSEI 不可解</td>
+<td style="text-align: left;">主循环先重置 <span class="arithmatex">\(H=I\)</span> 重试，最多 5 次；仍失败则 <code>NLOPT_ROUNDOFF_LIMITED</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><span class="arithmatex">\(E\)</span> 不满秩或设备分解/QR/SVD 失败</td>
+<td style="text-align: left;"><code>NLOPT_ROUNDOFF_LIMITED</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><span class="arithmatex">\(C\)</span> 不满秩或等式消元 QR 失败</td>
+<td style="text-align: left;"><code>NLOPT_ROUNDOFF_LIMITED</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">秩亏最小二乘失败（保留模式）</td>
+<td style="text-align: left;"><code>NLOPT_ROUNDOFF_LIMITED</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3 / 9</td>
+<td style="text-align: left;">NNLS 迭代超限 / SQP 迭代超限</td>
+<td style="text-align: left;"><code>NLOPT_FAILURE</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">8（保留映射）</td>
+<td style="text-align: left;">正方向导数 / 线性化不相容的旧编码</td>
+<td style="text-align: left;"><code>NLOPT_ROUNDOFF_LIMITED</code>；主循环中 <code>dirder &gt;= 0</code> 分支直接返回该状态，可行时可放宽 10 倍检查 <code>FTOL/XTOL</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">其他</td>
+<td style="text-align: left;">非法参数/未知</td>
+<td style="text-align: left;"><code>NLOPT_INVALID_ARGS</code></td>
+</tr>
+</tbody>
+</table>
+<p>另外在进入主循环前：</p>
+<ul>
+<li><code>n == 0</code> 且存在主机目标时直接返回 <code>f(0,x)</code>；若只有设备目标则返回 <code>NLOPT_INVALID_ARGS</code>（<code>nlopt_optimize_</code> 本身也要求零维问题有主机目标）。</li>
+<li>若等式约束总维数大于 <span class="arithmatex">\(n\)</span>，立即返回 <code>NLOPT_INVALID_ARGS</code> 并调用 <code>nlopt_stop_msg(stop, "slsqp: more equality constraints than variables")</code>。</li>
+<li>若 <code>HipDenseSolver</code> 构造后 <code>available()</code> 为假，返回 <code>NLOPT_FAILURE</code>，消息为 <code>"slsqp: failed to create hipSOLVER handle"</code>。</li>
+</ul>
+<h3 id="6112-没有主机回退路径">6.11.2 没有主机回退路径<a class="headerlink" href="#6112-没有主机回退路径" title="Permanent link">&para;</a></h3>
+<p>与某些算法可以在设备不可用时退回主机实现不同，<code>NLOPT_LD_HIP_SLSQP</code> 是<strong>硬依赖</strong>设备库的实现：没有 <code>hipsolver</code> 句柄就返回 <code>NLOPT_FAILURE</code>；初始化后任何一次设备分解失败（<code>geqrf</code>/<code>gesvd</code>/<code>potrf</code> 返回非零 <code>info</code> 或 <code>bufferSize</code>/<code>hipMalloc</code> 失败）都会让当前 QP 失败并按上表映射为 <code>ROUNDOFF_LIMITED</code> 或其他错误，不会自动改为调用串行 <code>nlopt_slsqp()</code>。如果运行环境没有 DCU/hipSOLVER，应直接选择 <code>NLOPT_LD_SLSQP</code>。</p>
+<h3 id="6113-与串行-slsqpc-的差异汇总">6.11.3 与串行 <code>slsqp.c</code> 的差异汇总<a class="headerlink" href="#6113-与串行-slsqpc-的差异汇总" title="Permanent link">&para;</a></h3>
+<p>两者解的是同一个数学算法，但实现细节有若干值得注意的差异：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">串行 <code>NLOPT_LD_SLSQP</code></th>
+<th style="text-align: left;"><code>NLOPT_LD_HIP_SLSQP</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Hessian 存储与更新</td>
+<td style="text-align: left;">存下三角 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子，两次 <code>ldl_()</code> 做秩一更新</td>
+<td style="text-align: left;">存稠密 <span class="arithmatex">\(H\)</span>，显式 Powell 阻尼 + 秩二 BFGS 更新</td>
+</tr>
+<tr>
+<td style="text-align: left;">QP 因子化</td>
+<td style="text-align: left;"><code>lsq_()</code> 从 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子重建 <span class="arithmatex">\(E\)</span>、<span class="arithmatex">\(F\)</span></td>
+<td style="text-align: left;">每步在设备上对稠密 <span class="arithmatex">\(H\)</span> 做 Cholesky 得 <span class="arithmatex">\(R\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">不相容线性化（模式 4）</td>
+<td style="text-align: left;"><code>slsqpb_</code> 引入额外变量 <span class="arithmatex">\(n+1\)</span>（增广问题）并增大罚系数，最多重试 5 次</td>
+<td style="text-align: left;">不实现增广变量；重置 <span class="arithmatex">\(H=I\)</span> 后重试，<code>qp_failures</code> 最多 5 次</td>
+</tr>
+<tr>
+<td style="text-align: left;">QR 实现</td>
+<td style="text-align: left;"><code>h12_()</code> Householder 反射（主机）</td>
+<td style="text-align: left;">hipSOLVER <code>geqrf</code> / <code>ormqr</code>（设备，隐式 <span class="arithmatex">\(Q\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">秩亏最小二乘</td>
+<td style="text-align: left;">LSI 中 $</td>
+<td style="text-align: left;">R_{jj}</td>
+</tr>
+<tr>
+<td style="text-align: left;">NNLS</td>
+<td style="text-align: left;">f2c <code>nnls_()</code>，H12 变换，factor=0.01</td>
+<td style="text-align: left;">主机重写 Lawson–Hanson，MGS-QR + Daniel 重正交，<code>eps=1e-13</code>，部分循环 OpenMP</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cholesky</td>
+<td style="text-align: left;">无（由 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子直接构造 <span class="arithmatex">\(E\)</span>）</td>
+<td style="text-align: left;">hipSOLVER <code>potrf</code>，失败时加岭重试一次</td>
+</tr>
+<tr>
+<td style="text-align: left;">设备相关</td>
+<td style="text-align: left;">无</td>
+<td style="text-align: left;">始终创建 <code>HipDenseSolver</code>；无小规模阈值回退</td>
+</tr>
+<tr>
+<td style="text-align: left;">混合精度</td>
+<td style="text-align: left;">无</td>
+<td style="text-align: left;">当前无（<code>nlopt_set_mixed_precision</code> 被忽略）</td>
+</tr>
+<tr>
+<td style="text-align: left;">停止检查</td>
+<td style="text-align: left;">wrapper 在 <code>mode == -1</code>（线搜索完成）时检查 <code>ftol/xtol</code>，内部 <code>acc</code> 由 wrapper 置 0</td>
+<td style="text-align: left;">外层在可行接受点检查 <code>ftol/xtol</code>；另有 <span class="arithmatex">\(h_1\le0\land h_2\le0\)</span> 的精确 KKT 零残差返回</td>
+</tr>
+<tr>
+<td style="text-align: left;">目标函数评估</td>
+<td style="text-align: left;">主机目标函数</td>
+<td style="text-align: left;">主机目标优先；无主机目标时单线程设备 kernel</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6114-数值一致性的验收">6.11.4 数值一致性的验收<a class="headerlink" href="#6114-数值一致性的验收" title="Permanent link">&para;</a></h3>
+<p>由于两条实现路径的浮点运算顺序、分解算法和阈值都不同（例如串行用 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子更新、HIP 用稠密 BFGS；串行 QR 用 <code>h12_</code>、HIP 用 hipSOLVER <code>geqrf</code>；NNLS 的 QR 实现不同），两者在有限精度下<strong>不会逐位相同</strong>，迭代路径也可能在接近最优时出现一次或几次迭代的偏差。合理的验收方式是：</p>
+<ul>
+<li>比较最终目标值和约束违反量，而不是逐迭代轨迹；</li>
+<li>检查两者都满足同一容差（<code>ftol_rel/abs</code>、<code>xtol_rel/abs</code> 与约束 <code>tol</code>）下的可行性；</li>
+<li>在多个小/中/大规模问题和有无等式约束的组合上统计评估次数、QP 次数与最终误差；</li>
+<li>若只在秩亏或近奇异问题上出现差异，重点检查 SVD 分支和 <code>ldp</code> 的 <code>1e-13</code> 容差判定。</li>
+</ul>
+<h2 id="612-复杂度与性能分析">6.12 复杂度与性能分析<a class="headerlink" href="#612-复杂度与性能分析" title="Permanent link">&para;</a></h2>
+<p>设变量维数 <span class="arithmatex">\(n\)</span>，等式约束总维数 <span class="arithmatex">\(m_c\)</span>，一般不等式约束总维数 <span class="arithmatex">\(m\)</span>，加入有限边界后 <span class="arithmatex">\(G\)</span> 的总行数 <span class="arithmatex">\(m_g=m+\#\{l_k\text{有限}\}+\#\{u_k\text{有限}\}\)</span>。一次外层迭代忽略目标/约束评估时的主要复杂度为：</p>
+<div class="arithmatex">\[
+T_{\text{iter}}
+\approx
+\underbrace{O(n^3)}_{\text{Cholesky }H}
++\underbrace{O(n m_c^2)}_{\text{QR }C^{\mathsf T}}
++\underbrace{O\bigl(n(n-m_c)^2\bigr)}_{\text{LSI 的 QR}}
++\underbrace{O(m_g n^2)}_{G R^{-1},\,h-G_tf_t}
++\underbrace{O(n^2)}_{\text{BFGS 与回代}}
++T_{\text{NNLS}},
+\]</div>
+<p>其中若进入秩亏分支还要加一次 <span class="arithmatex">\(O(m_E n^2)\)</span> 的 SVD；若无穷边界较多，<span class="arithmatex">\(m_g\)</span> 会显著小于 <span class="arithmatex">\(m+2n\)</span>（串行与 HIP 都会跳过无穷边界对应的行）。<span class="arithmatex">\(T_{\text{NNLS}}\)</span> 由有效集迭代次数与被动集最小二乘规模决定，最坏情况下可能成为主导项，而且它完全在主机上运行。</p>
+<p>从设备角度看：</p>
+<ul>
+<li><strong>计算密度与规模</strong>：Cholesky、QR、SVD 是规整的稠密分解，适合 hipSOLVER；<span class="arithmatex">\(G_t/h_t\)</span> 是 BLAS-3（<code>trsm</code>）与 BLAS-2（<code>gemv</code>），当 <span class="arithmatex">\(m_g n^2\)</span> 较大时数据量大、设备吞吐有优势，但当前代码却把<strong>大</strong>的工作量交给主机 OpenMP、把<strong>小</strong>的工作量交给设备，这是最值得用实测重新标定的阈值（<code>HIPslsqp.cpp</code> 中硬编码的 <code>1024*1024</code>）。</li>
+<li><strong>传输与同步开销</strong>：每次 <code>cholesky</code>、<code>qr</code>、<code>svd</code>、<code>ormqr</code>、<code>computeGtAndHt</code> 都包含完整的 H2D/D2H 拷贝，且 <code>get_info()</code> 和 <code>hipDeviceSynchronize()</code> 强制同步。一次 QP 可能触发十几次同步往返；当 <span class="arithmatex">\(n\)</span>、<span class="arithmatex">\(m\)</span> 只有几十到几百时，固定延迟很容易掩盖分解本身的计算时间。</li>
+<li><strong>主机与设备混合</strong>：NNLS、三角回代、乘子恢复、BFGS 更新仍在主机；这些部分虽然单次是 <span class="arithmatex">\(O(n^2)\)</span> 或 <span class="arithmatex">\(O(mn)\)</span>，但迭代次数多，且与设备调用串行交替。代码目前用“小操作留主机、大分解上设备”的策略；是否值得把 NNLS 或更多矩阵乘搬到设备，需要实测其规模分布。</li>
+<li><strong>可选优化方向</strong>（均未在当前实现中启用）：</li>
+<li>增加主机/设备规模阈值，小问题直接使用主机线性代数（参考 PRAXIS 的 <code>MIN_N</code> 做法），避免小矩阵的同步开销；</li>
+<li>在 <code>qr()</code> 中只回传上三角 <span class="arithmatex">\(R\)</span> 而不是整个 <span class="arithmatex">\(m\times n\)</span> 因子矩阵；</li>
+<li>复用设备上的 <span class="arithmatex">\(H\)</span>、<span class="arithmatex">\(R\)</span>、<span class="arithmatex">\(Q\)</span> 因子，减少同一迭代内多次重复拷贝；把 <code>gemm</code> 等已有 hipBLAS 包装真正接入热路径；</li>
+<li>重新标定 <code>mg*n*n</code> 的主机/设备分界，并对 LSI 大矩阵的 OpenMP 线程数做调优；</li>
+<li>评估把 NNLS 的有效集或 MGS-QR 部分迁移到设备的可行性；由于有效集是串行控制流，可能需要批量/重构算法，而不能直接换个 kernel。</li>
+</ul>
+<h2 id="613-参数调试与实验建议">6.13 参数、调试与实验建议<a class="headerlink" href="#613-参数调试与实验建议" title="Permanent link">&para;</a></h2>
+<h3 id="6131-nlopt-参数">6.13.1 NLopt 参数<a class="headerlink" href="#6131-nlopt-参数" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">在 SLSQP 中的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>maxeval</code></td>
+<td style="text-align: left;">按目标函数评估次数计；每次 <code>evaluate()</code> 递增一次 <code>nevals_p</code>（约束评估不额外计数）。线搜索的每次试探也会消耗一次评估，因此 <code>maxeval</code> 要留出线搜索余量</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ftol_rel</code> / <code>ftol_abs</code></td>
+<td style="text-align: left;">仅在“新点可行且已有上一个接受点”时检查目标值相对/绝对变化；若触发返回 <code>NLOPT_FTOL_REACHED</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>xtol_rel</code> / <code>xtol_abs</code></td>
+<td style="text-align: left;">同样在可行接受点上检查相邻迭代点位移；触发返回 <code>NLOPT_XTOL_REACHED</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stopval</code></td>
+<td style="text-align: left;">当已有可行最优点且 <code>*minf &lt; stop-&gt;minf_max</code> 时返回 <code>NLOPT_MINF_MAX_REACHED</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>maxtime</code></td>
+<td style="text-align: left;">外层循环末尾检查，超时返回 <code>NLOPT_MAXTIME_REACHED</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">约束 <code>tol</code></td>
+<td style="text-align: left;">影响 <code>feasible</code>/<code>infeasibility</code> 判定；等式按 $</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mixed_precision</code></td>
+<td style="text-align: left;">当前对 SLSQP 无效（见 6.10）</td>
+</tr>
+<tr>
+<td style="text-align: left;">初始步长 <code>dx</code> / <code>rho_init</code></td>
+<td style="text-align: left;">SLSQP 不使用这些参数；<span class="arithmatex">\(H_0=I\)</span>、<span class="arithmatex">\(\mu_0=0\)</span> 固定</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NLOPT_HIPSLSQP_DEBUG</code></td>
+<td style="text-align: left;">非空时打印 QP 残差、罚权重、线搜索和失败信息（仅用于调试，性能测试时应关闭）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6132-固定内部常数">6.13.2 固定内部常数<a class="headerlink" href="#6132-固定内部常数" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">常数/阈值</th>
+<th style="text-align: left;">取值</th>
+<th style="text-align: left;">位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">QP 不相容重试次数</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><code>HIPslsqp.cpp</code> 主循环 <code>qp_failures</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dirder &gt;= 0</code> 重置次数</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><code>ireset</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">线搜索最大尝试次数</td>
+<td style="text-align: left;">20（超过 10 次强制接受有限下降）</td>
+<td style="text-align: left;"><code>line &lt; 20</code>、<code>line &gt; 10</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">线搜索步长下限 / 接受常数</td>
+<td style="text-align: left;"><span class="arithmatex">\(0.1\)</span> / <span class="arithmatex">\(1/10\)</span></td>
+<td style="text-align: left;"><code>alpha</code> 更新与接受判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">BFGS 曲率保护</td>
+<td style="text-align: left;"><span class="arithmatex">\(0.2\)</span>、<span class="arithmatex">\(0.8\)</span>、<span class="arithmatex">\(1e-14\)</span></td>
+<td style="text-align: left;">6.4.3 节公式</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cholesky 岭</td>
+<td style="text-align: left;"><span class="arithmatex">\(\max(10^{-12},10^{-10}\operatorname{tr}(H)/n)\)</span></td>
+<td style="text-align: left;"><code>solve_qp()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">LSEI 的 <span class="arithmatex">\(R_C\)</span> 奇异阈值</td>
+<td style="text-align: left;"><span class="arithmatex">\(10^{-14}\)</span></td>
+<td style="text-align: left;"><code>lsei()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">LSI 的秩容差</td>
+<td style="text-align: left;">$10^{-12}\max(m,n)\max_i</td>
+<td style="text-align: left;">R_{ii}</td>
+</tr>
+<tr>
+<td style="text-align: left;">SVD 秩容差</td>
+<td style="text-align: left;"><span class="arithmatex">\(10^{-12}\max(m,n)S_0\)</span></td>
+<td style="text-align: left;"><code>lsi()</code> 秩亏分支</td>
+</tr>
+<tr>
+<td style="text-align: left;">LDP 相容阈值</td>
+<td style="text-align: left;"><span class="arithmatex">\(10^{-13}\)</span>（<code>rnorm</code> 与 <code>fac</code>）</td>
+<td style="text-align: left;"><code>ldp()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">NNLS 阈值 / 迭代上限</td>
+<td style="text-align: left;"><code>eps=1e-13</code>；外层 <span class="arithmatex">\(\max(3n,30)\)</span>，内层 <span class="arithmatex">\(3n+10\)</span></td>
+<td style="text-align: left;"><code>nnls()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(G_t/h_t\)</span> 主机/设备分界</td>
+<td style="text-align: left;"><span class="arithmatex">\(m_g n^2 \ge 1024^2\)</span> 走主机 OpenMP</td>
+<td style="text-align: left;"><code>lsi()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenMP 条件阈值</td>
+<td style="text-align: left;"><code>n*m&gt;=128</code>、<code>n&gt;=64</code>、<code>mg&gt;=2</code></td>
+<td style="text-align: left;"><code>nnls()</code>、<code>solve_qp()</code>、BFGS、<code>lsi()</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="6133-实验时应报告的量">6.13.3 实验时应报告的量<a class="headerlink" href="#6133-实验时应报告的量" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: left;">为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">目标函数评估次数与 <code>nevals</code></td>
+<td style="text-align: left;">线搜索和失败重试会放大评估次数；比较不同实现时必须对齐</td>
+</tr>
+<tr>
+<td style="text-align: left;">外层迭代数 / QP 次数</td>
+<td style="text-align: left;">判断是否被 <code>maxeval</code>/<code>maxtime</code> 截断，或是否频繁触发模式 4 重试</td>
+</tr>
+<tr>
+<td style="text-align: left;">线搜索平均尝试次数与接受步长</td>
+<td style="text-align: left;">判断 BFGS/罚权重是否健康</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cholesky、QR、SVD、hipBLAS 各自的调用次数与耗时</td>
+<td style="text-align: left;">定位设备加速的实际覆盖比例；SVD 次数应接近 0（除秩亏问题）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Host↔Device 拷贝次数与字节数</td>
+<td style="text-align: left;">小规模问题的主要瓶颈</td>
+</tr>
+<tr>
+<td style="text-align: left;">NNLS 有效集迭代次数</td>
+<td style="text-align: left;">判断主机瓶颈是否已超过设备分解</td>
+</tr>
+<tr>
+<td style="text-align: left;">最终 <span class="arithmatex">\(f\)</span>、最大约束违反量、返回状态</td>
+<td style="text-align: left;">数值正确性与可行性的验收</td>
+</tr>
+<tr>
+<td style="text-align: left;">与 <code>NLOPT_LD_SLSQP</code> 的对照</td>
+<td style="text-align: left;">确认加速没有以牺牲收敛性或精度为代价</td>
+</tr>
+</tbody>
+</table>
+<h2 id="614-本章小结">6.14 本章小结<a class="headerlink" href="#614-本章小结" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>SLSQP 是序列二次规划</strong>：每次迭代解一个以 BFGS Hessian 近似为二次项的 QP 子问题，再沿 <span class="arithmatex">\(L_1\)</span> 罚函数做非精确 Armijo 型线搜索，并用 Powell 阻尼 BFGS 更新 Hessian 近似；支持边界、非线性不等式和等式约束。</li>
+<li><strong>QP 子问题被化为约束最小二乘</strong>：<span class="arithmatex">\(H=R^{\mathsf T}R\)</span> 后目标等价于 <span class="arithmatex">\(\frac12\|Rs-F\|^2\)</span>，因此可以走 Lawson–Hanson 的 LSEI → LSI → LDP → NNLS 求解链；SLSQP 的“最小二乘”名字正来源于此。</li>
+<li><strong>串行实现是 f2c 风格的反向通信程序</strong>：<span class="arithmatex">\(H\)</span> 以 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子存储并用 <code>ldl_()</code> 做秩一更新；QR 用 <code>h12_()</code>；秩亏/无不等式等分支还有 <code>hfti_()</code> 等经典程序。</li>
+<li><strong>DCU 并行化的切入点只有稠密线性代数</strong>：<code>HIPslsqp</code> 把 Cholesky（<code>potrf</code>）、QR（<code>geqrf</code>/<code>ormqr</code>）、秩亏 SVD（<code>gesvd</code>）交给 hipSOLVER，把部分 <span class="arithmatex">\(G R^{-1}\)</span> 与 <span class="arithmatex">\(h-G_tf_t\)</span> 交给 hipBLAS；线搜索、罚函数、BFGS、NNLS、小规模回代和乘子恢复都留在主机。</li>
+<li><strong>强串行结构限制了并行度</strong>：没有种群批量评估，也没有可分离对偶；小规模问题上设备调用与同步拷贝的固定开销可能超过分解本身，且当前没有“小规模回退主机”的阈值。</li>
+<li><strong>与串行版有若干实现差异</strong>：HIP 存稠密 <span class="arithmatex">\(H\)</span> 而非 <span class="arithmatex">\(LDL^{\mathsf T}\)</span> 因子；对模式 4 采用重置 <span class="arithmatex">\(H\)</span> 重试而不是增广变量；秩亏时用 SVD 而不是直接报错；NNLS 被重写为主机 MGS-QR + Daniel 重正交版本。</li>
+<li><strong>当前没有混合精度路径</strong>：<code>HIPslsqp_minimize()</code> 不接收 <code>mixed_precision</code>，所有数据与 hipSOLVER/hipBLAS 调用均为 double；有效集、秩判定和停机的阈值对精度敏感，若未来引入混合精度应走“低精度分解 + double 残差校正”的谨慎路线。</li>
+<li><strong>失败语义是硬失败</strong>：hipSOLVER 句柄不可用直接返回 <code>NLOPT_FAILURE</code>；设备分解失败会映射为 <code>ROUNDOFF_LIMITED</code>/<code>FAILURE</code>，不会自动回退到串行 <code>NLOPT_LD_SLSQP</code>。</li>
+</ol>
+<h2 id="615-代码位置">6.15 代码位置<a class="headerlink" href="#615-代码位置" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">文件</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>src/algs/slsqp/slsqp.c</code></td>
+<td style="text-align: left;">串行 SLSQP：反向通信主循环、<code>lsq_</code>/<code>lsei_</code>/<code>lsi_</code>/<code>ldp_</code>/<code>nnls_</code>/<code>hfti_</code>/<code>ldl_</code>/<code>h12_</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/slsqp/slsqp.h</code></td>
+<td style="text-align: left;"><code>nlopt_slsqp()</code> 声明</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPslsqp/HIPslsqp.cpp</code></td>
+<td style="text-align: left;">DCU 版 SLSQP 主机控制流：QP 构造、约束处理、罚函数、线搜索、BFGS、主机 LDP/NNLS、设备目标 kernel</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPslsqp/HIPslsqp.h</code></td>
+<td style="text-align: left;"><code>HIPslsqp_minimize()</code> 接口声明</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPslsqp/HIPslsqp-linalg.cpp</code></td>
+<td style="text-align: left;"><code>HipDenseSolver</code> 实现：hipSOLVER QR/SVD/Cholesky、hipBLAS <code>trsm</code>/<code>gemv</code>/<code>gemm</code>、Householder 因子保存与恢复</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/algs/HIPslsqp/HIPslsqp-linalg.h</code></td>
+<td style="text-align: left;"><code>HipDenseSolver</code> 接口与列主序/返回值约定</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/optimize.c</code></td>
+<td style="text-align: left;"><code>NLOPT_LD_SLSQP</code> 与 <code>NLOPT_LD_HIP_SLSQP</code> 分发；构造 <code>nlopt_objective_pair obj</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/options.c</code></td>
+<td style="text-align: left;"><code>inequality_ok()</code>、<code>equality_ok()</code> 中允许 SLSQP/HIP SLSQP 的约束类型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/nlopt.h</code></td>
+<td style="text-align: left;">算法编号（<code>NLOPT_LD_HIP_SLSQP</code> 注释为 <code>HIP parallel SLSQP</code>）、<code>nlopt_set_mixed_precision</code> 适用范围说明</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/api/general.c</code></td>
+<td style="text-align: left;"><code>nlopt_algorithm_name()</code> 中返回 <code>"LD_HIP_SLSQP"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CMakeLists.txt</code></td>
+<td style="text-align: left;">启用 <code>NLOPT_HIP</code> 时查找并链接 <code>hipsolver</code> 与 <code>hipblas</code>，缺失时给出警告</td>
+</tr>
+</tbody>
+</table>
+<h2 id="延伸阅读">延伸阅读<a class="headerlink" href="#延伸阅读" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://nlopt.readthedocs.io/en/latest/NLopt_Algorithms/#slsqp-sequential-least-squares-programming">NLopt Algorithms: SLSQP</a></li>
+<li>D. Kraft, <em>A Software Package for Sequential Quadratic Programming</em>, Technical Report DFVLR-FB 88-28, Institut für Dynamik der Flugsysteme, Oberpfaffenhofen, July 1988.</li>
+<li>D. Kraft, "Algorithm 733: TOMP–Fortran modules for optimal control calculations," <em>ACM Transactions on Mathematical Software</em>, <strong>20</strong>(3), 262–281 (1994).</li>
+<li>C. L. Lawson, R. J. Hanson, <em>Solving Least Squares Problems</em>, Prentice-Hall (1974).</li>
+<li>M. J. D. Powell, "A fast algorithm for nonlinearly constrained optimization calculations," in <em>Numerical Analysis</em>, Dundee 1977, Lecture Notes in Mathematics <strong>630</strong>, Springer (1978), 144–157.</li>
+<li>J. Nocedal, S. J. Wright, <em>Numerical Optimization</em>, 2<sup>nd</sup> ed., Springer (2006), Chapter 18.</li>
+<li><a href="https://rocm.docs.amd.com/projects/HIP/en/latest/">HIP Programming Guide</a></li>
+<li><a href="https://rocm.docs.amd.com/projects/hipSOLVER/en/latest/">hipSOLVER Documentation</a></li>
+</ul>
+<blockquote>
+<p>上一章：<a href="../05-praxis/">第五章 · PRAXIS 算法与 DCU 并行化</a></p>
+</blockquote>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../05-praxis/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第五章 · PRAXIS 算法优化">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第五章 · PRAXIS 算法优化
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../05-optimize/" class="md-footer__link md-footer__link--next" aria-label="下一页: 最优化计算方法">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                最优化计算方法
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Utlyr
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.select", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/extra.js"></script>
+      
+        <script src="../../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
